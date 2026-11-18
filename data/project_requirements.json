@@ -1,0 +1,357 @@
+[
+  {
+    "id": "PROJ-001",
+    "név": "Banki Power BI riporting fejlesztés",
+    "leírás": "Vezetői riporting és controlling dashboard kialakítása banki ügyfélnél.",
+    "iparágak": [
+      "bank",
+      "pénzügyi szolgáltatások"
+    ],
+    "senioritás": {
+      "pozíciók": [
+        "tanácsadó",
+        "vezető tanácsadó"
+      ],
+      "grade_minimum": "T2",
+      "grade_preferencia": [
+        "T2",
+        "T3",
+        "V1"
+      ]
+    },
+    "kötelező_kompetenciák": [
+      "Power BI",
+      "adatvizualizáció",
+      "adatmodellezés",
+      "üzleti elemzés"
+    ],
+    "előnyt_jelent": [
+      "kontrolling",
+      "vezetői riporting",
+      "SQL"
+    ],
+    "nyelvi_követelmények": [
+      {
+        "nyelv": "angol",
+        "minimum_szint": "B2"
+      }
+    ],
+    "elvárt_projektszerep": [
+      "önálló munkacsomag-felelős"
+    ],
+    "súlyok": {
+      "kötelező_kompetenciák": 0.5,
+      "iparági_tapasztalat": 0.2,
+      "senioritás_projektszerep": 0.15,
+      "nyelvtudás": 0.15
+    }
+  },
+  {
+    "id": "PROJ-002",
+    "név": "Autóipari folyamatoptimalizálás",
+    "leírás": "Gyártási és ellátási lánc folyamatok optimalizálása autóipari ügyfélnél.",
+    "iparágak": [
+      "autóipar"
+    ],
+    "senioritás": {
+      "pozíciók": [
+        "vezető tanácsadó",
+        "szakértő",
+        "szenior szakértő",
+        "principális"
+      ],
+      "grade_minimum": "V1"
+    },
+    "kötelező_kompetenciák": [
+      "folyamatfejlesztés",
+      "ellátásilánc-menedzsment",
+      "termelésoptimalizálás"
+    ],
+    "előnyt_jelent": [
+      "Celonis",
+      "SAP S/4HANA",
+      "Power BI"
+    ],
+    "nyelvi_követelmények": [
+      {
+        "nyelv": "angol",
+        "minimum_szint": "B2"
+      },
+      {
+        "nyelv": "német",
+        "minimum_szint": "B1",
+        "kötelező": false
+      }
+    ],
+    "elvárt_projektszerep": [
+      "szakmai szakértő",
+      "munkacsomag-felelős"
+    ],
+    "súlyok": {
+      "kötelező_kompetenciák": 0.5,
+      "iparági_tapasztalat": 0.2,
+      "senioritás_projektszerep": 0.15,
+      "nyelvtudás": 0.15
+    }
+  },
+  {
+    "id": "PROJ-003",
+    "név": "AI és adatelemzési use case-ek",
+    "leírás": "AI- és advanced analytics felhasználási esetek azonosítása és prototipizálása.",
+    "iparágak": [],
+    "senioritás": {
+      "pozíciók": [
+        "tanácsadó",
+        "vezető tanácsadó",
+        "szakértő",
+        "szenior szakértő"
+      ],
+      "grade_minimum": "T2"
+    },
+    "kötelező_kompetenciák": [
+      "adatelemzés",
+      "adatmodellezés",
+      "mesterséges intelligencia",
+      "Python"
+    ],
+    "előnyt_jelent": [
+      "SQL",
+      "Snowflake",
+      "Power BI",
+      "Alteryx"
+    ],
+    "nyelvi_követelmények": [
+      {
+        "nyelv": "angol",
+        "minimum_szint": "C1"
+      }
+    ],
+    "elvárt_projektszerep": [
+      "elemző",
+      "szakmai szakértő"
+    ],
+    "súlyok": {
+      "kötelező_kompetenciák": 0.5,
+      "iparági_tapasztalat": 0.2,
+      "senioritás_projektszerep": 0.15,
+      "nyelvtudás": 0.15
+    }
+  },
+  {
+    "id": "PROJ-004",
+    "név": "Szervezeti transzformáció",
+    "leírás": "Új operációs modell és kapcsolódó változásmenedzsment kialakítása.",
+    "iparágak": [
+      "közszféra",
+      "egészségügy"
+    ],
+    "iparág_előny": true,
+    "senioritás": {
+      "pozíciók": [
+        "vezető tanácsadó",
+        "szenior szakértő",
+        "principális",
+        "Partner"
+      ],
+      "grade_minimum": "V1"
+    },
+    "kötelező_kompetenciák": [
+      "operációs modell",
+      "szervezetfejlesztés",
+      "változásmenedzsment",
+      "workshop-facilitálás"
+    ],
+    "előnyt_jelent": [
+      "stakeholder-menedzsment",
+      "folyamatfejlesztés",
+      "Miro"
+    ],
+    "nyelvi_követelmények": [
+      {
+        "nyelv": "angol",
+        "minimum_szint": "B2"
+      }
+    ],
+    "elvárt_projektszerep": [
+      "munkacsomag-felelős",
+      "projektvezető"
+    ],
+    "súlyok": {
+      "kötelező_kompetenciák": 0.5,
+      "iparági_tapasztalat": 0.2,
+      "senioritás_projektszerep": 0.15,
+      "nyelvtudás": 0.15
+    }
+  },
+  {
+    "id": "PROJ-005",
+    "név": "Energetikai fenntarthatósági stratégia",
+    "leírás": "Fenntarthatósági célrendszer és megvalósítási roadmap kialakítása energetikai ügyfélnél.",
+    "iparágak": [
+      "energia és közművek"
+    ],
+    "senioritás": {
+      "pozíciók": [
+        "tanácsadó",
+        "vezető tanácsadó",
+        "szakértő"
+      ],
+      "grade_minimum": "T3"
+    },
+    "kötelező_kompetenciák": [
+      "fenntarthatóság",
+      "stratégiaalkotás",
+      "stakeholder-menedzsment"
+    ],
+    "előnyt_jelent": [
+      "energiaipari működés",
+      "szabályozói megfelelés",
+      "Power BI"
+    ],
+    "nyelvi_követelmények": [
+      {
+        "nyelv": "angol",
+        "minimum_szint": "B2"
+      }
+    ],
+    "elvárt_projektszerep": [
+      "munkacsomag-felelős",
+      "szakmai szakértő"
+    ],
+    "súlyok": {
+      "kötelező_kompetenciák": 0.5,
+      "iparági_tapasztalat": 0.2,
+      "senioritás_projektszerep": 0.15,
+      "nyelvtudás": 0.15
+    }
+  },
+  {
+    "id": "PROJ-006",
+    "név": "Controlling és tervezési folyamat megújítása",
+    "leírás": "Integrált controlling, tervezési és előrejelzési folyamat kialakítása nagyvállalati környezetben.",
+    "iparágak": [],
+    "senioritás": {
+      "pozíciók": [
+        "tanácsadó",
+        "vezető tanácsadó",
+        "szakértő",
+        "szenior szakértő"
+      ],
+      "grade_minimum": "T2"
+    },
+    "kötelező_kompetenciák": [
+      "kontrolling",
+      "tervezés és előrejelzés",
+      "pénzügyi modellezés",
+      "teljesítménymenedzsment"
+    ],
+    "előnyt_jelent": [
+      "SAP Analytics Cloud",
+      "Microsoft Excel",
+      "Power BI"
+    ],
+    "nyelvi_követelmények": [
+      {
+        "nyelv": "angol",
+        "minimum_szint": "B2"
+      }
+    ],
+    "elvárt_projektszerep": [
+      "elemző",
+      "munkacsomag-felelős",
+      "szakmai szakértő"
+    ],
+    "súlyok": {
+      "kötelező_kompetenciák": 0.5,
+      "iparági_tapasztalat": 0.2,
+      "senioritás_projektszerep": 0.15,
+      "nyelvtudás": 0.15
+    }
+  },
+  {
+    "id": "PROJ-007",
+    "név": "Gyógyszeripari folyamat- és megfelelőségfejlesztés",
+    "leírás": "Kulcsfolyamatok felülvizsgálata és szabályozói megfelelőség javítása gyógyszeripari ügyfélnél.",
+    "iparágak": [
+      "gyógyszeripar",
+      "élettudományok"
+    ],
+    "senioritás": {
+      "pozíciók": [
+        "tanácsadó",
+        "vezető tanácsadó",
+        "szakértő",
+        "szenior szakértő"
+      ],
+      "grade_minimum": "T3"
+    },
+    "kötelező_kompetenciák": [
+      "folyamatfejlesztés",
+      "szabályozói megfelelés",
+      "minőségmenedzsment"
+    ],
+    "előnyt_jelent": [
+      "ellátásilánc-menedzsment",
+      "SAP S/4HANA",
+      "Jira"
+    ],
+    "nyelvi_követelmények": [
+      {
+        "nyelv": "angol",
+        "minimum_szint": "C1"
+      }
+    ],
+    "elvárt_projektszerep": [
+      "szakmai szakértő",
+      "munkacsomag-felelős"
+    ],
+    "súlyok": {
+      "kötelező_kompetenciák": 0.5,
+      "iparági_tapasztalat": 0.2,
+      "senioritás_projektszerep": 0.15,
+      "nyelvtudás": 0.15
+    }
+  },
+  {
+    "id": "PROJ-008",
+    "név": "Digitális folyamat-automatizálási program",
+    "leírás": "Üzleti folyamatok digitalizálása és automatizálása Power Platform alapokon.",
+    "iparágak": [],
+    "senioritás": {
+      "pozíciók": [
+        "tanácsadó",
+        "vezető tanácsadó",
+        "szakértő"
+      ],
+      "grade_minimum": "T2"
+    },
+    "kötelező_kompetenciák": [
+      "digitális transzformáció",
+      "automatizálás",
+      "követelménykezelés"
+    ],
+    "előnyt_jelent": [
+      "Power Automate",
+      "Power Apps",
+      "Azure DevOps",
+      "Jira"
+    ],
+    "nyelvi_követelmények": [
+      {
+        "nyelv": "angol",
+        "minimum_szint": "B2"
+      }
+    ],
+    "elvárt_projektszerep": [
+      "elemző",
+      "munkacsomag-felelős",
+      "szakmai szakértő"
+    ],
+    "súlyok": {
+      "kötelező_kompetenciák": 0.5,
+      "iparági_tapasztalat": 0.2,
+      "senioritás_projektszerep": 0.15,
+      "nyelvtudás": 0.15
+    }
+  }
+]
