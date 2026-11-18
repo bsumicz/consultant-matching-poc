@@ -194,18 +194,6 @@ def main() -> None:
 
     add_counter(
         output,
-        "MENTORING CONTACT FORMATS",
-        [
-            contact_format
-            for request in mentoring_requests
-            for contact_format in request[
-                "kapcsolattartási_forma"
-            ]
-        ],
-    )
-
-    add_counter(
-        output,
         "MENTORING DOMAIN PREFERENCES",
         [
             request["szakterületi_preferencia"]
