@@ -218,3 +218,27 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local configuration and secrets
+.env
+.env.*
+
+# Raw or identifiable source data
+data/raw/
+data/private/
+data/mapping/
+original_cvs/
+source_documents/
+
+# Generated outputs
+output/
+generated/
+*.pptx
+
+# Allow an approved PowerPoint template later
+!ppt_generator/templates/*.pptx
+
+# Generated diagnostic reports
+schema_report.txt
+nested_schema_report.txt
+value_report.txt
