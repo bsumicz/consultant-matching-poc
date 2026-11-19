@@ -43,19 +43,27 @@ def _mean_or_error(scores: list[float], description: str) -> float:
     return mean(scores)
 
 
-def _score_skills(
-    profile: ConsultantProfile,
-    requirement: ProjectRequirement,
-) -> tuple[float, list[str], list[str], list[str]]:
-    if not requirement.mandatory_skills:
-        raise ValueError("mandatory_skills must not be empty")
-
+def _profile_skill_levels(profile: ConsultantProfile) -> dict[str, int]:
     profile_skills: dict[str, int] = {}
     for skill in profile.skills:
         normalized_name = _normalize_text(skill.name)
         if normalized_name in profile_skills:
-            raise ValueError(f"duplicate normalized profile skill: {skill.name}")
+            raise ValueError(
+                f"profile {profile.id} contains duplicate normalized profile skill "
+                f"name: {normalized_name}"
+            )
         profile_skills[normalized_name] = skill.level
+    return profile_skills
+
+
+def _score_skills(
+    profile: ConsultantProfile,
+    requirement: ProjectRequirement,
+) -> tuple[float, list[str], list[str]]:
+    if not requirement.mandatory_skills:
+        raise ValueError("mandatory skills cannot be empty")
+
+    profile_skills = _profile_skill_levels(profile)
 
     partial_scores: list[float] = []
     matched: list[str] = []
@@ -70,26 +78,35 @@ def _score_skills(
             partial_scores.append(level / 5.0)
             matched.append(required_skill)
 
-    preferred_matches = [
+    return mean(partial_scores), matched, missing
+
+
+def _match_preferred_skills(
+    profile: ConsultantProfile,
+    requirement: ProjectRequirement,
+) -> list[str]:
+    profile_skills = _profile_skill_levels(profile)
+    return [
         preferred_skill
         for preferred_skill in requirement.preferred_skills
         if _normalize_text(preferred_skill) in profile_skills
     ]
-    return mean(partial_scores), matched, missing, preferred_matches
 
 
 def _score_industry(
     profile: ConsultantProfile,
     requirement: ProjectRequirement,
 ) -> tuple[float, list[str]]:
-    profile_industries = {
-        _normalize_text(industry) for industry in profile.industry_experience
+    required_industries = {
+        _normalize_text(industry) for industry in requirement.industries
     }
-    matched = [
-        industry
-        for industry in requirement.industries
-        if _normalize_text(industry) in profile_industries
-    ]
+    matched_normalized: set[str] = set()
+    matched: list[str] = []
+    for industry in profile.industry_experience:
+        normalized_industry = _normalize_text(industry)
+        if normalized_industry in required_industries and normalized_industry not in matched_normalized:
+            matched.append(industry)
+            matched_normalized.add(normalized_industry)
     return (1.0 if not requirement.industries or matched else 0.0), matched
 
 
@@ -200,9 +217,8 @@ def score_project_match(
     profile: ConsultantProfile,
     requirement: ProjectRequirement,
 ) -> ProjectMatchResult:
-    skills_score, matched_required, missing_required, matched_preferred = _score_skills(
-        profile, requirement
-    )
+    skills_score, matched_required, missing_required = _score_skills(profile, requirement)
+    matched_preferred = _match_preferred_skills(profile, requirement)
     industry_score, matched_industries = _score_industry(profile, requirement)
     seniority_role_score, seniority_explanation, role_explanation, matched_roles = (
         _score_seniority_and_role(profile, requirement)

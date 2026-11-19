@@ -162,10 +162,25 @@ def test_missing_and_matched_mandatory_skills_are_explained():
     assert "Python" in result.warnings[0]
 
 
+def test_multiple_mandatory_skills_use_arithmetic_mean():
+    result = score_project_match(
+        make_profile(
+            skills=[
+                {"megnevezés": "Power BI", "szint": 5},
+                {"megnevezés": "Python", "szint": 3},
+            ]
+        ),
+        make_requirement(mandatory_skills=["Power BI", "Python"]),
+    )
+
+    assert result.skills_score == pytest.approx(0.8)
+
+
 def test_duplicate_normalized_profile_skills_raise_value_error():
-    with pytest.raises(ValueError, match="duplicate normalized profile skill"):
+    with pytest.raises(ValueError) as error:
         score_project_match(
             make_profile(
+                profile_id="P-DUPLICATE",
                 skills=[
                     {"megnevezés": "Power BI", "szint": 4},
                     {"megnevezés": " power  bi ", "szint": 5},
@@ -173,10 +188,13 @@ def test_duplicate_normalized_profile_skills_raise_value_error():
             ),
             make_requirement(),
         )
+    message = str(error.value)
+    assert "P-DUPLICATE" in message
+    assert "power bi" in message
 
 
 def test_empty_mandatory_skills_raise_value_error():
-    with pytest.raises(ValueError, match="mandatory_skills"):
+    with pytest.raises(ValueError, match="mandatory skills.*empty"):
         score_project_match(make_profile(), make_requirement(mandatory_skills=[]))
 
 
@@ -191,7 +209,7 @@ def test_preferred_skills_are_collected_but_do_not_change_total_score():
         },
     )
     requirement_with_preferred = make_requirement(
-        preferred_skills=["Power BI"],
+        preferred_skills=[" power  bi ", "Python"],
         weights=requirement_without_preferred.model_dump(by_alias=True)["súlyok"],
     )
     profile = make_profile()
@@ -199,7 +217,7 @@ def test_preferred_skills_are_collected_but_do_not_change_total_score():
     without_preferred = score_project_match(profile, requirement_without_preferred)
     with_preferred = score_project_match(profile, requirement_with_preferred)
 
-    assert with_preferred.matched_preferred_skills == ["Power BI"]
+    assert with_preferred.matched_preferred_skills == [" power  bi "]
     assert with_preferred.total_score == without_preferred.total_score
 
 
@@ -218,11 +236,11 @@ def test_industry_score_rules(industries, profile_industries, expected):
 
 def test_all_matching_industries_are_collected():
     result = score_project_match(
-        make_profile(industries=["bank", "energy"]),
+        make_profile(industries=[" energy ", "BANK", "bank", "Energy"]),
         make_requirement(industries=["bank", "energy"]),
     )
 
-    assert result.matched_industries == ["bank", "energy"]
+    assert result.matched_industries == [" energy ", "BANK"]
 
 
 @pytest.mark.parametrize(
