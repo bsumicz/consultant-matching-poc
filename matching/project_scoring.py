@@ -1,10 +1,12 @@
 from __future__ import annotations
 
+from collections.abc import Iterator
 from dataclasses import dataclass
 from statistics import mean
 
 from matching.models import (
     ConsultantProfile,
+    LanguageRequirement,
     ProjectMatchResult,
     ProjectRequirement,
     ScoreComponent,
@@ -25,12 +27,12 @@ GRADE_RANK = {
 }
 
 LANGUAGE_LEVEL_RANK = {
-    "a1": 1,
-    "a2": 2,
-    "b1": 3,
-    "b2": 4,
-    "c1": 5,
-    "c2": 6,
+    "A1": 1,
+    "A2": 2,
+    "B1": 3,
+    "B2": 4,
+    "C1": 5,
+    "C2": 6,
 }
 
 
@@ -45,6 +47,29 @@ class _SeniorityRoleScores:
     position_matches: bool
     grade_rank_difference: int
     matched_project_roles: list[str]
+
+
+@dataclass(frozen=True)
+class _LanguageRequirementScore:
+    language: str
+    minimum_level: str
+    matched_profile_level: str | None
+    partial_score: float
+    required: bool
+    satisfied: bool
+    missing: bool
+    below_required_level: bool
+
+
+@dataclass(frozen=True)
+class _LanguageScores:
+    language_score: float
+    requirement_scores: list[_LanguageRequirementScore]
+    missing_required_languages: list[str]
+
+    def __iter__(self) -> Iterator[float | list[str]]:
+        yield self.language_score
+        yield self.missing_required_languages
 
 
 def _normalize_text(value: str) -> str:
@@ -125,7 +150,7 @@ def _score_industry(
 
 
 def _rank_or_error(value: str, ranking: dict[str, int], description: str) -> int:
-    normalized = _normalize_text(value)
+    normalized = _normalize_text(value).upper()
     try:
         return ranking[normalized]
     except KeyError as exc:
@@ -221,43 +246,85 @@ def _score_seniority_and_role(
     )
 
 
+def _profile_language_levels(profile: ConsultantProfile) -> dict[str, str]:
+    profile_languages: dict[str, str] = {}
+    for language in profile.languages:
+        normalized_language = _normalize_text(language.language)
+        if normalized_language in profile_languages:
+            raise ValueError(
+                f"profile {profile.id} contains duplicate normalized profile language: "
+                f"{normalized_language}"
+            )
+        _rank_or_error(
+            language.level,
+            LANGUAGE_LEVEL_RANK,
+            "profile language level",
+        )
+        profile_languages[normalized_language] = language.level
+    return profile_languages
+
+
+def _score_language_requirement(
+    profile: ConsultantProfile,
+    language_requirement: LanguageRequirement,
+) -> _LanguageRequirementScore:
+    profile_languages = _profile_language_levels(profile)
+    minimum_rank = _rank_or_error(
+        language_requirement.minimum_level,
+        LANGUAGE_LEVEL_RANK,
+        "required language level from requirement",
+    )
+    profile_level = profile_languages.get(
+        _normalize_text(language_requirement.language)
+    )
+    below_required_level = False
+    if profile_level is None:
+        score = 0.0
+    else:
+        profile_level_rank = _rank_or_error(
+            profile_level,
+            LANGUAGE_LEVEL_RANK,
+            "profile language level",
+        )
+        below_required_level = profile_level_rank < minimum_rank
+        score = 1.0 if not below_required_level else 0.0
+    return _LanguageRequirementScore(
+        language=language_requirement.language,
+        minimum_level=language_requirement.minimum_level,
+        matched_profile_level=profile_level,
+        partial_score=score,
+        required=language_requirement.required,
+        satisfied=score == 1.0,
+        missing=profile_level is None,
+        below_required_level=below_required_level,
+    )
+
+
 def _score_languages(
     profile: ConsultantProfile,
     requirement: ProjectRequirement,
-) -> tuple[float, list[str]]:
+) -> _LanguageScores:
     if not requirement.language_requirements:
         raise ValueError("language_requirements must not be empty")
 
-    profile_languages = {
-        _normalize_text(language.language): language.level
-        for language in profile.languages
-    }
+    _profile_language_levels(profile)
+
     required_scores: list[float] = []
     optional_scores: list[float] = []
     missing_required: list[str] = []
+    requirement_scores: list[_LanguageRequirementScore] = []
     for language_requirement in requirement.language_requirements:
-        minimum_rank = _rank_or_error(
-            language_requirement.minimum_level,
-            LANGUAGE_LEVEL_RANK,
-            "required language level",
+        language_score_details = _score_language_requirement(
+            profile,
+            language_requirement,
         )
-        profile_level = profile_languages.get(
-            _normalize_text(language_requirement.language)
-        )
-        score = 0.0
-        if profile_level is not None:
-            profile_level_rank = _rank_or_error(
-                profile_level,
-                LANGUAGE_LEVEL_RANK,
-                "profile language level",
-            )
-            score = 1.0 if profile_level_rank >= minimum_rank else 0.0
+        requirement_scores.append(language_score_details)
         if language_requirement.required:
-            required_scores.append(score)
-            if score == 0.0:
+            required_scores.append(language_score_details.partial_score)
+            if not language_score_details.satisfied:
                 missing_required.append(language_requirement.language)
         else:
-            optional_scores.append(score)
+            optional_scores.append(language_score_details.partial_score)
 
     if required_scores and optional_scores:
         score = mean(required_scores) * 0.8 + mean(optional_scores) * 0.2
@@ -265,7 +332,11 @@ def _score_languages(
         score = mean(required_scores)
     else:
         score = mean(optional_scores)
-    return score, missing_required
+    return _LanguageScores(
+        language_score=score,
+        requirement_scores=requirement_scores,
+        missing_required_languages=missing_required,
+    )
 
 
 def score_project_match(

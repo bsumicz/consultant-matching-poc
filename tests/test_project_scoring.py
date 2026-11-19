@@ -10,6 +10,8 @@ from matching.models import (
 )
 from matching.project_scoring import (
     _score_grade,
+    _score_language_requirement,
+    _score_languages,
     _score_position,
     _score_project_role,
     _score_seniority_and_role,
@@ -509,6 +511,195 @@ def test_unknown_language_levels_raise_value_error():
 def test_empty_language_requirements_raise_value_error():
     with pytest.raises(ValueError, match="language_requirements"):
         score_project_match(make_profile(), make_requirement(language_requirements=[]))
+
+
+@pytest.mark.parametrize(
+    ("profile_level", "minimum_level", "expected"),
+    [("B2", "B2", 1.0), ("C1", "B2", 1.0), ("B1", "B2", 0.0)],
+)
+def test_language_requirement_helper_scores_level_boundaries(
+    profile_level, minimum_level, expected
+):
+    details = _score_language_requirement(
+        make_profile(
+            languages=[
+                {
+                    "nyelv": "angol",
+                    "szint": profile_level,
+                    "nyelvvizsga": "igen",
+                    "nyelvvizsga_típusa": "IELTS",
+                }
+            ]
+        ),
+        make_requirement(
+            language_requirements=[
+                {"nyelv": "angol", "minimum_szint": minimum_level}
+            ]
+        ).language_requirements[0],
+    )
+
+    assert details.partial_score == expected
+    assert details.matched_profile_level == profile_level
+    assert details.satisfied is (expected == 1.0)
+    assert details.missing is False
+    assert details.below_required_level is (expected == 0.0)
+
+
+def test_language_requirement_helper_handles_missing_and_normalized_names():
+    profile = make_profile(
+        languages=[
+            {
+                "nyelv": "  ANGOL ",
+                "szint": "B2",
+                "nyelvvizsga": "igen",
+                "nyelvvizsga_típusa": "IELTS",
+            }
+        ]
+    )
+    matching = _score_language_requirement(
+        profile,
+        make_requirement(
+            language_requirements=[{"nyelv": " angol ", "minimum_szint": "B2"}]
+        ).language_requirements[0],
+    )
+    missing = _score_language_requirement(
+        profile,
+        make_requirement(
+            language_requirements=[
+                {"nyelv": "üzleti angol", "minimum_szint": "B2"}
+            ]
+        ).language_requirements[0],
+    )
+
+    assert matching.partial_score == 1.0
+    assert matching.matched_profile_level == "B2"
+    assert missing.partial_score == 0.0
+    assert missing.matched_profile_level is None
+    assert missing.missing is True
+
+
+def test_unknown_language_levels_identify_source_and_value():
+    with pytest.raises(ValueError, match="unknown profile language level.*X9"):
+        _score_language_requirement(
+            make_profile(
+                languages=[
+                    {
+                        "nyelv": "angol",
+                        "szint": "X9",
+                        "nyelvvizsga": "nem",
+                        "nyelvvizsga_típusa": "",
+                    }
+                ]
+            ),
+            make_requirement().language_requirements[0],
+        )
+
+    with pytest.raises(ValueError, match="unknown required language level.*X9"):
+        _score_language_requirement(
+            make_profile(),
+            make_requirement(
+                language_requirements=[{"nyelv": "angol", "minimum_szint": "X9"}]
+            ).language_requirements[0],
+        )
+
+
+def test_duplicate_normalized_profile_languages_raise_with_profile_context():
+    with pytest.raises(ValueError, match="P-LANGUAGE-DUPLICATE.*angol"):
+        _score_languages(
+            make_profile(
+                profile_id="P-LANGUAGE-DUPLICATE",
+                languages=[
+                    {
+                        "nyelv": "angol",
+                        "szint": "B2",
+                        "nyelvvizsga": "igen",
+                        "nyelvvizsga_típusa": "IELTS",
+                    },
+                    {
+                        "nyelv": " ANGOL ",
+                        "szint": "C1",
+                        "nyelvvizsga": "igen",
+                        "nyelvvizsga_típusa": "IELTS",
+                    },
+                ],
+            ),
+            make_requirement(),
+        )
+
+
+def test_language_score_uses_required_optional_averages_and_preserves_order():
+    profile = make_profile(
+        languages=[
+            {
+                "nyelv": "angol",
+                "szint": "C1",
+                "nyelvvizsga": "igen",
+                "nyelvvizsga_típusa": "IELTS",
+            },
+            {
+                "nyelv": "német",
+                "szint": "B1",
+                "nyelvvizsga": "igen",
+                "nyelvvizsga_típusa": "Goethe",
+            },
+        ]
+    )
+    details = _score_languages(
+        profile,
+        make_requirement(
+            language_requirements=[
+                {"nyelv": "angol", "minimum_szint": "C2", "kötelező": True},
+                {"nyelv": "német", "minimum_szint": "B1", "kötelező": False},
+                {"nyelv": "francia", "minimum_szint": "B2", "kötelező": True},
+            ]
+        ),
+    )
+
+    assert details.language_score == pytest.approx(0.2)
+    assert [item.language for item in details.requirement_scores] == [
+        "angol",
+        "német",
+        "francia",
+    ]
+    assert details.missing_required_languages == ["angol", "francia"]
+    assert details.requirement_scores[1].required is False
+
+
+@pytest.mark.parametrize(
+    "language_requirements",
+    [
+        [
+            {"nyelv": "angol", "minimum_szint": "B2", "kötelező": True},
+            {"nyelv": "német", "minimum_szint": "B2", "kötelező": True},
+        ],
+        [
+            {"nyelv": "angol", "minimum_szint": "B2", "kötelező": False},
+            {"nyelv": "német", "minimum_szint": "B2", "kötelező": False},
+        ],
+    ],
+)
+def test_language_score_averages_when_requirements_have_one_type(language_requirements):
+    details = _score_languages(
+        make_profile(),
+        make_requirement(language_requirements=language_requirements),
+    )
+
+    assert details.language_score == pytest.approx(0.5)
+    assert 0.0 <= details.language_score <= 1.0
+
+
+def test_language_scoring_does_not_modify_inputs_and_is_repeatable():
+    profile = make_profile()
+    requirement = make_requirement()
+    original_profile = profile.model_dump()
+    original_requirement = requirement.model_dump()
+
+    first = _score_languages(profile, requirement)
+    second = _score_languages(profile, requirement)
+
+    assert first == second
+    assert profile.model_dump() == original_profile
+    assert requirement.model_dump() == original_requirement
 
 
 def test_weighted_components_sum_to_total_and_explanations_are_hungarian():
