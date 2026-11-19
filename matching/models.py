@@ -218,3 +218,47 @@ class MentoringRequest(ModelBase):
                 "exactly one of languages or language requirements must be provided"
             )
         return self
+
+
+class ScoreComponent(ModelBase):
+    raw_score: float = Field(ge=0.0, le=1.0)
+    weight: float = Field(ge=0.0, le=1.0)
+    weighted_score: float = Field(ge=0.0, le=1.0)
+    explanation: str
+
+
+class ProjectMatchResult(ModelBase):
+    profile_id: str
+    profile_name: str
+    requirement_id: str
+    total_score: float = Field(ge=0.0, le=1.0)
+    status: Literal["strong_match", "partial_match", "significant_gap"]
+    skills_score: float = Field(ge=0.0, le=1.0)
+    industry_score: float = Field(ge=0.0, le=1.0)
+    seniority_role_score: float = Field(ge=0.0, le=1.0)
+    language_score: float = Field(ge=0.0, le=1.0)
+    score_breakdown: dict[str, ScoreComponent]
+    matched_required_skills: list[str]
+    missing_required_skills: list[str]
+    matched_preferred_skills: list[str]
+    matched_industries: list[str]
+    matched_project_roles: list[str]
+    missing_required_languages: list[str]
+    warnings: list[str]
+
+    @model_validator(mode="after")
+    def validate_score_breakdown(self) -> ProjectMatchResult:
+        expected_keys = {
+            "kötelező_kompetenciák",
+            "iparági_tapasztalat",
+            "senioritás_projektszerep",
+            "nyelvtudás",
+        }
+        if set(self.score_breakdown) != expected_keys:
+            raise ValueError("score_breakdown must contain exactly the four project components")
+        weighted_total = sum(
+            component.weighted_score for component in self.score_breakdown.values()
+        )
+        if abs(weighted_total - self.total_score) > 1e-9:
+            raise ValueError("score breakdown must sum to total_score")
+        return self

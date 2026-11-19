@@ -1,0 +1,616 @@
+from copy import deepcopy
+
+import pytest
+
+from matching.loader import load_all_data
+from matching.models import (
+    ConsultantProfile,
+    ProjectMatchResult,
+    ProjectRequirement,
+)
+from matching.project_scoring import rank_project_matches, score_project_match
+from test_data_files import DATA_DIR, get_profiles, get_project_requirements
+
+
+def make_profile(
+    *,
+    profile_id="P-TEST",
+    grade="T2",
+    position="szakértő",
+    skills=None,
+    industries=None,
+    roles=None,
+    languages=None,
+):
+    data = deepcopy(get_profiles()[0])
+    data["id"] = profile_id
+    data["grade"] = grade
+    data["pozíció"] = position
+    data["készségek_és_kompetenciák"] = (
+        skills
+        if skills is not None
+        else [{"megnevezés": "Power BI", "szint": 5}]
+    )
+    data["iparági_tapasztalatok"] = (
+        industries if industries is not None else ["bank"]
+    )
+    data["szakmai_tapasztalatok"] = [
+        {
+            "projekt": "Tesztprojekt",
+            "szerep": role,
+            "iparág": "bank",
+            "év": 2024,
+        }
+        for role in (roles if roles is not None else ["elemző"])
+    ]
+    data["nyelvtudás"] = (
+        languages
+        if languages is not None
+        else [
+            {
+                "nyelv": "angol",
+                "szint": "C1",
+                "nyelvvizsga": "igen",
+                "nyelvvizsga_típusa": "IELTS",
+            }
+        ]
+    )
+    return ConsultantProfile.model_validate(data)
+
+
+def make_requirement(
+    *,
+    requirement_id="PROJ-TEST",
+    mandatory_skills=None,
+    preferred_skills=None,
+    industries=None,
+    positions=None,
+    minimum_grade="T2",
+    roles=None,
+    language_requirements=None,
+    weights=None,
+):
+    data = deepcopy(get_project_requirements()[0])
+    data["id"] = requirement_id
+    data["kötelező_kompetenciák"] = (
+        mandatory_skills if mandatory_skills is not None else ["Power BI"]
+    )
+    data["előnyt_jelent"] = (
+        preferred_skills if preferred_skills is not None else []
+    )
+    data["iparágak"] = industries if industries is not None else ["bank"]
+    data["senioritás"] = {
+        "pozíciók": positions if positions is not None else ["szakértő"],
+        "grade_minimum": minimum_grade,
+    }
+    data["elvárt_projektszerep"] = roles if roles is not None else ["elemző"]
+    data["nyelvi_követelmények"] = (
+        language_requirements
+        if language_requirements is not None
+        else [{"nyelv": "angol", "minimum_szint": "B2"}]
+    )
+    data["súlyok"] = (
+        weights
+        if weights is not None
+        else {
+            "kötelező_kompetenciák": 0.25,
+            "iparági_tapasztalat": 0.25,
+            "senioritás_projektszerep": 0.25,
+            "nyelvtudás": 0.25,
+        }
+    )
+    return ProjectRequirement.model_validate(data)
+
+
+def test_normalization_matches_case_and_whitespace_but_not_powerbi():
+    profile = make_profile(
+        skills=[{"megnevezés": "  POWER   BI ", "szint": 5}],
+    )
+    requirement = make_requirement(
+        mandatory_skills=["Power BI"],
+        industries=[],
+        roles=["other"],
+        language_requirements=[{"nyelv": "angol", "minimum_szint": "B2"}],
+        weights={
+            "kötelező_kompetenciák": 1.0,
+            "iparági_tapasztalat": 0.0,
+            "senioritás_projektszerep": 0.0,
+            "nyelvtudás": 0.0,
+        },
+    )
+
+    matched = score_project_match(profile, requirement)
+    assert matched.skills_score == pytest.approx(1.0)
+
+    unmatched = score_project_match(
+        make_profile(skills=[{"megnevezés": "PowerBI", "szint": 5}]),
+        requirement,
+    )
+    assert unmatched.skills_score == pytest.approx(0.0)
+
+
+@pytest.mark.parametrize(
+    ("level", "expected"),
+    [(5, 1.0), (3, 0.6)],
+)
+def test_mandatory_skill_score_uses_level_divided_by_five(level, expected):
+    result = score_project_match(
+        make_profile(skills=[{"megnevezés": "Power BI", "szint": level}]),
+        make_requirement(
+            industries=[],
+            roles=["other"],
+            weights={
+                "kötelező_kompetenciák": 1.0,
+                "iparági_tapasztalat": 0.0,
+                "senioritás_projektszerep": 0.0,
+                "nyelvtudás": 0.0,
+            },
+        ),
+    )
+
+    assert result.skills_score == pytest.approx(expected)
+
+
+def test_missing_and_matched_mandatory_skills_are_explained():
+    result = score_project_match(
+        make_profile(),
+        make_requirement(mandatory_skills=["Power BI", "Python"]),
+    )
+
+    assert result.matched_required_skills == ["Power BI"]
+    assert result.missing_required_skills == ["Python"]
+    assert "Python" in result.warnings[0]
+
+
+def test_duplicate_normalized_profile_skills_raise_value_error():
+    with pytest.raises(ValueError, match="duplicate normalized profile skill"):
+        score_project_match(
+            make_profile(
+                skills=[
+                    {"megnevezés": "Power BI", "szint": 4},
+                    {"megnevezés": " power  bi ", "szint": 5},
+                ]
+            ),
+            make_requirement(),
+        )
+
+
+def test_empty_mandatory_skills_raise_value_error():
+    with pytest.raises(ValueError, match="mandatory_skills"):
+        score_project_match(make_profile(), make_requirement(mandatory_skills=[]))
+
+
+def test_preferred_skills_are_collected_but_do_not_change_total_score():
+    requirement_without_preferred = make_requirement(
+        preferred_skills=[],
+        weights={
+            "kötelező_kompetenciák": 1.0,
+            "iparági_tapasztalat": 0.0,
+            "senioritás_projektszerep": 0.0,
+            "nyelvtudás": 0.0,
+        },
+    )
+    requirement_with_preferred = make_requirement(
+        preferred_skills=["Power BI"],
+        weights=requirement_without_preferred.model_dump(by_alias=True)["súlyok"],
+    )
+    profile = make_profile()
+
+    without_preferred = score_project_match(profile, requirement_without_preferred)
+    with_preferred = score_project_match(profile, requirement_with_preferred)
+
+    assert with_preferred.matched_preferred_skills == ["Power BI"]
+    assert with_preferred.total_score == without_preferred.total_score
+
+
+@pytest.mark.parametrize(
+    ("industries", "profile_industries", "expected"),
+    [([], ["bank"], 1.0), (["bank", "energy"], ["bank"], 1.0), (["energy"], ["bank"], 0.0)],
+)
+def test_industry_score_rules(industries, profile_industries, expected):
+    result = score_project_match(
+        make_profile(industries=profile_industries),
+        make_requirement(industries=industries),
+    )
+
+    assert result.industry_score == pytest.approx(expected)
+
+
+def test_all_matching_industries_are_collected():
+    result = score_project_match(
+        make_profile(industries=["bank", "energy"]),
+        make_requirement(industries=["bank", "energy"]),
+    )
+
+    assert result.matched_industries == ["bank", "energy"]
+
+
+@pytest.mark.parametrize(
+    ("profile_grade", "minimum_grade", "expected"),
+    [("T2", "T2", 1.0), ("T3", "T2", 1.0), ("T1", "T2", 0.5), ("J2", "T2", 0.0)],
+)
+def test_grade_score_boundaries(profile_grade, minimum_grade, expected):
+    result = score_project_match(
+        make_profile(grade=profile_grade, position="other", roles=["other"]),
+        make_requirement(
+            minimum_grade=minimum_grade,
+            positions=["szakértő"],
+            roles=["elemző"],
+        ),
+    )
+
+    assert result.score_breakdown["senioritás_projektszerep"].raw_score == pytest.approx(
+        expected * 0.7 * 0.5
+    )
+
+
+def test_position_and_project_role_matches_are_collected():
+    result = score_project_match(make_profile(), make_requirement())
+
+    assert result.seniority_role_score == pytest.approx(1.0)
+    assert result.matched_project_roles == ["elemző"]
+
+
+@pytest.mark.parametrize("grade", ["unknown"])
+def test_unknown_profile_grade_raises_value_error(grade):
+    with pytest.raises(ValueError, match="unknown profile grade"):
+        score_project_match(make_profile(grade=grade), make_requirement())
+
+
+def test_unknown_minimum_grade_raises_value_error():
+    with pytest.raises(ValueError, match="unknown minimum grade"):
+        score_project_match(make_profile(), make_requirement(minimum_grade="unknown"))
+
+
+def test_empty_project_roles_raise_value_error():
+    with pytest.raises(ValueError, match="expected_project_roles"):
+        score_project_match(make_profile(), make_requirement(roles=[]))
+
+
+@pytest.mark.parametrize(
+    ("profile_level", "minimum_level", "expected"),
+    [("B2", "B2", 1.0), ("C1", "B2", 1.0), ("B1", "B2", 0.0)],
+)
+def test_language_level_boundaries(profile_level, minimum_level, expected):
+    result = score_project_match(
+        make_profile(
+            languages=[
+                {
+                    "nyelv": "angol",
+                    "szint": profile_level,
+                    "nyelvvizsga": "igen",
+                    "nyelvvizsga_típusa": "IELTS",
+                }
+            ]
+        ),
+        make_requirement(
+            language_requirements=[
+                {"nyelv": "angol", "minimum_szint": minimum_level}
+            ],
+        ),
+    )
+
+    assert result.language_score == pytest.approx(expected)
+
+
+def test_missing_required_language_is_collected_but_optional_miss_is_not():
+    result = score_project_match(
+        make_profile(languages=[]),
+        make_requirement(
+            language_requirements=[
+                {"nyelv": "angol", "minimum_szint": "B2", "kötelező": True},
+                {"nyelv": "német", "minimum_szint": "B1", "kötelező": False},
+            ],
+        ),
+    )
+
+    assert result.language_score == pytest.approx(0.0)
+    assert result.missing_required_languages == ["angol"]
+    assert "német" not in result.missing_required_languages
+
+
+@pytest.mark.parametrize(
+    ("requirements", "expected"),
+    [
+        ([{"nyelv": "angol", "minimum_szint": "B2"}], 1.0),
+        ([{"nyelv": "angol", "minimum_szint": "B2", "kötelező": False}], 1.0),
+        (
+            [
+                {"nyelv": "angol", "minimum_szint": "C2", "kötelező": True},
+                {"nyelv": "német", "minimum_szint": "B2", "kötelező": False},
+            ],
+            0.2,
+        ),
+    ],
+)
+def test_language_averaging_rules(requirements, expected):
+    languages = None
+    if expected == 0.2:
+        languages = [
+            {
+                "nyelv": "angol",
+                "szint": "C1",
+                "nyelvvizsga": "igen",
+                "nyelvvizsga_típusa": "IELTS",
+            },
+            {
+                "nyelv": "német",
+                "szint": "B2",
+                "nyelvvizsga": "igen",
+                "nyelvvizsga_típusa": "Goethe",
+            },
+        ]
+    result = score_project_match(
+        make_profile(languages=languages),
+        make_requirement(language_requirements=requirements),
+    )
+
+    assert result.language_score == pytest.approx(expected)
+
+
+def test_unknown_language_levels_raise_value_error():
+    with pytest.raises(ValueError, match="unknown profile language level"):
+        score_project_match(
+            make_profile(
+                languages=[
+                    {
+                        "nyelv": "angol",
+                        "szint": "X1",
+                        "nyelvvizsga": "nem",
+                        "nyelvvizsga_típusa": "",
+                    }
+                ]
+            ),
+            make_requirement(),
+        )
+
+    with pytest.raises(ValueError, match="unknown required language level"):
+        score_project_match(
+            make_profile(),
+            make_requirement(
+                language_requirements=[{"nyelv": "angol", "minimum_szint": "X1"}]
+            ),
+        )
+
+
+def test_empty_language_requirements_raise_value_error():
+    with pytest.raises(ValueError, match="language_requirements"):
+        score_project_match(make_profile(), make_requirement(language_requirements=[]))
+
+
+def test_weighted_components_sum_to_total_and_explanations_are_hungarian():
+    result = score_project_match(make_profile(), make_requirement())
+
+    assert result.total_score == pytest.approx(
+        sum(component.weighted_score for component in result.score_breakdown.values())
+    )
+    assert all(component.explanation for component in result.score_breakdown.values())
+    assert any(ord(character) > 127 for character in result.score_breakdown["nyelvtudás"].explanation)
+
+
+@pytest.mark.parametrize(
+    ("weights", "profile", "expected_status"),
+    [
+        (
+            {
+                "kötelező_kompetenciák": 0.75,
+                "iparági_tapasztalat": 0.25,
+                "senioritás_projektszerep": 0.0,
+                "nyelvtudás": 0.0,
+            },
+            make_profile(industries=[]),
+            "strong_match",
+        ),
+        (
+            {
+                "kötelező_kompetenciák": 0.5,
+                "iparági_tapasztalat": 0.5,
+                "senioritás_projektszerep": 0.0,
+                "nyelvtudás": 0.0,
+            },
+            make_profile(industries=[]),
+            "partial_match",
+        ),
+        (
+            {
+                "kötelező_kompetenciák": 0.25,
+                "iparági_tapasztalat": 0.25,
+                "senioritás_projektszerep": 0.25,
+                "nyelvtudás": 0.25,
+            },
+            make_profile(industries=["other"], roles=["other"], languages=[]),
+            "significant_gap",
+        ),
+    ],
+)
+def test_status_boundaries(weights, profile, expected_status):
+    requirement = make_requirement(weights=weights)
+    result = score_project_match(profile, requirement)
+
+    assert result.status == expected_status
+
+
+def test_high_score_with_missing_required_skill_is_partial_match():
+    result = score_project_match(
+        make_profile(),
+        make_requirement(
+            mandatory_skills=["Python"],
+            industries=["bank"],
+            weights={
+                "kötelező_kompetenciák": 0.5,
+                "iparági_tapasztalat": 0.5,
+                "senioritás_projektszerep": 0.0,
+                "nyelvtudás": 0.0,
+            },
+        ),
+    )
+
+    assert result.total_score == pytest.approx(0.5)
+    assert result.status == "partial_match"
+
+
+def test_high_score_with_missing_required_language_is_partial_match():
+    result = score_project_match(
+        make_profile(languages=[]),
+        make_requirement(
+            language_requirements=[{"nyelv": "német", "minimum_szint": "B2"}],
+            industries=["bank"],
+            weights={
+                "kötelező_kompetenciák": 0.0,
+                "iparági_tapasztalat": 0.5,
+                "senioritás_projektszerep": 0.0,
+                "nyelvtudás": 0.5,
+            },
+        ),
+    )
+
+    assert result.total_score == pytest.approx(0.5)
+    assert result.status == "partial_match"
+
+
+def test_ranking_is_deterministic_and_does_not_change_input_order():
+    profiles = [
+        make_profile(profile_id="P-002", skills=[{"megnevezés": "Power BI", "szint": 3}]),
+        make_profile(profile_id="P-001", skills=[{"megnevezés": "Power BI", "szint": 5}]),
+    ]
+    original_order = [profile.id for profile in profiles]
+    requirement = make_requirement(
+        weights={
+            "kötelező_kompetenciák": 1.0,
+            "iparági_tapasztalat": 0.0,
+            "senioritás_projektszerep": 0.0,
+            "nyelvtudás": 0.0,
+        },
+    )
+
+    ranked = rank_project_matches(profiles, requirement)
+
+    assert [result.profile_id for result in ranked] == ["P-001", "P-002"]
+    assert [profile.id for profile in profiles] == original_order
+
+
+def test_ranking_tie_breakers():
+    skill_requirement = make_requirement(
+        industries=["bank"],
+        weights={
+            "kötelező_kompetenciák": 0.5,
+            "iparági_tapasztalat": 0.5,
+            "senioritás_projektszerep": 0.0,
+            "nyelvtudás": 0.0,
+        },
+    )
+    skill_profiles = [
+        make_profile(profile_id="P-low", industries=["other"]),
+        make_profile(profile_id="P-high", industries=["bank"], skills=[]),
+    ]
+    assert [
+        result.profile_id for result in rank_project_matches(skill_profiles, skill_requirement)
+    ] == ["P-low", "P-high"]
+
+    preferred_requirement = make_requirement(
+        preferred_skills=["Power BI"],
+        weights={
+            "kötelező_kompetenciák": 0.0,
+            "iparági_tapasztalat": 1.0,
+            "senioritás_projektszerep": 0.0,
+            "nyelvtudás": 0.0,
+        },
+    )
+    preferred_profiles = [
+        make_profile(profile_id="P-no-preferred", skills=[{"megnevezés": "Other", "szint": 5}]),
+        make_profile(profile_id="P-preferred"),
+    ]
+    assert [
+        result.profile_id
+        for result in rank_project_matches(preferred_profiles, preferred_requirement)
+    ] == ["P-preferred", "P-no-preferred"]
+
+    seniority_requirement = make_requirement(
+        industries=["bank"],
+        weights={
+            "kötelező_kompetenciák": 0.0,
+            "iparági_tapasztalat": 0.5,
+            "senioritás_projektszerep": 0.5,
+            "nyelvtudás": 0.0,
+        },
+    )
+    seniority_profiles = [
+        make_profile(
+            profile_id="P-low-seniority",
+            grade="J2",
+            position="other",
+            roles=["other"],
+            industries=["bank"],
+        ),
+        make_profile(
+            profile_id="P-high-seniority",
+            grade="T2",
+            position="szakértő",
+            roles=["elemző"],
+            industries=["other"],
+        ),
+    ]
+    assert [
+        result.profile_id
+        for result in rank_project_matches(seniority_profiles, seniority_requirement)
+    ] == ["P-high-seniority", "P-low-seniority"]
+
+    id_profiles = [
+        make_profile(profile_id="P-002"),
+        make_profile(profile_id="P-001"),
+    ]
+    assert [
+        result.profile_id
+        for result in rank_project_matches(id_profiles, make_requirement())
+    ] == ["P-001", "P-002"]
+
+
+@pytest.mark.parametrize("limit, expected_count", [(None, 2), (3, 2), (0, 0)])
+def test_ranking_limit(limit, expected_count):
+    results = rank_project_matches(
+        [make_profile(profile_id="P-1"), make_profile(profile_id="P-2")],
+        make_requirement(),
+        limit=limit,
+    )
+
+    assert len(results) == expected_count
+
+
+def test_negative_ranking_limit_raises_value_error():
+    with pytest.raises(ValueError, match="non-negative"):
+        rank_project_matches([], make_requirement(), limit=-1)
+
+
+def test_real_data_produces_400_valid_deterministic_results():
+    profiles, requirements, _ = load_all_data(DATA_DIR)
+    first_run = [
+        score_project_match(profile, requirement)
+        for requirement in requirements
+        for profile in profiles
+    ]
+    second_run = [
+        score_project_match(profile, requirement)
+        for requirement in requirements
+        for profile in profiles
+    ]
+
+    assert len(first_run) == 400
+    assert all(isinstance(result, ProjectMatchResult) for result in first_run)
+    assert all(0.0 <= result.total_score <= 1.0 for result in first_run)
+    assert all(
+        0.0 <= score <= 1.0
+        for result in first_run
+        for score in (
+            result.skills_score,
+            result.industry_score,
+            result.seniority_role_score,
+            result.language_score,
+        )
+    )
+    assert [result.model_dump() for result in first_run] == [
+        result.model_dump() for result in second_run
+    ]
+    assert all(
+        len(rank_project_matches(profiles, requirement, limit=3)) == 3
+        for requirement in requirements
+    )
