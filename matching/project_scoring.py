@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from dataclasses import dataclass
 from statistics import mean
 
 from matching.models import (
@@ -11,16 +12,16 @@ from matching.models import (
 
 
 GRADE_RANK = {
-    "j1": 1,
-    "j2": 2,
-    "t1": 3,
-    "t2": 4,
-    "t3": 5,
-    "v1": 6,
-    "v2": 7,
-    "v3": 8,
-    "pr": 9,
-    "pa": 10,
+    "J1": 1,
+    "J2": 2,
+    "T1": 3,
+    "T2": 4,
+    "T3": 5,
+    "V1": 6,
+    "V2": 7,
+    "V3": 8,
+    "PR": 9,
+    "PA": 10,
 }
 
 LANGUAGE_LEVEL_RANK = {
@@ -31,6 +32,19 @@ LANGUAGE_LEVEL_RANK = {
     "c1": 5,
     "c2": 6,
 }
+
+
+@dataclass(frozen=True)
+class _SeniorityRoleScores:
+    grade_score: float
+    position_score: float
+    seniority_score: float
+    project_role_score: float
+    seniority_role_score: float
+    grade_meets_minimum: bool
+    position_matches: bool
+    grade_rank_difference: int
+    matched_project_roles: list[str]
 
 
 def _normalize_text(value: str) -> str:
@@ -118,51 +132,92 @@ def _rank_or_error(value: str, ranking: dict[str, int], description: str) -> int
         raise ValueError(f"unknown {description}: {value}") from exc
 
 
-def _score_seniority_and_role(
+def _grade_rank_or_error(value: str, source: str) -> int:
+    normalized = _normalize_text(value).upper()
+    try:
+        return GRADE_RANK[normalized]
+    except KeyError as exc:
+        raise ValueError(f"unknown {source} grade: {value}") from exc
+
+
+def _score_grade(
     profile: ConsultantProfile,
     requirement: ProjectRequirement,
-) -> tuple[float, str, str, list[str]]:
-    minimum_rank = _rank_or_error(
+) -> tuple[float, bool, int]:
+    minimum_rank = _grade_rank_or_error(
         requirement.seniority.minimum_grade,
-        GRADE_RANK,
-        "minimum grade",
+        "minimum grade from requirement",
     )
-    profile_rank = _rank_or_error(profile.grade, GRADE_RANK, "profile grade")
+    profile_rank = _grade_rank_or_error(profile.grade, "profile")
+    grade_rank_difference = profile_rank - minimum_rank
+    grade_meets_minimum = grade_rank_difference >= 0
     grade_score = (
         1.0
-        if profile_rank >= minimum_rank
+        if grade_meets_minimum
         else 0.5
-        if profile_rank == minimum_rank - 1
+        if grade_rank_difference == -1
         else 0.0
     )
+    return grade_score, grade_meets_minimum, grade_rank_difference
 
+
+def _score_position(
+    profile: ConsultantProfile,
+    requirement: ProjectRequirement,
+) -> tuple[float, bool]:
+    if not requirement.seniority.positions:
+        raise ValueError("accepted seniority positions cannot be empty")
     normalized_position = _normalize_text(profile.position)
-    position_score = (
-        1.0
-        if any(
-            normalized_position == _normalize_text(position)
-            for position in requirement.seniority.positions
-        )
-        else 0.0
+    position_matches = any(
+        normalized_position == _normalize_text(position)
+        for position in requirement.seniority.positions
     )
-    seniority_score = grade_score * 0.7 + position_score * 0.3
+    return (1.0 if position_matches else 0.0), position_matches
 
+
+def _score_project_role(
+    profile: ConsultantProfile,
+    requirement: ProjectRequirement,
+) -> tuple[float, list[str]]:
     if not requirement.expected_project_roles:
-        raise ValueError("expected_project_roles must not be empty")
+        raise ValueError("expected_project_roles; project roles cannot be empty")
     expected_roles = {
         _normalize_text(role) for role in requirement.expected_project_roles
     }
-    matched_roles = [
-        experience.role
-        for experience in profile.professional_experience
-        if _normalize_text(experience.role) in expected_roles
-    ]
-    project_role_score = 1.0 if matched_roles else 0.0
-    return (
-        seniority_score * 0.5 + project_role_score * 0.5,
-        "A profil grade- és pozícióegyezése alapján számított érték.",
-        "A profil projekt-szerepei alapján számított érték.",
-        matched_roles,
+    matched_normalized: set[str] = set()
+    matched_roles: list[str] = []
+    for experience in profile.professional_experience:
+        normalized_role = _normalize_text(experience.role)
+        if normalized_role in expected_roles and normalized_role not in matched_normalized:
+            matched_roles.append(experience.role)
+            matched_normalized.add(normalized_role)
+    return (1.0 if matched_roles else 0.0), matched_roles
+
+
+def _score_seniority_and_role(
+    profile: ConsultantProfile,
+    requirement: ProjectRequirement,
+) -> _SeniorityRoleScores:
+    grade_score, grade_meets_minimum, grade_rank_difference = _score_grade(
+        profile,
+        requirement,
+    )
+    position_score, position_matches = _score_position(profile, requirement)
+    seniority_score = grade_score * 0.7 + position_score * 0.3
+    project_role_score, matched_project_roles = _score_project_role(
+        profile,
+        requirement,
+    )
+    return _SeniorityRoleScores(
+        grade_score=grade_score,
+        position_score=position_score,
+        seniority_score=seniority_score,
+        project_role_score=project_role_score,
+        seniority_role_score=seniority_score * 0.5 + project_role_score * 0.5,
+        grade_meets_minimum=grade_meets_minimum,
+        position_matches=position_matches,
+        grade_rank_difference=grade_rank_difference,
+        matched_project_roles=matched_project_roles,
     )
 
 
@@ -220,9 +275,9 @@ def score_project_match(
     skills_score, matched_required, missing_required = _score_skills(profile, requirement)
     matched_preferred = _match_preferred_skills(profile, requirement)
     industry_score, matched_industries = _score_industry(profile, requirement)
-    seniority_role_score, seniority_explanation, role_explanation, matched_roles = (
-        _score_seniority_and_role(profile, requirement)
-    )
+    seniority_role_details = _score_seniority_and_role(profile, requirement)
+    seniority_role_score = seniority_role_details.seniority_role_score
+    matched_roles = seniority_role_details.matched_project_roles
     language_score, missing_required_languages = _score_languages(profile, requirement)
 
     weights = requirement.weights
@@ -277,7 +332,10 @@ def score_project_match(
             raw_score=seniority_role_score,
             weight=weights.seniority_project_role,
             weighted_score=weighted_scores["senioritás_projektszerep"],
-            explanation=f"{seniority_explanation} {role_explanation}",
+            explanation=(
+                "A profil grade- és pozícióegyezése, valamint projekt-szerepei "
+                "alapján számított érték."
+            ),
         ),
         "nyelvtudás": ScoreComponent(
             raw_score=language_score,

@@ -8,7 +8,14 @@ from matching.models import (
     ProjectMatchResult,
     ProjectRequirement,
 )
-from matching.project_scoring import rank_project_matches, score_project_match
+from matching.project_scoring import (
+    _score_grade,
+    _score_position,
+    _score_project_role,
+    _score_seniority_and_role,
+    rank_project_matches,
+    score_project_match,
+)
 from test_data_files import DATA_DIR, get_profiles, get_project_requirements
 
 
@@ -245,7 +252,13 @@ def test_all_matching_industries_are_collected():
 
 @pytest.mark.parametrize(
     ("profile_grade", "minimum_grade", "expected"),
-    [("T2", "T2", 1.0), ("T3", "T2", 1.0), ("T1", "T2", 0.5), ("J2", "T2", 0.0)],
+    [
+        ("T2", "T2", 1.0),
+        ("T3", "T2", 1.0),
+        ("T1", "T2", 0.5),
+        ("J2", "T2", 0.0),
+        ("J1", "T2", 0.0),
+    ],
 )
 def test_grade_score_boundaries(profile_grade, minimum_grade, expected):
     result = score_project_match(
@@ -267,6 +280,108 @@ def test_position_and_project_role_matches_are_collected():
 
     assert result.seniority_role_score == pytest.approx(1.0)
     assert result.matched_project_roles == ["elemző"]
+
+
+def test_grade_helper_is_case_insensitive_and_returns_rank_details():
+    profile = make_profile(grade=" t2 ")
+    requirement = make_requirement(minimum_grade="T2")
+
+    grade_score, meets_minimum, rank_difference = _score_grade(profile, requirement)
+
+    assert grade_score == 1.0
+    assert meets_minimum is True
+    assert rank_difference == 0
+
+
+def test_unknown_grade_errors_identify_source_and_value():
+    with pytest.raises(ValueError, match="unknown profile grade.*X9"):
+        _score_grade(make_profile(grade="X9"), make_requirement())
+    with pytest.raises(ValueError, match="unknown minimum grade from requirement.*X9"):
+        _score_grade(make_profile(), make_requirement(minimum_grade="X9"))
+
+
+def test_position_helper_scores_match_and_mismatch():
+    profile = make_profile(position="  SZAKÉRTŐ ")
+    matching_requirement = make_requirement(positions=["szakértő"])
+    mismatching_requirement = make_requirement(positions=["menedzser"])
+
+    assert _score_position(profile, matching_requirement) == (1.0, True)
+    assert _score_position(profile, mismatching_requirement) == (0.0, False)
+
+
+def test_empty_accepted_positions_raise_value_error():
+    with pytest.raises(ValueError, match="positions cannot be empty"):
+        _score_position(make_profile(), make_requirement(positions=[]))
+
+
+@pytest.mark.parametrize(
+    ("profile_grade", "position", "expected"),
+    [("T2", "other", 0.7), ("T1", "szakértő", 0.65)],
+)
+def test_seniority_score_uses_seventy_thirty_combination(
+    profile_grade, position, expected
+):
+    details = _score_seniority_and_role(
+        make_profile(grade=profile_grade, position=position, roles=["other"]),
+        make_requirement(positions=["szakértő"], roles=["elemző"]),
+    )
+
+    assert details.seniority_score == pytest.approx(expected)
+
+
+def test_project_role_helper_preserves_order_and_removes_duplicates():
+    profile = make_profile(
+        roles=["elemző", "  ELEMZŐ ", "menedzser", "elemző"],
+    )
+    requirement = make_requirement(roles=["elemző", "menedzser"])
+
+    score, matched_roles = _score_project_role(profile, requirement)
+
+    assert score == 1.0
+    assert matched_roles == ["elemző", "menedzser"]
+
+
+def test_project_role_helper_rejects_similar_but_nonidentical_roles():
+    score, matched_roles = _score_project_role(
+        make_profile(roles=["projektmenedzsment"]),
+        make_requirement(roles=["projekt menedzsment"]),
+    )
+
+    assert score == 0.0
+    assert matched_roles == []
+
+
+def test_empty_expected_project_roles_raise_value_error_from_helper():
+    with pytest.raises(ValueError, match="project roles cannot be empty"):
+        _score_project_role(make_profile(), make_requirement(roles=[]))
+
+
+def test_combined_seniority_role_details_are_structured_and_complete():
+    details = _score_seniority_and_role(make_profile(), make_requirement())
+
+    assert details.grade_score == 1.0
+    assert details.position_score == 1.0
+    assert details.seniority_score == 1.0
+    assert details.project_role_score == 1.0
+    assert details.seniority_role_score == 1.0
+    assert details.grade_meets_minimum is True
+    assert details.position_matches is True
+    assert details.grade_rank_difference == 0
+    assert details.matched_project_roles == ["elemző"]
+
+
+def test_seniority_role_helpers_do_not_modify_inputs_and_are_repeatable():
+    profile = make_profile()
+    requirement = make_requirement()
+    original_profile = profile.model_dump()
+    original_requirement = requirement.model_dump()
+
+    first = _score_seniority_and_role(profile, requirement)
+    second = _score_seniority_and_role(profile, requirement)
+
+    assert first == second
+    assert profile.model_dump() == original_profile
+    assert requirement.model_dump() == original_requirement
 
 
 @pytest.mark.parametrize("grade", ["unknown"])
