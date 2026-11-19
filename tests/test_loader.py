@@ -140,6 +140,27 @@ def test_missing_or_invalid_meta_raises_data_load_error(source, tmp_path):
         load_profiles(path)
 
 
+def test_empty_profiles_dataset_is_accepted(tmp_path):
+    path = tmp_path / "profiles.json"
+    write_json(path, {"profilok": [], "meta": {}})
+
+    assert load_profiles(path) == []
+
+
+def test_empty_project_requirements_dataset_is_accepted(tmp_path):
+    path = tmp_path / "project_requirements.json"
+    write_json(path, [])
+
+    assert load_project_requirements(path) == []
+
+
+def test_empty_mentoring_requests_dataset_is_accepted(tmp_path):
+    path = tmp_path / "mentoring_requests.json"
+    write_json(path, [])
+
+    assert load_mentoring_requests(path) == []
+
+
 @pytest.mark.parametrize(
     ("loader", "filename", "source", "dataset"),
     [
