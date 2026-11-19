@@ -2,6 +2,7 @@ import json
 from copy import deepcopy
 from pathlib import Path
 
+
 import pytest
 
 from matching.loader import (
@@ -11,6 +12,7 @@ from matching.loader import (
     load_profiles,
     load_project_requirements,
 )
+from matching.models import ConsultantProfile, MentoringRequest, ProjectRequirement
 from test_data_files import (
     DATA_DIR,
     get_mentoring_requests,
@@ -42,9 +44,9 @@ def test_load_all_data_returns_all_validated_collections():
     assert len(profiles) == 50
     assert len(projects) == 8
     assert len(requests) == 8
-    assert all(type(profile).__name__ == "ConsultantProfile" for profile in profiles)
-    assert all(type(project).__name__ == "ProjectRequirement" for project in projects)
-    assert all(type(request).__name__ == "MentoringRequest" for request in requests)
+    assert all(isinstance(profile, ConsultantProfile) for profile in profiles)
+    assert all(isinstance(project, ProjectRequirement) for project in projects)
+    assert all(isinstance(request, MentoringRequest) for request in requests)
 
 
 def test_utf8_hungarian_fields_and_values_are_preserved():
@@ -119,6 +121,22 @@ def test_missing_profilok_key_raises_data_load_error(tmp_path):
     write_json(path, {"meta": {}})
 
     with pytest.raises(DataLoadError, match=r"missing required key: profilok"):
+        load_profiles(path)
+
+
+@pytest.mark.parametrize(
+    "source",
+    [
+        {"profilok": []},
+        {"profilok": [], "meta": []},
+    ],
+    ids=["missing-meta", "invalid-meta"],
+)
+def test_missing_or_invalid_meta_raises_data_load_error(source, tmp_path):
+    path = tmp_path / "profiles.json"
+    write_json(path, source)
+
+    with pytest.raises(DataLoadError, match=r"unexpected top-level structure"):
         load_profiles(path)
 
 

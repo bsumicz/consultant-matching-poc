@@ -9,7 +9,7 @@ from pydantic import BaseModel, ValidationError
 from matching.models import ConsultantProfile, MentoringRequest, ProjectRequirement
 
 
-class DataLoadError(Exception):
+class DataLoadError(RuntimeError):
     """Raised when a source data file cannot be loaded or validated."""
 
 
