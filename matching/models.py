@@ -47,7 +47,7 @@ class ConsultantProfile(ModelBase):
     name: str = Field(alias="név")
     position: str = Field(alias="pozíció")
     grade: str
-    cost_center: str = Field(alias="cc")
+    competence_center: str = Field(alias="cc")
     languages: list[LanguageKnowledge] = Field(alias="nyelvtudás")
     hobbies: list[str] = Field(alias="hobbi_szabadidő")
     interests: list[str] = Field(alias="érdeklődési_kör")
@@ -101,10 +101,26 @@ class SeniorityRequirement(ModelBase):
 
 
 class ProjectWeights(ModelBase):
-    mandatory_skills: float = Field(alias="kötelező_kompetenciák")
-    industry_experience: float = Field(alias="iparági_tapasztalat")
-    seniority_project_role: float = Field(alias="senioritás_projektszerep")
-    language_knowledge: float = Field(alias="nyelvtudás")
+    mandatory_skills: float = Field(
+        alias="kötelező_kompetenciák",
+        ge=0.0,
+        le=1.0
+    )
+    industry_experience: float = Field(
+        alias="iparági_tapasztalat",
+        ge=0.0,
+        le=1.0
+    )
+    seniority_project_role: float = Field(
+        alias="senioritás_projektszerep",
+        ge=0.0,
+        le=1.0
+    )
+    language_knowledge: float = Field(
+        alias="nyelvtudás",
+        ge=0.0,
+        le=1.0
+    )
 
     @model_validator(mode="after")
     def validate_total(self) -> ProjectWeights:
@@ -139,14 +155,30 @@ class MentoringSeniorityRequirement(ModelBase):
 
 
 class MentoringWeights(ModelBase):
-    topic_competence: float = Field(alias="téma_kompetencia")
-    language: float = Field(alias="nyelv")
-    frequency: float = Field(alias="gyakoriság")
-    industry_preference: float = Field(alias="szakterületi_preferencia")
+    topic_competence: float = Field(
+        alias="téma_kompetencia",
+        ge=0.0,
+        le=1.0,
+    )
+    language: float = Field(
+        alias="nyelv",
+        ge=0.0,
+        le=1.0,
+    )
+    frequency: float = Field(
+        alias="gyakoriság",
+        ge=0.0,
+        le=1.0,
+    )
+    domain_preference: float = Field(
+        alias="szakterületi_preferencia",
+        ge=0.0,
+        le=1.0,
+    )
 
     @model_validator(mode="after")
     def validate_total(self) -> MentoringWeights:
-        total = self.topic_competence + self.language + self.frequency + self.industry_preference
+        total = self.topic_competence + self.language + self.frequency + self.domain_preference
         if abs(total - 1.0) > 1e-9:
             raise ValueError("mentoring weights must sum to 1.0")
         return self
@@ -158,8 +190,13 @@ class MentoringRequest(ModelBase):
     description: str = Field(alias="igény_leírás")
     mentor_availability_required: bool = Field(alias="mentor_elérhető_kötelező")
     topics: list[str] = Field(alias="témák")
-    minimum_competence_level: int | None = Field(default=None, alias="minimum_kompetenciaszint")
-    preferred_cost_centers: list[str] = Field(default_factory=list, alias="preferált_cc")
+    minimum_competence_level: int | None = Field(
+        default=None,
+        alias="minimum_kompetenciaszint",
+        ge=1,
+        le=5,
+    )
+    preferred_competence_centers: list[str] = Field(default_factory=list, alias="preferált_cc")
     minimum_seniority: MentoringSeniorityRequirement | None = Field(
         default=None, alias="minimum_senioritás"
     )
@@ -171,3 +208,13 @@ class MentoringRequest(ModelBase):
     frequency: str = Field(alias="gyakoriság")
     domain_preference: str = Field(alias="szakterületi_preferencia")
     weights: MentoringWeights = Field(alias="súlyok")
+
+    @model_validator(mode="after")
+    def validate_language_input(self) -> MentoringRequest:
+        has_languages = self.languages is not None
+        has_language_requirements = self.language_requirements is not None
+        if has_languages == has_language_requirements:
+            raise ValueError(
+                "exactly one of languages or language requirements must be provided"
+            )
+        return self

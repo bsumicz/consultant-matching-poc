@@ -169,6 +169,27 @@ def test_project_weights_must_sum_to_one():
         ProjectRequirement.model_validate(data)
 
 
+@pytest.mark.parametrize(
+    "weight_key, invalid_value",
+    [
+        pytest.param(weight_key, invalid_value, id=f"{weight_key}-{invalid_value}")
+        for weight_key in (
+            "kötelező_kompetenciák",
+            "iparági_tapasztalat",
+            "senioritás_projektszerep",
+            "nyelvtudás",
+        )
+        for invalid_value in (-0.1, 1.1)
+    ],
+)
+def test_project_weights_must_be_between_zero_and_one(weight_key, invalid_value):
+    data = representative_project()
+    data["súlyok"][weight_key] = invalid_value
+
+    with pytest.raises(ValidationError):
+        ProjectRequirement.model_validate(data)
+
+
 def test_valid_mentoring_request_using_nyelvek():
     request = MentoringRequest.model_validate(representative_mentoring_request())
 
@@ -206,6 +227,54 @@ def test_mentoring_weights_must_sum_to_one():
         MentoringRequest.model_validate(data)
 
 
+@pytest.mark.parametrize(
+    "weight_key, invalid_value",
+    [
+        pytest.param(weight_key, invalid_value, id=f"{weight_key}-{invalid_value}")
+        for weight_key in (
+            "téma_kompetencia",
+            "nyelv",
+            "gyakoriság",
+            "szakterületi_preferencia",
+        )
+        for invalid_value in (-0.1, 1.1)
+    ],
+)
+def test_mentoring_weights_must_be_between_zero_and_one(weight_key, invalid_value):
+    data = representative_mentoring_request()
+    data["súlyok"][weight_key] = invalid_value
+
+    with pytest.raises(ValidationError):
+        MentoringRequest.model_validate(data)
+
+
+@pytest.mark.parametrize("invalid_level", [0, 6])
+def test_minimum_competence_level_must_be_between_one_and_five(invalid_level):
+    data = representative_mentoring_request()
+    data["minimum_kompetenciaszint"] = invalid_level
+
+    with pytest.raises(ValidationError):
+        MentoringRequest.model_validate(data)
+
+
+def test_mentoring_request_rejects_both_language_input_formats():
+    data = representative_mentoring_request()
+    data["nyelvi_követelmények"] = [
+        {"nyelv": "angol", "minimum_szint": "B2"},
+    ]
+
+    with pytest.raises(ValidationError):
+        MentoringRequest.model_validate(data)
+
+
+def test_mentoring_request_requires_a_language_input_format():
+    data = representative_mentoring_request()
+    data.pop("nyelvek")
+
+    with pytest.raises(ValidationError):
+        MentoringRequest.model_validate(data)
+
+
 def test_contact_method_is_not_accepted_at_request_level():
     data = representative_mentoring_request()
     data["kapcsolattartási_forma"] = "online"
@@ -215,20 +284,31 @@ def test_contact_method_is_not_accepted_at_request_level():
 
 
 def test_real_profile_record_is_parsed():
-    profile = ConsultantProfile.model_validate(get_profiles()[0])
+    profiles = get_profiles()
 
-    assert profile.id == get_profiles()[0]["id"]
+    for profile_data in profiles:
+        profile = ConsultantProfile.model_validate(profile_data)
+        assert profile.id == profile_data["id"]
 
 
 def test_real_project_record_is_parsed():
-    project = ProjectRequirement.model_validate(get_project_requirements()[0])
+    projects = get_project_requirements()
 
-    assert project.id == get_project_requirements()[0]["id"]
+    for project_data in projects:
+        project = ProjectRequirement.model_validate(project_data)
+        assert project.id == project_data["id"]
 
 
-@pytest.mark.parametrize("request_index", [0, 2])
-def test_real_mentoring_records_are_parsed(request_index):
-    request_data = deepcopy(get_mentoring_requests()[request_index])
-    request = MentoringRequest.model_validate(request_data)
+def test_real_mentoring_records_are_parsed():
+    for request_data in get_mentoring_requests():
+        request = MentoringRequest.model_validate(deepcopy(request_data))
 
-    assert request.id == request_data["id"]
+        assert request.id == request_data["id"]
+
+
+def test_mentoring_weight_alias_is_mapped():
+    request = MentoringRequest.model_validate(
+        representative_mentoring_request()
+    )
+
+    assert request.weights.domain_preference == 0.15
