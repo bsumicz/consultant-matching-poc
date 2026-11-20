@@ -339,6 +339,76 @@ def _score_languages(
     )
 
 
+def _require_score_in_range(score: float, name: str) -> float:
+    if not 0.0 <= score <= 1.0:
+        raise ValueError(f"{name} must be between 0.0 and 1.0")
+    return score
+
+
+def _seniority_role_explanation(details: _SeniorityRoleScores) -> str:
+    if details.grade_meets_minimum:
+        grade_text = "A profil grade-je eléri a minimumot"
+    elif details.grade_rank_difference == -1:
+        grade_text = "A profil grade-je egy szinttel alacsonyabb a minimumnál"
+    else:
+        grade_text = "A profil grade-je legalább két szinttel alacsonyabb a minimumnál"
+    position_text = "a pozíció egyezik" if details.position_matches else "a pozíció nem egyezik"
+    role_text = (
+        "a korábbi projektszerep egyezik"
+        if details.matched_project_roles
+        else "nincs egyező korábbi projektszerep"
+    )
+    return f"{grade_text}, {position_text}, és {role_text}."
+
+
+def _language_explanation(details: _LanguageScores) -> str:
+    required_results = [result for result in details.requirement_scores if result.required]
+    if not required_results:
+        return "A profil nyelvi illeszkedése az opcionális követelmények alapján került értékelésre."
+    if not details.missing_required_languages:
+        return "A profil minden kötelező nyelvi követelményt teljesít."
+    return "A profil nem teljesít minden kötelező nyelvi követelményt."
+
+
+def _unique_in_order(values: list[str]) -> list[str]:
+    unique_values: list[str] = []
+    for value in values:
+        if value not in unique_values:
+            unique_values.append(value)
+    return unique_values
+
+
+def _project_warnings(
+    requirement: ProjectRequirement,
+    missing_required_skills: list[str],
+    matched_industries: list[str],
+    seniority_role_details: _SeniorityRoleScores,
+    language_details: _LanguageScores,
+) -> list[str]:
+    warnings = [
+        *(f"Hiányzó kötelező kompetencia: {skill}" for skill in missing_required_skills),
+        *(
+            ["A profil nem rendelkezik a megadott iparági tapasztalattal."]
+            if requirement.industries and not matched_industries
+            else []
+        ),
+    ]
+    if seniority_role_details.grade_rank_difference == -1:
+        warnings.append("A profil grade-je egy szinttel alacsonyabb a minimumértéknél.")
+    elif seniority_role_details.grade_rank_difference <= -2:
+        warnings.append("A profil grade-je legalább két szinttel alacsonyabb a minimumértéknél.")
+    if not seniority_role_details.position_matches:
+        warnings.append("A profil pozíciója nem szerepel az elfogadott pozíciók között.")
+    if seniority_role_details.project_role_score == 0.0:
+        warnings.append("A profil korábbi projektszerepei nem egyeznek az elvárt szerepekkel.")
+    warnings.extend(
+        f"A profil nem teljesíti a(z) {result.language} {result.minimum_level} nyelvi követelményt."
+        for result in language_details.requirement_scores
+        if result.required and not result.satisfied
+    )
+    return _unique_in_order(warnings)
+
+
 def score_project_match(
     profile: ConsultantProfile,
     requirement: ProjectRequirement,
@@ -349,7 +419,18 @@ def score_project_match(
     seniority_role_details = _score_seniority_and_role(profile, requirement)
     seniority_role_score = seniority_role_details.seniority_role_score
     matched_roles = seniority_role_details.matched_project_roles
-    language_score, missing_required_languages = _score_languages(profile, requirement)
+    language_details = _score_languages(profile, requirement)
+    language_score = language_details.language_score
+    missing_required_languages = language_details.missing_required_languages
+
+    component_scores = {
+        "skills_score": skills_score,
+        "industry_score": industry_score,
+        "seniority_role_score": seniority_role_score,
+        "language_score": language_score,
+    }
+    for name, score in component_scores.items():
+        _require_score_in_range(score, name)
 
     weights = requirement.weights
     weighted_scores = {
@@ -359,6 +440,7 @@ def score_project_match(
         "nyelvtudás": language_score * weights.language_knowledge,
     }
     total_score = sum(weighted_scores.values())
+    _require_score_in_range(total_score, "total_score")
 
     status = (
         "strong_match"
@@ -419,6 +501,19 @@ def score_project_match(
             ),
         ),
     }
+    warnings = _project_warnings(
+        requirement,
+        missing_required,
+        matched_industries,
+        seniority_role_details,
+        language_details,
+    )
+    seniority_key = next(key for key in breakdown if key.startswith("seniorit"))
+    language_key = next(key for key in breakdown if key.startswith("nyelvtud"))
+    breakdown[seniority_key].explanation = _seniority_role_explanation(
+        seniority_role_details
+    )
+    breakdown[language_key].explanation = _language_explanation(language_details)
     return ProjectMatchResult(
         profile_id=profile.id,
         profile_name=profile.name,

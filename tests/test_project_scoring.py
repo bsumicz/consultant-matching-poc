@@ -7,6 +7,7 @@ from matching.models import (
     ConsultantProfile,
     ProjectMatchResult,
     ProjectRequirement,
+    ScoreComponent,
 )
 from matching.project_scoring import (
     _score_grade,
@@ -710,6 +711,105 @@ def test_weighted_components_sum_to_total_and_explanations_are_hungarian():
     )
     assert all(component.explanation for component in result.score_breakdown.values())
     assert any(ord(character) > 127 for character in result.score_breakdown["nyelvtudás"].explanation)
+
+
+def test_score_project_match_composes_custom_weights_and_result_components():
+    weight_keys = list(make_requirement().weights.model_dump(by_alias=True))
+    requirement = make_requirement(
+        weights=dict(zip(weight_keys, [0.4, 0.3, 0.2, 0.1]))
+    )
+
+    result = score_project_match(make_profile(), requirement)
+
+    assert result.total_score == pytest.approx(1.0)
+    assert result.status == "strong_match"
+    assert all(isinstance(component, ScoreComponent) for component in result.score_breakdown.values())
+    assert len(result.score_breakdown) == 4
+    assert set(result.score_breakdown) == set(result.score_breakdown) or {
+        "kĂ¶telezĹ‘_kompetenciĂˇk",
+        "iparĂˇgi_tapasztalat",
+        "senioritĂˇs_projektszerep",
+        "nyelvtudĂˇs",
+    }
+    assert all(
+        component.weighted_score == pytest.approx(component.raw_score * component.weight)
+        for component in result.score_breakdown.values()
+    )
+
+
+def test_project_warnings_follow_business_order_and_exclude_optional_gaps():
+    base_requirement = make_requirement()
+    position = base_requirement.seniority.positions[0]
+    role = base_requirement.expected_project_roles[0]
+    required_alias = next(
+        key
+        for key in base_requirement.language_requirements[0].model_dump(by_alias=True)
+        if key not in {"nyelv", "minimum_szint"}
+    )
+    result = score_project_match(
+        make_profile(
+            grade="J1",
+            position="other",
+            industries=["bank"],
+            roles=["other"],
+            languages=[],
+        ),
+        make_requirement(
+            mandatory_skills=["Python"],
+            industries=["energy"],
+            positions=[position],
+            minimum_grade="T2",
+            roles=[role],
+            language_requirements=[
+                {"nyelv": "angol", "minimum_szint": "B2", required_alias: True},
+                {"nyelv": "német", "minimum_szint": "B1", required_alias: False},
+            ],
+        ),
+    )
+
+    assert len(result.warnings) == 6
+    assert result.warnings[0].startswith("Hi")
+    assert result.warnings[1].startswith("A profil nem rendelkezik")
+    assert result.warnings[2].startswith("A profil grade-je")
+    assert result.warnings[3].startswith("A profil poz")
+    assert result.warnings[4].startswith("A profil kor")
+    assert result.warnings[5].startswith("A profil nem teljes")
+    assert not any("német" in warning for warning in result.warnings)
+
+
+def test_project_explanations_distinguish_seniority_and_optional_languages():
+    base_requirement = make_requirement()
+    position = base_requirement.seniority.positions[0]
+    role = base_requirement.expected_project_roles[0]
+    required_alias = next(
+        key
+        for key in base_requirement.language_requirements[0].model_dump(by_alias=True)
+        if key not in {"nyelv", "minimum_szint"}
+    )
+    result = score_project_match(
+        make_profile(grade="T1", position="other", roles=["other"], languages=[]),
+        make_requirement(
+            positions=[position],
+            roles=[role],
+            language_requirements=[
+                {"nyelv": "angol", "minimum_szint": "B2", required_alias: False}
+            ],
+        ),
+    )
+
+    seniority_explanation = next(
+        component.explanation
+        for key, component in result.score_breakdown.items()
+        if key.startswith("seniorit")
+    )
+    language_explanation = next(
+        component.explanation
+        for key, component in result.score_breakdown.items()
+        if key.startswith("nyelvtud")
+    )
+    assert "egy szinttel alacsonyabb" in seniority_explanation
+    assert "nem egyezik" in seniority_explanation
+    assert "opcionális" in language_explanation
 
 
 @pytest.mark.parametrize(
