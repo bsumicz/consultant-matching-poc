@@ -240,6 +240,290 @@ class ScoreComponent(ModelBase):
         return self
 
 
+class MentorTopicResult(ModelBase):
+    topic: str
+    profile_skill_level: StrictInt | None = Field(default=None, ge=1, le=5)
+    partial_score: float = Field(ge=0.0, le=1.0)
+    minimum_required_level: StrictInt | None = Field(default=None, ge=1, le=5)
+    matched: bool
+    minimum_satisfied: bool
+
+    @field_validator("topic")
+    @classmethod
+    def validate_topic(cls, value: str) -> str:
+        if not value.strip():
+            raise ValueError("topic must not be empty")
+        return value
+
+    @model_validator(mode="after")
+    def validate_consistency(self) -> "MentorTopicResult":
+        if not self.matched:
+            if self.profile_skill_level is not None:
+                raise ValueError("unmatched topic cannot have a profile skill level")
+            if not math.isclose(self.partial_score, 0.0, rel_tol=1e-9, abs_tol=1e-9):
+                raise ValueError("unmatched topic must have partial_score 0.0")
+            if self.minimum_satisfied:
+                raise ValueError("unmatched topic cannot satisfy the minimum")
+        else:
+            if self.profile_skill_level is None:
+                raise ValueError("matched topic requires a profile skill level")
+            expected_score = self.profile_skill_level / 5.0
+            if not math.isclose(
+                self.partial_score, expected_score, rel_tol=1e-9, abs_tol=1e-9
+            ):
+                raise ValueError("topic partial_score must equal profile_skill_level / 5.0")
+
+        if self.minimum_required_level is None:
+            expected_satisfied = self.matched
+        else:
+            expected_satisfied = (
+                self.matched
+                and self.profile_skill_level is not None
+                and self.profile_skill_level >= self.minimum_required_level
+            )
+        if self.minimum_satisfied != expected_satisfied:
+            raise ValueError("minimum_satisfied is inconsistent with the topic match")
+        return self
+
+
+class MentorLanguageResult(ModelBase):
+    language: str
+    minimum_required_level: str | None = None
+    profile_level: str | None = None
+    partial_score: float = Field(ge=0.0, le=1.0)
+    matched: bool
+    minimum_satisfied: bool
+
+    @field_validator("language")
+    @classmethod
+    def validate_language(cls, value: str) -> str:
+        if not value.strip():
+            raise ValueError("language must not be empty")
+        return value
+
+    @model_validator(mode="after")
+    def validate_consistency(self) -> "MentorLanguageResult":
+        if not self.matched:
+            if self.profile_level is not None:
+                raise ValueError("unmatched language cannot have a profile level")
+            if not math.isclose(self.partial_score, 0.0, rel_tol=1e-9, abs_tol=1e-9):
+                raise ValueError("unmatched language must have partial_score 0.0")
+            if self.minimum_satisfied:
+                raise ValueError("unmatched language cannot satisfy the minimum")
+            return self
+
+        if self.profile_level is None:
+            raise ValueError("matched language requires a profile level")
+        expected_score = 1.0 if self.minimum_satisfied else 0.0
+        if self.minimum_required_level is None:
+            if not self.minimum_satisfied:
+                raise ValueError("language without a minimum must satisfy when matched")
+            expected_score = 1.0
+        if not math.isclose(
+            self.partial_score, expected_score, rel_tol=1e-9, abs_tol=1e-9
+        ):
+            raise ValueError("language partial_score is inconsistent with satisfaction")
+        return self
+
+
+class MentorFrequencyResult(ModelBase):
+    requested_frequency: str
+    profile_frequency: str | None = None
+    rank_difference: StrictInt | None = None
+    score: float = Field(ge=0.0, le=1.0)
+    satisfied: bool
+
+    @field_validator("requested_frequency", "profile_frequency")
+    @classmethod
+    def validate_frequency(cls, value: str | None) -> str | None:
+        if value is not None and not value.strip():
+            raise ValueError("frequency must not be empty")
+        return value
+
+    @model_validator(mode="after")
+    def validate_consistency(self) -> "MentorFrequencyResult":
+        if self.profile_frequency is None:
+            if self.rank_difference is not None:
+                raise ValueError("missing profile frequency requires no rank difference")
+            if self.score != 0.0 or self.satisfied:
+                raise ValueError("missing profile frequency requires score 0.0 and unsatisfied")
+            return self
+
+        if self.rank_difference is None:
+            raise ValueError("present profile frequency requires a rank difference")
+        if self.score not in {0.0, 0.5, 1.0}:
+            raise ValueError("frequency score must be exactly 0.0, 0.5, or 1.0")
+        if self.rank_difference >= 0:
+            expected_score, expected_satisfied = 1.0, True
+        elif self.rank_difference == -1:
+            expected_score, expected_satisfied = 0.5, False
+        else:
+            expected_score, expected_satisfied = 0.0, False
+        if self.score != expected_score or self.satisfied != expected_satisfied:
+            raise ValueError("frequency score or satisfaction is inconsistent with rank difference")
+        return self
+
+
+class MentorDomainPreferenceResult(ModelBase):
+    competence_center_applicable: bool
+    competence_center_score: float | None = Field(default=None, ge=0.0, le=1.0)
+    industry_applicable: bool
+    industry_score: float | None = Field(default=None, ge=0.0, le=1.0)
+    domain_preference_score: float = Field(ge=0.0, le=1.0)
+    matched_competence_centers: list[str]
+    matched_industries: list[str]
+    domain_preference_text: str
+
+    @field_validator("domain_preference_text")
+    @classmethod
+    def validate_domain_preference_text(cls, value: str) -> str:
+        if not value.strip():
+            raise ValueError("domain_preference_text must not be empty")
+        return value
+
+    @model_validator(mode="after")
+    def validate_consistency(self) -> "MentorDomainPreferenceResult":
+        if not self.competence_center_applicable:
+            if self.competence_center_score is not None or self.matched_competence_centers:
+                raise ValueError("non-applicable competence-center criterion must be empty")
+        elif self.competence_center_score not in {0.0, 1.0}:
+            raise ValueError("competence-center score must be exactly 0.0 or 1.0")
+
+        if not self.industry_applicable:
+            if self.industry_score is not None or self.matched_industries:
+                raise ValueError("non-applicable industry criterion must be empty")
+        elif self.industry_score not in {0.0, 1.0}:
+            raise ValueError("industry score must be exactly 0.0 or 1.0")
+
+        if self.competence_center_applicable and self.industry_applicable:
+            expected_score = (
+                0.60 * self.competence_center_score
+                + 0.40 * self.industry_score
+            )
+        elif self.competence_center_applicable:
+            expected_score = self.competence_center_score
+        elif self.industry_applicable:
+            expected_score = self.industry_score
+        else:
+            expected_score = 1.0
+        if not math.isclose(
+            self.domain_preference_score,
+            expected_score,
+            rel_tol=1e-9,
+            abs_tol=1e-9,
+        ):
+            raise ValueError("domain_preference_score is inconsistent with its criteria")
+
+        if len(self.matched_competence_centers) != len(set(self.matched_competence_centers)):
+            raise ValueError("matched competence centers must not contain duplicates")
+        if len(self.matched_industries) != len(set(self.matched_industries)):
+            raise ValueError("matched industries must not contain duplicates")
+        return self
+
+
+class MentorMatchResult(ModelBase):
+    profile_id: str
+    profile_name: str
+    request_id: str
+    total_score: float = Field(ge=0.0, le=1.0)
+    status: Literal["strong_match", "partial_match", "significant_gap"]
+    topic_competence_score: float = Field(ge=0.0, le=1.0)
+    language_score: float = Field(ge=0.0, le=1.0)
+    frequency_score: float = Field(ge=0.0, le=1.0)
+    domain_preference_score: float = Field(ge=0.0, le=1.0)
+    score_breakdown: dict[str, ScoreComponent]
+    topic_results: list[MentorTopicResult]
+    matched_topics: list[str]
+    missing_topics: list[str]
+    below_minimum_topics: list[str]
+    satisfied_topic_count: StrictInt = Field(ge=0)
+    language_results: list[MentorLanguageResult]
+    missing_languages: list[str]
+    frequency_result: MentorFrequencyResult
+    domain_preference_result: MentorDomainPreferenceResult
+    warnings: list[str]
+
+    @model_validator(mode="after")
+    def validate_consistency(self) -> "MentorMatchResult":
+        expected_keys = {
+            "téma_kompetencia",
+            "nyelv",
+            "gyakoriság",
+            "szakterületi_preferencia",
+        }
+        if set(self.score_breakdown) != expected_keys:
+            raise ValueError("score_breakdown must contain exactly the four mentor components")
+
+        expected_raw_scores = {
+            "téma_kompetencia": self.topic_competence_score,
+            "nyelv": self.language_score,
+            "gyakoriság": self.frequency_score,
+            "szakterületi_preferencia": self.domain_preference_score,
+        }
+        for key, expected_raw_score in expected_raw_scores.items():
+            if not math.isclose(
+                self.score_breakdown[key].raw_score,
+                expected_raw_score,
+                rel_tol=1e-9,
+                abs_tol=1e-9,
+            ):
+                raise ValueError(f"score_breakdown raw score is inconsistent for {key}")
+
+        weighted_total = sum(
+            component.weighted_score for component in self.score_breakdown.values()
+        )
+        if not math.isclose(
+            weighted_total, self.total_score, rel_tol=1e-9, abs_tol=1e-9
+        ):
+            raise ValueError("score breakdown must sum to total_score")
+
+        expected_matched_topics = [result.topic for result in self.topic_results if result.matched]
+        expected_missing_topics = [result.topic for result in self.topic_results if not result.matched]
+        expected_below_minimum = [
+            result.topic
+            for result in self.topic_results
+            if result.matched and not result.minimum_satisfied
+        ]
+        if self.matched_topics != expected_matched_topics:
+            raise ValueError("matched_topics is inconsistent with topic_results")
+        if self.missing_topics != expected_missing_topics:
+            raise ValueError("missing_topics is inconsistent with topic_results")
+        if self.below_minimum_topics != expected_below_minimum:
+            raise ValueError("below_minimum_topics is inconsistent with topic_results")
+        if set(self.missing_topics) & set(self.below_minimum_topics):
+            raise ValueError("missing topics cannot appear below minimum")
+        expected_satisfied_count = sum(
+            result.minimum_satisfied for result in self.topic_results
+        )
+        if self.satisfied_topic_count != expected_satisfied_count:
+            raise ValueError("satisfied_topic_count is inconsistent with topic_results")
+
+        expected_missing_languages = [
+            result.language
+            for result in self.language_results
+            if not result.minimum_satisfied
+        ]
+        if self.missing_languages != expected_missing_languages:
+            raise ValueError("missing_languages is inconsistent with language_results")
+        if not math.isclose(
+            self.frequency_score,
+            self.frequency_result.score,
+            rel_tol=1e-9,
+            abs_tol=1e-9,
+        ):
+            raise ValueError("frequency_score is inconsistent with frequency_result")
+        if not math.isclose(
+            self.domain_preference_score,
+            self.domain_preference_result.domain_preference_score,
+            rel_tol=1e-9,
+            abs_tol=1e-9,
+        ):
+            raise ValueError("domain_preference_score is inconsistent with its result")
+        if len(self.warnings) != len(set(self.warnings)):
+            raise ValueError("warnings must not contain duplicates")
+        return self
+
+
 class ProjectMatchResult(ModelBase):
     profile_id: str
     profile_name: str
