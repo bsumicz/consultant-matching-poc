@@ -598,3 +598,29 @@ def score_mentor_match(
         domain_preference_result=domain_result,
         warnings=warnings,
     )
+
+
+def rank_mentor_matches(
+    profiles: list[ConsultantProfile],
+    request: MentoringRequest,
+    limit: int | None = None,
+) -> list[MentorMatchResult]:
+    if limit is not None and (isinstance(limit, bool) or not isinstance(limit, int)):
+        raise TypeError("limit must be an integer or None")
+    if limit is not None and limit < 0:
+        raise ValueError("limit must be non-negative")
+    if limit == 0:
+        return []
+
+    candidates = filter_mentor_candidates(profiles, request)
+    results = [score_mentor_match(profile, request) for profile in candidates]
+    results.sort(
+        key=lambda result: (
+            -result.total_score,
+            -result.topic_competence_score,
+            -result.satisfied_topic_count,
+            -result.frequency_score,
+            result.profile_id,
+        )
+    )
+    return results if limit is None else results[:limit]

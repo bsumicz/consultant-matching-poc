@@ -2,6 +2,7 @@ from copy import deepcopy
 
 import pytest
 
+import matching.mentor_scoring as mentor_scoring
 from matching.loader import load_all_data
 from matching.mentor_scoring import (
     FREQUENCY_RANK,
@@ -12,6 +13,7 @@ from matching.mentor_scoring import (
     _score_languages,
     _score_topics,
     filter_mentor_candidates,
+    rank_mentor_matches,
     score_mentor_match,
 )
 from matching.models import (
@@ -608,6 +610,203 @@ def test_score_mentor_match_current_filtered_data_is_valid_and_data_is_unchanged
             result.domain_preference_score,
         )
     )
+    assert [path.read_bytes() for path in source_files] == before
+
+
+def test_rank_mentor_matches_uses_all_tie_breakers(monkeypatch):
+    profiles = [
+        make_match_profile(profile_id=profile_id)
+        for profile_id in ["P-C", "P-A", "P-B", "P-D", "P-E"]
+    ]
+    request = make_match_request()
+    values = {
+        "P-C": (0.8, 0.7, 2, 0.5),
+        "P-A": (0.8, 0.7, 2, 0.5),
+        "P-B": (0.8, 0.7, 2, 0.6),
+        "P-D": (0.8, 0.7, 1, 1.0),
+        "P-E": (0.9, 0.1, 0, 0.0),
+    }
+
+    def fake_score(profile, _request):
+        total, topic, satisfied, frequency = values[profile.id]
+        return match_result().model_copy(
+            update={
+                "profile_id": profile.id,
+                "total_score": total,
+                "topic_competence_score": topic,
+                "satisfied_topic_count": satisfied,
+                "frequency_score": frequency,
+            }
+        )
+
+    monkeypatch.setattr(mentor_scoring, "score_mentor_match", fake_score)
+
+    ranked = rank_mentor_matches(profiles, request)
+
+    assert [result.profile_id for result in ranked] == [
+        "P-E",
+        "P-B",
+        "P-A",
+        "P-C",
+        "P-D",
+    ]
+
+
+def test_rank_mentor_matches_is_order_independent_and_returns_fresh_lists(monkeypatch):
+    profiles = [
+        make_match_profile(profile_id=profile_id)
+        for profile_id in ["P-C", "P-A", "P-B"]
+    ]
+    request = make_match_request()
+
+    def fake_score(profile, _request):
+        return match_result(profile_id=profile.id).model_copy(
+            update={
+                "total_score": 0.8,
+                "topic_competence_score": 0.8,
+                "satisfied_topic_count": 1,
+                "frequency_score": 1.0,
+            }
+        )
+
+    monkeypatch.setattr(mentor_scoring, "score_mentor_match", fake_score)
+    original_order = [profile.id for profile in profiles]
+
+    first = rank_mentor_matches(profiles, request)
+    second = rank_mentor_matches(list(reversed(profiles)), request)
+    repeated = rank_mentor_matches(profiles, request)
+
+    first_tuples = [_ranking_tuple(result) for result in first]
+    assert first_tuples == [_ranking_tuple(result) for result in second]
+    assert first == repeated
+    assert first is not second
+    assert first is not repeated
+    assert [profile.id for profile in profiles] == original_order
+
+
+@pytest.mark.parametrize(
+    ("limit", "expected_count"),
+    [(None, 3), (0, 0), (1, 1), (3, 3), (100, 3)],
+)
+def test_rank_mentor_matches_limit_handling(monkeypatch, limit, expected_count):
+    profiles = [
+        make_match_profile(profile_id=profile_id)
+        for profile_id in ["P-1", "P-2", "P-3"]
+    ]
+    request = make_match_request()
+    monkeypatch.setattr(
+        mentor_scoring,
+        "score_mentor_match",
+        lambda profile, _request: match_result(profile_id=profile.id),
+    )
+
+    assert len(rank_mentor_matches(profiles, request, limit=limit)) == expected_count
+
+
+@pytest.mark.parametrize("limit", [-1, -2])
+def test_rank_mentor_matches_rejects_negative_limit(limit):
+    with pytest.raises(ValueError):
+        rank_mentor_matches([], make_match_request(), limit=limit)
+
+
+@pytest.mark.parametrize("limit", [True, 1.5, "1", object()])
+def test_rank_mentor_matches_rejects_invalid_limit_types(limit):
+    with pytest.raises(TypeError):
+        rank_mentor_matches([], make_match_request(), limit=limit)
+
+
+def test_rank_mentor_matches_propagates_scoring_errors_without_partial_results():
+    profiles = [
+        make_match_profile(
+            skills=(("adatvizualizáció", 5), (" ADATVIZUALIZÁCIÓ ", 4)),
+            profile_id="P-INVALID",
+        ),
+        make_match_profile(profile_id="P-VALID"),
+    ]
+    request = make_match_request()
+
+    with pytest.raises(ValueError, match="P-INVALID"):
+        rank_mentor_matches(profiles, request)
+
+
+def _ranking_tuple(result):
+    return (
+        result.profile_id,
+        result.total_score,
+        result.topic_competence_score,
+        result.satisfied_topic_count,
+        result.frequency_score,
+    )
+
+
+def test_current_data_ranking_is_deterministic_complete_and_file_safe():
+    source_files = [
+        DATA_DIR / "profiles.json",
+        DATA_DIR / "project_requirements.json",
+        DATA_DIR / "mentoring_requests.json",
+    ]
+    before = [path.read_bytes() for path in source_files]
+    profiles, _, requests = load_all_data(DATA_DIR)
+    profiles_before = [profile.model_dump() for profile in profiles]
+    requests_before = [request.model_dump() for request in requests]
+    profile_order_before = [profile.id for profile in profiles]
+    available_count = sum(profile.mentor_available for profile in profiles)
+    expected_counts = {
+        request.id: len(filter_mentor_candidates(profiles, request))
+        for request in requests
+    }
+    first_runs = {
+        request.id: rank_mentor_matches(profiles, request)
+        for request in requests
+    }
+    second_runs = {
+        request.id: rank_mentor_matches(profiles, request)
+        for request in requests
+    }
+    reversed_runs = {
+        request.id: rank_mentor_matches(list(reversed(profiles)), request)
+        for request in requests
+    }
+
+    assert len(profiles) == 50
+    assert len(requests) == 8
+    total_results = sum(len(results) for results in first_runs.values())
+    assert total_results == sum(expected_counts.values())
+    if all(request.mentor_availability_required for request in requests):
+        assert available_count == 25
+        assert total_results == available_count * len(requests) == 200
+
+    for request in requests:
+        results = first_runs[request.id]
+        assert len(results) == expected_counts[request.id]
+        assert all(isinstance(result, MentorMatchResult) for result in results)
+        assert all(
+            0.0 <= score <= 1.0
+            for result in results
+            for score in (
+                result.total_score,
+                result.topic_competence_score,
+                result.language_score,
+                result.frequency_score,
+                result.domain_preference_score,
+                *(
+                    component.weighted_score
+                    for component in result.score_breakdown.values()
+                ),
+            )
+        )
+        if len(results) >= 3:
+            assert len(rank_mentor_matches(profiles, request, limit=3)) == 3
+        assert [_ranking_tuple(result) for result in results] == [
+            _ranking_tuple(result) for result in second_runs[request.id]
+        ]
+        assert [_ranking_tuple(result) for result in results] == [
+            _ranking_tuple(result) for result in reversed_runs[request.id]
+        ]
+
+    assert [profile.id for profile in profiles] == profile_order_before
+    assert [profile.model_dump() for profile in profiles] == profiles_before
+    assert [request.model_dump() for request in requests] == requests_before
     assert [path.read_bytes() for path in source_files] == before
 
 
