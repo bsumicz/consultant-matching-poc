@@ -2,7 +2,7 @@ from copy import deepcopy
 
 import pytest
 
-from matching.loader import load_all_data
+from matching.loader import load_all_data, load_profiles, load_project_requirements
 from matching.models import (
     ConsultantProfile,
     ProjectMatchResult,
@@ -1003,6 +1003,94 @@ def test_ranking_limit(limit, expected_count):
 def test_negative_ranking_limit_raises_value_error():
     with pytest.raises(ValueError, match="non-negative"):
         rank_project_matches([], make_requirement(), limit=-1)
+
+
+@pytest.mark.parametrize("invalid_limit", [True, 3.5, "3"])
+def test_invalid_ranking_limit_types_raise_type_error(invalid_limit):
+    with pytest.raises(TypeError, match="integer"):
+        rank_project_matches([], make_requirement(), limit=invalid_limit)
+
+
+def test_ranking_returns_new_list_and_preserves_inputs():
+    profiles = [
+        make_profile(profile_id="P-002"),
+        make_profile(profile_id="P-001"),
+    ]
+    requirement = make_requirement()
+    original_profile_order = [profile.id for profile in profiles]
+    original_profiles = [profile.model_dump() for profile in profiles]
+    original_requirement = requirement.model_dump()
+
+    ranked = rank_project_matches(profiles, requirement)
+
+    assert ranked is not profiles
+    assert [profile.id for profile in profiles] == original_profile_order
+    assert [profile.model_dump() for profile in profiles] == original_profiles
+    assert requirement.model_dump() == original_requirement
+
+
+def _test_ranking_propagates_scoring_errors_without_partial_results_legacy():
+    invalid_profile = make_profile(
+        skills=[
+            {"megnevezĂ©s": "Power BI", "szint": 5},
+            {"megnevezĂ©s": " power  bi ", "szint": 4},
+        ]
+    )
+
+    with pytest.raises(ValueError, match="duplicate normalized profile skill"):
+        rank_project_matches([make_profile(), invalid_profile], make_requirement())
+
+
+def test_ranking_propagates_scoring_errors_without_partial_results():
+    invalid_profile = make_profile()
+    invalid_profile.skills.append(invalid_profile.skills[0])
+
+    with pytest.raises(ValueError, match="duplicate normalized profile skill"):
+        rank_project_matches([make_profile(), invalid_profile], make_requirement())
+
+
+def test_current_data_ranking_is_reversible_deterministic_and_file_safe():
+    profiles_path = DATA_DIR / "profiles.json"
+    projects_path = DATA_DIR / "project_requirements.json"
+    mentoring_path = DATA_DIR / "mentoring_requests.json"
+    before = {
+        path: path.read_bytes()
+        for path in (profiles_path, projects_path, mentoring_path)
+    }
+    profiles = load_profiles(profiles_path)
+    requirements = load_project_requirements(projects_path)
+    original_profiles = [profile.model_dump() for profile in profiles]
+    original_requirements = [requirement.model_dump() for requirement in requirements]
+
+    first_run = {
+        requirement.id: [
+            result.profile_id
+            for result in rank_project_matches(profiles, requirement, limit=3)
+        ]
+        for requirement in requirements
+    }
+    second_run = {
+        requirement.id: [
+            result.profile_id
+            for result in rank_project_matches(profiles, requirement, limit=3)
+        ]
+        for requirement in requirements
+    }
+    reversed_run = {
+        requirement.id: [
+            result.profile_id
+            for result in rank_project_matches(list(reversed(profiles)), requirement, limit=3)
+        ]
+        for requirement in requirements
+    }
+
+    assert len(profiles) == 50
+    assert len(requirements) == 8
+    assert all(len(profile_ids) == 3 for profile_ids in first_run.values())
+    assert first_run == second_run == reversed_run
+    assert [profile.model_dump() for profile in profiles] == original_profiles
+    assert [requirement.model_dump() for requirement in requirements] == original_requirements
+    assert {path: path.read_bytes() for path in before} == before
 
 
 def test_real_data_produces_400_valid_deterministic_results():
