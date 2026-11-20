@@ -7,6 +7,7 @@ from typing import Final
 
 from matching.models import (
     ConsultantProfile,
+    MentorDomainPreferenceResult,
     MentorFrequencyResult,
     MentorLanguageResult,
     MentorTopicResult,
@@ -322,4 +323,94 @@ def _score_frequency(
         rank_difference=rank_difference,
         score=score,
         satisfied=satisfied,
+    )
+
+
+def _score_domain_preference(
+    profile: ConsultantProfile,
+    request: MentoringRequest,
+) -> MentorDomainPreferenceResult:
+    normalized_preferred_centers: set[str] = set()
+    for center in request.preferred_competence_centers:
+        normalized_center = _normalize_text(center)
+        if normalized_center in normalized_preferred_centers:
+            raise ValueError(
+                f"duplicate normalized request preferred_competence_centers "
+                f"'{normalized_center}' for request {request.id}"
+            )
+        normalized_preferred_centers.add(normalized_center)
+
+    normalized_industry_preferences: set[str] = set()
+    for industry in request.industry_preferences:
+        normalized_industry = _normalize_text(industry)
+        if normalized_industry in normalized_industry_preferences:
+            raise ValueError(
+                f"duplicate normalized request industry_preferences "
+                f"'{normalized_industry}' for request {request.id}"
+            )
+        normalized_industry_preferences.add(normalized_industry)
+
+    normalized_profile_industries: set[str] = set()
+    for industry in profile.industry_experience:
+        normalized_industry = _normalize_text(industry)
+        if normalized_industry in normalized_profile_industries:
+            raise ValueError(
+                f"duplicate normalized profile industry_experience "
+                f"'{normalized_industry}' for profile {profile.id}"
+            )
+        normalized_profile_industries.add(normalized_industry)
+
+    competence_center_applicable = bool(normalized_preferred_centers)
+    matched_competence_centers = (
+        [
+            center
+            for center in request.preferred_competence_centers
+            if _normalize_text(center)
+            == _normalize_text(profile.competence_center)
+        ]
+        if competence_center_applicable
+        else []
+    )
+    competence_center_score = (
+        1.0 if matched_competence_centers else 0.0
+        if competence_center_applicable
+        else None
+    )
+
+    industry_applicable = bool(normalized_industry_preferences)
+    matched_industries = (
+        [
+            industry
+            for industry in profile.industry_experience
+            if _normalize_text(industry) in normalized_industry_preferences
+        ]
+        if industry_applicable
+        else []
+    )
+    industry_score = (
+        1.0 if matched_industries else 0.0
+        if industry_applicable
+        else None
+    )
+
+    if not competence_center_applicable and not industry_applicable:
+        domain_preference_score = 1.0
+    elif competence_center_applicable and not industry_applicable:
+        domain_preference_score = competence_center_score
+    elif not competence_center_applicable and industry_applicable:
+        domain_preference_score = industry_score
+    else:
+        domain_preference_score = (
+            competence_center_score * 0.60 + industry_score * 0.40
+        )
+
+    return MentorDomainPreferenceResult(
+        competence_center_applicable=competence_center_applicable,
+        competence_center_score=competence_center_score,
+        industry_applicable=industry_applicable,
+        industry_score=industry_score,
+        domain_preference_score=domain_preference_score,
+        matched_competence_centers=matched_competence_centers,
+        matched_industries=matched_industries,
+        domain_preference_text=request.domain_preference,
     )

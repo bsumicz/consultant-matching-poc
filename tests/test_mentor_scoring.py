@@ -7,6 +7,7 @@ from matching.mentor_scoring import (
     FREQUENCY_RANK,
     LANGUAGE_LEVEL_RANK,
     _normalize_text,
+    _score_domain_preference,
     _score_frequency,
     _score_languages,
     _score_topics,
@@ -91,6 +92,35 @@ def make_frequency_request(*, frequency, request_id="M-FREQ"):
     data = deepcopy(requests[0].model_dump())
     data["id"] = request_id
     data["frequency"] = frequency
+    return MentoringRequest.model_validate(data)
+
+
+def make_domain_profile(
+    *, competence_center="BI CC", industries=None, profile_id="P-DOMAIN"
+):
+    profiles, _, _ = load_all_data(DATA_DIR)
+    data = deepcopy(profiles[0].model_dump())
+    data["id"] = profile_id
+    data["competence_center"] = competence_center
+    data["industry_experience"] = list(industries or [])
+    data["mentor_available"] = "igen"
+    data["mentoring_frequency"] = "hetente"
+    return ConsultantProfile.model_validate(data)
+
+
+def make_domain_request(
+    *,
+    centers=None,
+    industries=None,
+    domain_preference="Hasonló terület",
+    request_id="M-DOMAIN",
+):
+    _, _, requests = load_all_data(DATA_DIR)
+    data = deepcopy(requests[0].model_dump())
+    data["id"] = request_id
+    data["preferred_competence_centers"] = list(centers or [])
+    data["industry_preferences"] = list(industries or [])
+    data["domain_preference"] = domain_preference
     return MentoringRequest.model_validate(data)
 
 
@@ -832,6 +862,199 @@ def test_current_data_profiles_can_all_be_filtered_and_frequency_scored():
         for profile in filter_mentor_candidates(profiles, request):
             result = _score_frequency(profile, request)
             assert result.score in {0.0, 0.5, 1.0}
+
+    assert {path: path.read_bytes() for path in paths} == before
+
+
+def test_domain_preference_neither_criterion_scores_one_and_preserves_free_text():
+    for text in ["Hasonló terület", "Bármi", "Preferáltan más terület"]:
+        result = _score_domain_preference(
+            make_domain_profile(industries=["autóipar"]),
+            make_domain_request(domain_preference=text),
+        )
+
+        assert isinstance(result, MentorDomainPreferenceResult)
+        assert result.competence_center_applicable is False
+        assert result.competence_center_score is None
+        assert result.industry_applicable is False
+        assert result.industry_score is None
+        assert result.domain_preference_score == 1.0
+        assert result.domain_preference_text == text
+
+
+@pytest.mark.parametrize(
+    ("centers", "expected_score", "expected_matches"),
+    [
+        (["BI CC"], 1.0, ["BI CC"]),
+        (["ACE CC"], 0.0, []),
+        (["Other", " BI   CC "], 1.0, [" BI   CC "]),
+    ],
+)
+def test_domain_preference_competence_center_scoring(
+    centers, expected_score, expected_matches
+):
+    result = _score_domain_preference(
+        make_domain_profile(competence_center="BI CC", industries=["autóipar"]),
+        make_domain_request(centers=centers),
+    )
+
+    assert result.competence_center_applicable is True
+    assert result.competence_center_score == expected_score
+    assert result.matched_competence_centers == expected_matches
+    assert result.industry_applicable is False
+    assert result.domain_preference_score == expected_score
+
+
+@pytest.mark.parametrize(
+    ("preferences", "profile_industries", "expected_score", "expected_matches"),
+    [
+        (["autóipar"], ["autóipar"], 1.0, ["autóipar"]),
+        (["pénzügy"], ["autóipar"], 0.0, []),
+        ([" AUTÓIPAR ", "pénzügy"], ["pénzügy", "autóipar"], 1.0, ["pénzügy", "autóipar"]),
+    ],
+)
+def test_domain_preference_industry_scoring(
+    preferences, profile_industries, expected_score, expected_matches
+):
+    result = _score_domain_preference(
+        make_domain_profile(industries=profile_industries),
+        make_domain_request(industries=preferences),
+    )
+
+    assert result.industry_applicable is True
+    assert result.industry_score == expected_score
+    assert result.matched_industries == expected_matches
+    assert result.competence_center_applicable is False
+    assert result.domain_preference_score == expected_score
+
+
+@pytest.mark.parametrize(
+    ("centers", "industries", "expected_score"),
+    [
+        (["BI CC"], ["autóipar"], 1.0),
+        (["BI CC"], ["pénzügy"], 0.6),
+        (["ACE CC"], ["autóipar"], 0.4),
+        (["ACE CC"], ["pénzügy"], 0.0),
+    ],
+)
+def test_domain_preference_combines_competence_center_and_industry_scores(
+    centers, industries, expected_score
+):
+    result = _score_domain_preference(
+        make_domain_profile(
+            competence_center="BI CC", industries=["autóipar"]
+        ),
+        make_domain_request(centers=centers, industries=industries),
+    )
+
+    assert result.competence_center_applicable is True
+    assert result.industry_applicable is True
+    assert result.domain_preference_score == expected_score
+
+
+def test_domain_preference_preserves_industry_source_order_and_exact_matching():
+    result = _score_domain_preference(
+        make_domain_profile(
+            competence_center="BI CC",
+            industries=["Pénzügy", "Autóipar", "Egészségügy"],
+        ),
+        make_domain_request(
+            industries=[" autóipar ", "pénzügy"],
+            domain_preference="Bármi",
+        ),
+    )
+
+    assert result.matched_industries == ["Pénzügy", "Autóipar"]
+    assert result.domain_preference_text == "Bármi"
+
+    non_identical = _score_domain_preference(
+        make_domain_profile(competence_center="BI CC", industries=["Power BI"]),
+        make_domain_request(industries=["PowerBI"]),
+    )
+    assert non_identical.matched_industries == []
+    assert non_identical.industry_score == 0.0
+
+
+def test_domain_preference_rejects_normalized_duplicates_with_context():
+    with pytest.raises(ValueError, match="M-DOMAIN") as center_error:
+        _score_domain_preference(
+            make_domain_profile(),
+            make_domain_request(centers=["BI CC", " bi   cc "]),
+        )
+    assert "preferred_competence_centers" in str(center_error.value)
+    assert "bi cc" in str(center_error.value)
+
+    with pytest.raises(ValueError, match="M-DOMAIN") as preference_error:
+        _score_domain_preference(
+            make_domain_profile(),
+            make_domain_request(industries=["autóipar", " AUTÓIPAR "]),
+        )
+    assert "industry_preferences" in str(preference_error.value)
+    assert "autóipar" in str(preference_error.value)
+
+    with pytest.raises(ValueError, match="P-DOMAIN") as profile_error:
+        _score_domain_preference(
+            make_domain_profile(industries=["autóipar", " AUTÓIPAR "]),
+            make_domain_request(industries=["autóipar"]),
+        )
+    assert "industry_experience" in str(profile_error.value)
+    assert "autóipar" in str(profile_error.value)
+
+
+def test_domain_preference_is_deterministic_fresh_and_non_mutating():
+    profile = make_domain_profile(industries=["autóipar", "pénzügy"])
+    request = make_domain_request(centers=["BI CC"], industries=["pénzügy"])
+    profile_snapshot = profile.model_dump()
+    request_snapshot = request.model_dump()
+
+    first = _score_domain_preference(profile, request)
+    second = _score_domain_preference(profile, request)
+
+    assert first == second
+    assert first is not second
+    assert first.matched_competence_centers is not second.matched_competence_centers
+    assert first.matched_industries is not second.matched_industries
+    assert profile.model_dump() == profile_snapshot
+    assert request.model_dump() == request_snapshot
+
+
+def test_current_requests_have_expected_domain_preference_applicability():
+    profiles, _, requests = load_all_data(DATA_DIR)
+    profile = profiles[0]
+    expected = {
+        "MENTOR-001": (True, False),
+        "MENTOR-002": (False, False),
+        "MENTOR-003": (True, False),
+        "MENTOR-004": (True, False),
+        "MENTOR-005": (True, False),
+        "MENTOR-006": (True, False),
+        "MENTOR-007": (True, True),
+        "MENTOR-008": (False, False),
+    }
+
+    for request in requests:
+        result = _score_domain_preference(profile, request)
+        assert (
+            result.competence_center_applicable,
+            result.industry_applicable,
+        ) == expected[request.id]
+
+
+def test_current_data_profiles_can_all_be_filtered_and_domain_scored():
+    paths = [
+        DATA_DIR / "profiles.json",
+        DATA_DIR / "project_requirements.json",
+        DATA_DIR / "mentoring_requests.json",
+    ]
+    before = {path: path.read_bytes() for path in paths}
+    profiles, _, requests = load_all_data(DATA_DIR)
+
+    assert len(profiles) == 50
+    assert len(requests) == 8
+    for request in requests:
+        for profile in filter_mentor_candidates(profiles, request):
+            result = _score_domain_preference(profile, request)
+            assert 0.0 <= result.domain_preference_score <= 1.0
 
     assert {path: path.read_bytes() for path in paths} == before
 
