@@ -3,16 +3,46 @@ from copy import deepcopy
 import pytest
 
 from matching.loader import load_all_data
-from matching.mentor_scoring import FREQUENCY_RANK, LANGUAGE_LEVEL_RANK, _normalize_text
+from matching.mentor_scoring import (
+    FREQUENCY_RANK,
+    LANGUAGE_LEVEL_RANK,
+    _normalize_text,
+    _score_topics,
+    filter_mentor_candidates,
+)
 from matching.models import (
     MentorDomainPreferenceResult,
     MentorFrequencyResult,
     MentorLanguageResult,
     MentorMatchResult,
     MentorTopicResult,
+    ConsultantProfile,
+    MentoringRequest,
     ScoreComponent,
 )
 from test_data_files import DATA_DIR
+
+
+def make_profile(*, skills, profile_id="P-TEST", mentor_available=True):
+    profiles, _, _ = load_all_data(DATA_DIR)
+    data = deepcopy(profiles[0].model_dump(by_alias=True))
+    data["id"] = profile_id
+    data["készségek_és_kompetenciák"] = [
+        {"megnevezés": name, "szint": level} for name, level in skills
+    ]
+    data["mentor_elérhető"] = "igen" if mentor_available else "nem"
+    data["mentorálás_gyakorisága"] = "hetente" if mentor_available else ""
+    return ConsultantProfile.model_validate(data)
+
+
+def make_request(*, topics, minimum=None, availability_required=True, request_id="M-TEST"):
+    _, _, requests = load_all_data(DATA_DIR)
+    data = deepcopy(requests[0].model_dump(by_alias=True))
+    data["id"] = request_id
+    data["témák"] = topics
+    data["minimum_kompetenciaszint"] = minimum
+    data["mentor_elérhető_kötelező"] = availability_required
+    return MentoringRequest.model_validate(data)
 
 
 def topic_result(**overrides):
@@ -362,3 +392,155 @@ def test_current_data_still_loads():
     assert len(profiles) == 50
     assert len(projects) == 8
     assert len(mentoring_requests) == 8
+
+
+def test_filter_mentor_candidates_applies_required_availability_in_source_order():
+    profiles, _, _ = load_all_data(DATA_DIR)
+    available = next(profile for profile in profiles if profile.mentor_available)
+    unavailable = next(profile for profile in profiles if not profile.mentor_available)
+    source = [unavailable, available]
+    required = make_request(topics=["adatelemzés"], availability_required=True)
+    optional = make_request(topics=["adatelemzés"], availability_required=False)
+
+    filtered = filter_mentor_candidates(source, required)
+    all_profiles = filter_mentor_candidates(source, optional)
+
+    assert filtered == [available]
+    assert all_profiles == source
+    assert filtered is not source
+    assert all_profiles is not source
+    assert source == [unavailable, available]
+
+
+def test_filter_mentor_candidates_returns_fresh_lists():
+    profiles, _, _ = load_all_data(DATA_DIR)
+    request = make_request(topics=["adatelemzés"], availability_required=False)
+
+    first = filter_mentor_candidates(profiles, request)
+    second = filter_mentor_candidates(profiles, request)
+
+    assert first is not second
+    assert first == second
+    assert first is not profiles
+    assert [profile.id for profile in profiles] == [profile.id for profile in first]
+
+
+def test_filter_mentor_candidates_accepts_empty_input():
+    request = make_request(topics=["adatelemzés"])
+    profiles = []
+
+    result = filter_mentor_candidates(profiles, request)
+    second_result = filter_mentor_candidates(profiles, request)
+
+    assert result == []
+    assert result is not profiles
+    assert profiles == []
+    assert second_result == []
+    assert second_result is not result
+    assert second_result is not profiles
+
+
+def test_topic_scoring_uses_normalized_exact_matching_and_preserves_order():
+    profile = make_profile(skills=[(" Power  BI ", 4)])
+    request = make_request(topics=["power bi", "PowerBI", "missing"])
+
+    result = _score_topics(profile, request)
+
+    assert result.score == pytest.approx(0.8 / 3)
+    assert [item.topic for item in result.topic_results] == [
+        "power bi",
+        "PowerBI",
+        "missing",
+    ]
+    assert result.matched_topics == ["power bi"]
+    assert result.missing_topics == ["PowerBI", "missing"]
+    assert result.below_minimum_topics == []
+    assert result.satisfied_topic_count == 1
+
+
+@pytest.mark.parametrize("level", [1, 2, 3, 4, 5])
+def test_topic_scoring_uses_skill_level_divided_by_five(level):
+    result = _score_topics(
+        make_profile(skills=[("adatelemzés", level)]),
+        make_request(topics=["adatelemzés"]),
+    )
+
+    assert result.score == pytest.approx(level / 5.0)
+    assert result.topic_results[0].partial_score == pytest.approx(level / 5.0)
+
+
+def test_topic_scoring_uses_arithmetic_mean_and_missing_zero():
+    result = _score_topics(
+        make_profile(skills=[("első", 5), ("második", 3)]),
+        make_request(topics=["első", "második", "hiányzó"]),
+    )
+
+    assert result.score == pytest.approx((1.0 + 0.6 + 0.0) / 3)
+    assert result.matched_topics == ["első", "második"]
+    assert result.missing_topics == ["hiányzó"]
+    assert result.below_minimum_topics == []
+
+
+@pytest.mark.parametrize(
+    ("minimum", "level", "satisfied"),
+    [(None, 1, True), (3, 3, True), (3, 5, True), (3, 2, False)],
+)
+def test_topic_scoring_applies_minimum_to_each_matched_topic(minimum, level, satisfied):
+    result = _score_topics(
+        make_profile(skills=[("adatelemzés", level)]),
+        make_request(topics=["adatelemzés"], minimum=minimum),
+    )
+
+    assert result.topic_results[0].minimum_satisfied is satisfied
+    assert result.satisfied_topic_count == int(satisfied)
+    assert result.below_minimum_topics == ([] if satisfied else ["adatelemzés"])
+
+
+def test_topic_scoring_rejects_empty_and_duplicate_topics_or_skills():
+    with pytest.raises(ValueError, match="M-TEST"):
+        _score_topics(make_profile(skills=[("adatelemzés", 4)]), make_request(topics=[]))
+    with pytest.raises(ValueError, match="M-TEST"):
+        _score_topics(
+            make_profile(skills=[("adatelemzés", 4)]),
+            make_request(topics=["adatelemzés", " ADATELEMZÉS "]),
+        )
+    with pytest.raises(ValueError, match="P-TEST"):
+        _score_topics(
+            make_profile(skills=[("adatelemzés", 4), (" ADATELEMZÉS ", 5)]),
+            make_request(topics=["adatelemzés"]),
+        )
+
+
+def test_topic_scoring_is_deterministic_and_does_not_modify_inputs():
+    profile = make_profile(skills=[("adatelemzés", 4), ("adatvizualizáció", 5)])
+    request = make_request(topics=["adatelemzés", "adatvizualizáció"], minimum=3)
+    profile_snapshot = profile.model_dump()
+    request_snapshot = request.model_dump()
+
+    first = _score_topics(profile, request)
+    second = _score_topics(profile, request)
+
+    assert first == second
+    assert profile.model_dump() == profile_snapshot
+    assert request.model_dump() == request_snapshot
+
+
+def test_current_data_profiles_can_all_be_filtered_and_topic_scored():
+    paths = [
+        DATA_DIR / "profiles.json",
+        DATA_DIR / "project_requirements.json",
+        DATA_DIR / "mentoring_requests.json",
+    ]
+    before = {path: path.read_bytes() for path in paths}
+    profiles, _, requests = load_all_data(DATA_DIR)
+
+    assert len(profiles) == 50
+    assert len(requests) == 8
+    for request in requests:
+        candidates = filter_mentor_candidates(profiles, request)
+        for profile in candidates:
+            result = _score_topics(profile, request)
+            assert 0.0 <= result.score <= 1.0
+            assert len(result.topic_results) == len(request.topics)
+
+    assert {path: path.read_bytes() for path in paths} == before
