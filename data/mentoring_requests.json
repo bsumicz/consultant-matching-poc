@@ -18,18 +18,13 @@
       "magyar",
       "angol"
     ],
-    "kapcsolattartási_forma": [
-      "online",
-      "hibrid"
-    ],
     "gyakoriság": "kéthetente",
-    "szakterületi_preferencia": "azonos vagy kapcsolódó terület",
+    "szakterületi_preferencia": "Hasonló terület",
     "súlyok": {
-      "téma_kompetencia": 0.5,
+      "téma_kompetencia": 0.55,
       "nyelv": 0.15,
-      "kapcsolattartási_forma": 0.15,
-      "gyakoriság": 0.1,
-      "szakterületi_preferencia": 0.1
+      "gyakoriság": 0.15,
+      "szakterületi_preferencia": 0.15
     }
   },
   {
@@ -55,18 +50,13 @@
     "nyelvek": [
       "magyar"
     ],
-    "kapcsolattartási_forma": [
-      "személyes",
-      "hibrid"
-    ],
     "gyakoriság": "havonta",
-    "szakterületi_preferencia": "nem szükséges azonos CC",
+    "szakterületi_preferencia": "Bármi",
     "súlyok": {
-      "téma_kompetencia": 0.5,
+      "téma_kompetencia": 0.55,
       "nyelv": 0.15,
-      "kapcsolattartási_forma": 0.15,
-      "gyakoriság": 0.1,
-      "szakterületi_preferencia": 0.1
+      "gyakoriság": 0.15,
+      "szakterületi_preferencia": 0.15
     }
   },
   {
@@ -90,18 +80,13 @@
         "minimum_szint": "B2"
       }
     ],
-    "kapcsolattartási_forma": [
-      "online",
-      "hibrid"
-    ],
     "gyakoriság": "kéthetente",
-    "szakterületi_preferencia": "eltérő terület is megfelelő",
+    "szakterületi_preferencia": "Bármi",
     "súlyok": {
-      "téma_kompetencia": 0.5,
+      "téma_kompetencia": 0.55,
       "nyelv": 0.15,
-      "kapcsolattartási_forma": 0.15,
-      "gyakoriság": 0.1,
-      "szakterületi_preferencia": 0.1
+      "gyakoriság": 0.15,
+      "szakterületi_preferencia": 0.15
     }
   },
   {
@@ -131,18 +116,13 @@
       "magyar",
       "angol"
     ],
-    "kapcsolattartási_forma": [
-      "személyes",
-      "hibrid"
-    ],
     "gyakoriság": "havonta",
-    "szakterületi_preferencia": "eltérő CC előny",
+    "szakterületi_preferencia": "Preferáltan más terület",
     "súlyok": {
-      "téma_kompetencia": 0.5,
+      "téma_kompetencia": 0.55,
       "nyelv": 0.15,
-      "kapcsolattartási_forma": 0.15,
-      "gyakoriság": 0.1,
-      "szakterületi_preferencia": 0.1
+      "gyakoriság": 0.15,
+      "szakterületi_preferencia": 0.15
     }
   },
   {
@@ -163,18 +143,13 @@
       "magyar",
       "angol"
     ],
-    "kapcsolattartási_forma": [
-      "online",
-      "hibrid"
-    ],
     "gyakoriság": "havonta",
-    "szakterületi_preferencia": "azonos vagy kapcsolódó terület",
+    "szakterületi_preferencia": "Hasonló terület",
     "súlyok": {
-      "téma_kompetencia": 0.5,
+      "téma_kompetencia": 0.55,
       "nyelv": 0.15,
-      "kapcsolattartási_forma": 0.15,
-      "gyakoriság": 0.1,
-      "szakterületi_preferencia": 0.1
+      "gyakoriság": 0.15,
+      "szakterületi_preferencia": 0.15
     }
   },
   {
@@ -195,18 +170,13 @@
     "nyelvek": [
       "magyar"
     ],
-    "kapcsolattartási_forma": [
-      "személyes",
-      "hibrid"
-    ],
     "gyakoriság": "havonta",
-    "szakterületi_preferencia": "kapcsolódó terület",
+    "szakterületi_preferencia": "Hasonló terület",
     "súlyok": {
-      "téma_kompetencia": 0.5,
+      "téma_kompetencia": 0.55,
       "nyelv": 0.15,
-      "kapcsolattartási_forma": 0.15,
-      "gyakoriság": 0.1,
-      "szakterületi_preferencia": 0.1
+      "gyakoriság": 0.15,
+      "szakterületi_preferencia": 0.15
     }
   },
   {
@@ -230,18 +200,13 @@
       "magyar",
       "angol"
     ],
-    "kapcsolattartási_forma": [
-      "online",
-      "hibrid"
-    ],
     "gyakoriság": "kéthetente",
-    "szakterületi_preferencia": "autóipari tapasztalat előny",
+    "szakterületi_preferencia": "Bármi",
     "súlyok": {
-      "téma_kompetencia": 0.5,
+      "téma_kompetencia": 0.55,
       "nyelv": 0.15,
-      "kapcsolattartási_forma": 0.15,
-      "gyakoriság": 0.1,
-      "szakterületi_preferencia": 0.1
+      "gyakoriság": 0.15,
+      "szakterületi_preferencia": 0.15
     }
   },
   {
@@ -269,18 +234,13 @@
     "nyelvek": [
       "magyar"
     ],
-    "kapcsolattartási_forma": [
-      "személyes",
-      "hibrid"
-    ],
     "gyakoriság": "kéthetente",
-    "szakterületi_preferencia": "bármely CC megfelelő",
+    "szakterületi_preferencia": "Bármi",
     "súlyok": {
-      "téma_kompetencia": 0.5,
+      "téma_kompetencia": 0.55,
       "nyelv": 0.15,
-      "kapcsolattartási_forma": 0.15,
-      "gyakoriság": 0.1,
-      "szakterületi_preferencia": 0.1
+      "gyakoriság": 0.15,
+      "szakterületi_preferencia": 0.15
     }
   }
 ]
