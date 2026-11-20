@@ -10,8 +10,10 @@ from matching.models import (
     MentorDomainPreferenceResult,
     MentorFrequencyResult,
     MentorLanguageResult,
+    MentorMatchResult,
     MentorTopicResult,
     MentoringRequest,
+    ScoreComponent,
 )
 
 FREQUENCY_RANK: Final[Mapping[str, int]] = MappingProxyType(
@@ -413,4 +415,186 @@ def _score_domain_preference(
         matched_competence_centers=matched_competence_centers,
         matched_industries=matched_industries,
         domain_preference_text=request.domain_preference,
+    )
+
+
+def score_mentor_match(
+    profile: ConsultantProfile,
+    request: MentoringRequest,
+) -> MentorMatchResult:
+    if request.mentor_availability_required and not profile.mentor_available:
+        raise ValueError(
+            f"profile {profile.id} is unavailable for required mentor request {request.id}"
+        )
+
+    topic_scores = _score_topics(profile, request)
+    language_scores = _score_languages(profile, request)
+    frequency_result = _score_frequency(profile, request)
+    domain_result = _score_domain_preference(profile, request)
+    weights = request.weights
+
+    weighted_scores = {
+        "téma_kompetencia": topic_scores.score * weights.topic_competence,
+        "nyelv": language_scores.score * weights.language,
+        "gyakoriság": frequency_result.score * weights.frequency,
+        "szakterületi_preferencia": (
+            domain_result.domain_preference_score * weights.domain_preference
+        ),
+    }
+    total_score = sum(weighted_scores.values())
+
+    strong_match = (
+        total_score >= 0.75
+        and not topic_scores.missing_topics
+        and not topic_scores.below_minimum_topics
+        and not language_scores.missing_languages
+    )
+    status = (
+        "strong_match"
+        if strong_match
+        else "partial_match"
+        if total_score >= 0.50
+        else "significant_gap"
+    )
+
+    topic_explanation = (
+        f"A mentor a {len(topic_scores.topic_results)} igényelt témából "
+        f"{len(topic_scores.matched_topics)} témában rendelkezik kompetenciával."
+    )
+    if topic_scores.matched_topics and not topic_scores.below_minimum_topics:
+        topic_explanation += (
+            " A mentor minden megtalált témában eléri a minimum kompetenciaszintet."
+        )
+
+    language_explanation = (
+        "A mentor teljesíti a megadott nyelvi feltételeket."
+        if not language_scores.missing_languages
+        else "A mentor nem teljesít minden nyelvi feltételt."
+    )
+
+    if frequency_result.profile_frequency is None:
+        frequency_explanation = "A mentor gyakorisági elérhetősége nincs megadva."
+    elif frequency_result.rank_difference is not None and frequency_result.rank_difference >= 0:
+        frequency_explanation = (
+            "A mentor a kért gyakorisággal vagy annál gyakrabban elérhető."
+        )
+    elif frequency_result.rank_difference == -1:
+        frequency_explanation = (
+            "A mentor a kért gyakoriságnál egy fokozattal ritkábban elérhető."
+        )
+    else:
+        frequency_explanation = (
+            "A mentor a kért gyakoriságnál jelentősen ritkábban elérhető."
+        )
+
+    if not domain_result.competence_center_applicable and not domain_result.industry_applicable:
+        domain_explanation = "Az igény nem tartalmaz strukturált szakterületi preferenciát."
+    elif domain_result.domain_preference_score == 1.0:
+        domain_explanation = "A mentor teljesíti a strukturált szakterületi preferenciákat."
+    else:
+        cc_explanation = (
+            "A mentor kompetenciaközpontja megfelel a preferenciának."
+            if domain_result.competence_center_score == 1.0
+            else "A mentor kompetenciaközpontja nem felel meg a preferenciának."
+        ) if domain_result.competence_center_applicable else ""
+        industry_explanation = (
+            "A mentor rendelkezik a preferált iparági tapasztalattal."
+            if domain_result.industry_score == 1.0
+            else "A mentor nem rendelkezik a preferált iparági tapasztalattal."
+        ) if domain_result.industry_applicable else ""
+        domain_explanation = " ".join(
+            part for part in (cc_explanation, industry_explanation) if part
+        )
+
+    warnings: list[str] = []
+
+    def add_warning(value: str) -> None:
+        if value not in warnings:
+            warnings.append(value)
+
+    if not request.mentor_availability_required and not profile.mentor_available:
+        add_warning("A profil jelenleg nem jelzett mentorálási elérhetőséget.")
+    for topic in topic_scores.missing_topics:
+        add_warning(f"Hiányzó mentorálási téma: {topic}")
+    for topic in topic_scores.below_minimum_topics:
+        add_warning(
+            f"A(z) {topic} kompetenciaszintje nem éri el a "
+            f"{request.minimum_competence_level}-as minimumot."
+        )
+    for language_result in language_scores.language_results:
+        if language_result.minimum_satisfied:
+            continue
+        if language_result.minimum_required_level is None:
+            add_warning(
+                f"A mentor nem teljesíti a(z) {language_result.language} "
+                "nyelvi feltételt."
+            )
+        else:
+            add_warning(
+                f"A mentor nem teljesíti a(z) {language_result.language} "
+                f"{language_result.minimum_required_level} nyelvi követelményt."
+            )
+    if frequency_result.score < 1.0:
+        add_warning("A mentor a kért gyakoriságnál ritkábban elérhető.")
+    if (
+        domain_result.competence_center_applicable
+        and not domain_result.matched_competence_centers
+    ):
+        add_warning(
+            "A mentor kompetenciaközpontja nem szerepel a preferált központok között."
+        )
+    if domain_result.industry_applicable and not domain_result.matched_industries:
+        add_warning("A mentor nem rendelkezik a preferált iparági tapasztalattal.")
+
+    breakdown = {
+        key: ScoreComponent(
+            raw_score=raw_score,
+            weight=weight,
+            weighted_score=weighted_scores[key],
+            explanation=explanation,
+        )
+        for key, raw_score, weight, explanation in (
+            (
+                "téma_kompetencia",
+                topic_scores.score,
+                weights.topic_competence,
+                topic_explanation,
+            ),
+            ("nyelv", language_scores.score, weights.language, language_explanation),
+            (
+                "gyakoriság",
+                frequency_result.score,
+                weights.frequency,
+                frequency_explanation,
+            ),
+            (
+                "szakterületi_preferencia",
+                domain_result.domain_preference_score,
+                weights.domain_preference,
+                domain_explanation,
+            ),
+        )
+    }
+
+    return MentorMatchResult(
+        profile_id=profile.id,
+        profile_name=profile.name,
+        request_id=request.id,
+        total_score=total_score,
+        status=status,
+        topic_competence_score=topic_scores.score,
+        language_score=language_scores.score,
+        frequency_score=frequency_result.score,
+        domain_preference_score=domain_result.domain_preference_score,
+        score_breakdown=breakdown,
+        topic_results=topic_scores.topic_results,
+        matched_topics=topic_scores.matched_topics,
+        missing_topics=topic_scores.missing_topics,
+        below_minimum_topics=topic_scores.below_minimum_topics,
+        satisfied_topic_count=topic_scores.satisfied_topic_count,
+        language_results=language_scores.language_results,
+        missing_languages=language_scores.missing_languages,
+        frequency_result=frequency_result,
+        domain_preference_result=domain_result,
+        warnings=warnings,
     )

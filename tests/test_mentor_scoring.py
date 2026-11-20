@@ -12,6 +12,7 @@ from matching.mentor_scoring import (
     _score_languages,
     _score_topics,
     filter_mentor_candidates,
+    score_mentor_match,
 )
 from matching.models import (
     MentorDomainPreferenceResult,
@@ -218,6 +219,78 @@ def match_result(**overrides):
     return MentorMatchResult(**values)
 
 
+def make_match_profile(
+    *,
+    skills=(('adatvizualizáció', 5),),
+    languages=(('angol', 'C1'),),
+    mentor_available=True,
+    frequency='hetente',
+    competence_center='BI CC',
+    industries=('autóipar',),
+    profile_id='P-MATCH',
+):
+    profiles, _, _ = load_all_data(DATA_DIR)
+    data = deepcopy(profiles[0].model_dump())
+    data.update(
+        {
+            'id': profile_id,
+            'skills': [
+                {'name': name, 'level': level} for name, level in skills
+            ],
+            'languages': [
+                {
+                    'language': name,
+                    'level': level,
+                    'certificate': '',
+                    'certificate_type': '',
+                }
+                for name, level in languages
+            ],
+            'mentor_available': 'igen' if mentor_available else 'nem',
+            'mentoring_frequency': frequency if mentor_available else '',
+            'competence_center': competence_center,
+            'industry_experience': list(industries),
+        }
+    )
+    return ConsultantProfile.model_validate(data)
+
+
+def make_match_request(
+    *,
+    topics=('adatvizualizáció',),
+    minimum=None,
+    languages=('angol',),
+    frequency='havonta',
+    centers=(),
+    industries=(),
+    availability_required=False,
+    weights=(0.55, 0.15, 0.15, 0.15),
+    request_id='M-MATCH',
+):
+    _, _, requests = load_all_data(DATA_DIR)
+    data = deepcopy(requests[0].model_dump())
+    data.update(
+        {
+            'id': request_id,
+            'topics': list(topics),
+            'minimum_competence_level': minimum,
+            'mentor_availability_required': availability_required,
+            'languages': list(languages) if languages is not None else None,
+            'language_requirements': None,
+            'frequency': frequency,
+            'preferred_competence_centers': list(centers),
+            'industry_preferences': list(industries),
+            'weights': {
+                'topic_competence': weights[0],
+                'language': weights[1],
+                'frequency': weights[2],
+                'domain_preference': weights[3],
+            },
+        }
+    )
+    return MentoringRequest.model_validate(data)
+
+
 def test_constants_and_normalization_are_exact():
     assert FREQUENCY_RANK == {
         "negyedévente": 1,
@@ -228,6 +301,314 @@ def test_constants_and_normalization_are_exact():
     assert LANGUAGE_LEVEL_RANK == {"A1": 1, "A2": 2, "B1": 3, "B2": 4, "C1": 5, "C2": 6}
     assert _normalize_text("  POWER   BI  ") == "power bi"
     assert _normalize_text("Power BI") != _normalize_text("PowerBI")
+
+
+def test_score_mentor_match_uses_request_weights_and_exact_breakdown_keys():
+    profile = make_match_profile()
+    request = make_match_request(weights=(0.4, 0.3, 0.2, 0.1))
+
+    result = score_mentor_match(profile, request)
+
+    assert set(result.score_breakdown) == {
+        "téma_kompetencia",
+        "nyelv",
+        "gyakoriság",
+        "szakterületi_preferencia",
+    }
+    assert result.score_breakdown["téma_kompetencia"].weighted_score == 0.4
+    assert result.score_breakdown["nyelv"].weighted_score == 0.3
+    assert result.score_breakdown["gyakoriság"].weighted_score == 0.2
+    assert result.score_breakdown["szakterületi_preferencia"].weighted_score == 0.1
+    assert result.total_score == 1.0
+    assert all(component.explanation for component in result.score_breakdown.values())
+
+
+def test_score_mentor_match_status_boundaries_and_required_gaps():
+    request = make_match_request(
+        topics=("adatvizualizáció",),
+        languages=("angol",),
+        weights=(1.0, 0.0, 0.0, 0.0),
+    )
+    full = score_mentor_match(make_match_profile(), request)
+    assert full.status == "strong_match"
+
+    partial = score_mentor_match(
+        make_match_profile(skills=(("adatvizualizáció", 3),)), request
+    )
+    assert partial.total_score == 0.6
+    assert partial.status == "partial_match"
+
+    gap = score_mentor_match(
+        make_match_profile(skills=(("adatvizualizáció", 2),)), request
+    )
+    assert gap.total_score == 0.4
+    assert gap.status == "significant_gap"
+
+    missing_topic = score_mentor_match(
+        make_match_profile(),
+        request.model_copy(update={"topics": ["adatvizualizáció", "python"]}),
+    )
+    assert missing_topic.status == "partial_match"
+    assert missing_topic.missing_topics == ["python"]
+
+
+def test_score_mentor_match_exact_status_boundaries():
+    strong_request = make_match_request(
+        frequency="hetente",
+        weights=(0.5, 0.25, 0.25, 0.0),
+    )
+    strong_result = score_mentor_match(
+        make_match_profile(frequency="havonta"), strong_request
+    )
+
+    assert strong_result.total_score == 0.75
+    assert strong_result.status == "strong_match"
+    assert strong_result.missing_topics == []
+    assert strong_result.below_minimum_topics == []
+    assert strong_result.missing_languages == []
+
+    partial_request = make_match_request(
+        weights=(0.5, 0.5, 0.0, 0.0),
+    )
+    partial_result = score_mentor_match(
+        make_match_profile(languages=()), partial_request
+    )
+
+    assert partial_result.total_score == 0.50
+    assert partial_result.status == "partial_match"
+
+
+@pytest.mark.parametrize(
+    ("profile_frequency", "requested_frequency", "expected"),
+    [
+        (
+            "hetente",
+            "havonta",
+            "A mentor a kért gyakorisággal vagy annál gyakrabban elérhető.",
+        ),
+        (
+            "havonta",
+            "kéthetente",
+            "A mentor a kért gyakoriságnál egy fokozattal ritkábban elérhető.",
+        ),
+        (
+            "havonta",
+            "hetente",
+            "A mentor a kért gyakoriságnál jelentősen ritkábban elérhető.",
+        ),
+    ],
+)
+def test_score_mentor_match_frequency_explanation_branches(
+    profile_frequency, requested_frequency, expected
+):
+    result = score_mentor_match(
+        make_match_profile(frequency=profile_frequency),
+        make_match_request(frequency=requested_frequency),
+    )
+
+    assert result.score_breakdown["gyakoriság"].explanation == expected
+
+
+def test_score_mentor_match_missing_frequency_explanation():
+    result = score_mentor_match(
+        make_match_profile(mentor_available=False),
+        make_match_request(),
+    )
+
+    assert (
+        result.score_breakdown["gyakoriság"].explanation
+        == "A mentor gyakorisági elérhetősége nincs megadva."
+    )
+
+
+@pytest.mark.parametrize(
+    ("centers", "industries", "competence_center", "profile_industries", "expected"),
+    [
+        (
+            (),
+            (),
+            "BI CC",
+            ("autóipar",),
+            "Az igény nem tartalmaz strukturált szakterületi preferenciát.",
+        ),
+        (
+            ("BI CC",),
+            ("autóipar",),
+            "BI CC",
+            ("autóipar",),
+            "A mentor teljesíti a strukturált szakterületi preferenciákat.",
+        ),
+        (
+            ("BI CC",),
+            ("pénzügy",),
+            "BI CC",
+            ("autóipar",),
+            "A mentor kompetenciaközpontja megfelel a preferenciának. "
+            "A mentor nem rendelkezik a preferált iparági tapasztalattal.",
+        ),
+        (
+            ("Other CC",),
+            ("autóipar",),
+            "BI CC",
+            ("autóipar",),
+            "A mentor kompetenciaközpontja nem felel meg a preferenciának. "
+            "A mentor rendelkezik a preferált iparági tapasztalattal.",
+        ),
+        (
+            ("Other CC",),
+            ("pénzügy",),
+            "BI CC",
+            ("autóipar",),
+            "A mentor kompetenciaközpontja nem felel meg a preferenciának. "
+            "A mentor nem rendelkezik a preferált iparági tapasztalattal.",
+        ),
+    ],
+)
+def test_score_mentor_match_domain_explanation_branches(
+    centers, industries, competence_center, profile_industries, expected
+):
+    result = score_mentor_match(
+        make_match_profile(
+            competence_center=competence_center,
+            industries=profile_industries,
+        ),
+        make_match_request(centers=centers, industries=industries),
+    )
+
+    assert (
+        result.score_breakdown["szakterületi_preferencia"].explanation
+        == expected
+    )
+
+
+def test_score_mentor_match_warnings_are_unique_and_in_documented_order():
+    profile = make_match_profile(
+        skills=(),
+        languages=(),
+        mentor_available=False,
+        frequency="havonta",
+        competence_center="Other CC",
+        industries=("other",),
+    )
+    request = make_match_request(
+        topics=("missing",),
+        languages=("angol",),
+        frequency="hetente",
+        centers=("BI CC",),
+        industries=("autóipar",),
+        weights=(0.4, 0.2, 0.2, 0.2),
+    )
+
+    result = score_mentor_match(profile, request)
+
+    assert result.warnings == [
+        "A profil jelenleg nem jelzett mentorálási elérhetőséget.",
+        "Hiányzó mentorálási téma: missing",
+        "A mentor nem teljesíti a(z) angol nyelvi feltételt.",
+        "A mentor a kért gyakoriságnál ritkábban elérhető.",
+        "A mentor kompetenciaközpontja nem szerepel a preferált központok között.",
+        "A mentor nem rendelkezik a preferált iparági tapasztalattal.",
+    ]
+    assert len(result.warnings) == len(set(result.warnings))
+
+
+def test_score_mentor_match_below_minimum_warning_and_partial_status():
+    profile = make_match_profile(skills=(("adatvizualizáció", 2),))
+    request = make_match_request(
+        minimum=3,
+        weights=(0.8, 0.1, 0.05, 0.05),
+    )
+
+    result = score_mentor_match(profile, request)
+
+    assert result.below_minimum_topics == ["adatvizualizáció"]
+    assert result.warnings == [
+        "A(z) adatvizualizáció kompetenciaszintje nem éri el a 3-as minimumot."
+    ]
+    assert result.status == "partial_match"
+
+
+def test_score_mentor_match_frequency_and_domain_mismatch_can_still_be_strong():
+    profile = make_match_profile(
+        frequency="havonta",
+        competence_center="Other CC",
+        industries=("other",),
+    )
+    request = make_match_request(
+        frequency="hetente",
+        centers=("BI CC",),
+        industries=("autóipar",),
+        weights=(0.8, 0.1, 0.05, 0.05),
+    )
+
+    result = score_mentor_match(profile, request)
+
+    assert result.total_score == 0.9
+    assert result.status == "strong_match"
+    assert result.missing_topics == []
+    assert result.missing_languages == []
+
+
+def test_score_mentor_match_rejects_unavailable_required_mentor():
+    profile = make_match_profile(mentor_available=False)
+    request = make_match_request(availability_required=True)
+
+    with pytest.raises(ValueError) as error:
+        score_mentor_match(profile, request)
+
+    assert profile.id in str(error.value)
+    assert request.id in str(error.value)
+
+
+def test_score_mentor_match_returns_fresh_deterministic_results_without_mutation():
+    profile = make_match_profile()
+    request = make_match_request()
+    profile_before = profile.model_dump()
+    request_before = request.model_dump()
+
+    first = score_mentor_match(profile, request)
+    second = score_mentor_match(profile, request)
+
+    assert first == second
+    assert first is not second
+    assert first.score_breakdown is not second.score_breakdown
+    assert first.topic_results is not second.topic_results
+    assert first.warnings is not second.warnings
+    assert profile.model_dump() == profile_before
+    assert request.model_dump() == request_before
+
+
+def test_score_mentor_match_current_filtered_data_is_valid_and_data_is_unchanged():
+    profiles, _, requests = load_all_data(DATA_DIR)
+    source_files = [
+        DATA_DIR / "profiles.json",
+        DATA_DIR / "project_requirements.json",
+        DATA_DIR / "mentoring_requests.json",
+    ]
+    before = [path.read_bytes() for path in source_files]
+
+    results = [
+        score_mentor_match(profile, request)
+        for request in requests
+        for profile in filter_mentor_candidates(profiles, request)
+    ]
+
+    assert len(profiles) == 50
+    assert len(requests) == 8
+    assert len(results) == 200
+    assert all(isinstance(result, MentorMatchResult) for result in results)
+    assert all(0.0 <= result.total_score <= 1.0 for result in results)
+    assert all(
+        0.0 <= score <= 1.0
+        for result in results
+        for score in (
+            result.topic_competence_score,
+            result.language_score,
+            result.frequency_score,
+            result.domain_preference_score,
+        )
+    )
+    assert [path.read_bytes() for path in source_files] == before
 
 
 def test_rank_mappings_are_immutable():
