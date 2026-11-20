@@ -449,18 +449,15 @@ def score_project_match(
         if total_score >= 0.50
         else "significant_gap"
     )
-    warnings = [
-        *(f"Hiányzó kötelező kompetencia: {skill}" for skill in missing_required),
-        *(
-            ["A profil nem rendelkezik a megadott iparági tapasztalattal."]
-            if requirement.industries and not matched_industries
-            else []
-        ),
-        *(
-            f"A profil nem teljesíti a kötelező nyelvi követelményt: {language}"
-            for language in missing_required_languages
-        ),
-    ]
+    warnings = _project_warnings(
+        requirement,
+        missing_required,
+        matched_industries,
+        seniority_role_details,
+        language_details,
+    )
+    seniority_explanation = _seniority_role_explanation(seniority_role_details)
+    language_explanation = _language_explanation(language_details)
     breakdown = {
         "kötelező_kompetenciák": ScoreComponent(
             raw_score=skills_score,
@@ -485,35 +482,15 @@ def score_project_match(
             raw_score=seniority_role_score,
             weight=weights.seniority_project_role,
             weighted_score=weighted_scores["senioritás_projektszerep"],
-            explanation=(
-                "A profil grade- és pozícióegyezése, valamint projekt-szerepei "
-                "alapján számított érték."
-            ),
+            explanation=seniority_explanation,
         ),
         "nyelvtudás": ScoreComponent(
             raw_score=language_score,
             weight=weights.language_knowledge,
             weighted_score=weighted_scores["nyelvtudás"],
-            explanation=(
-                "A profil teljesíti a nyelvi követelményeket."
-                if not missing_required_languages
-                else "A profil nem teljesíti az összes kötelező nyelvi követelményt."
-            ),
+            explanation=language_explanation,
         ),
     }
-    warnings = _project_warnings(
-        requirement,
-        missing_required,
-        matched_industries,
-        seniority_role_details,
-        language_details,
-    )
-    seniority_key = next(key for key in breakdown if key.startswith("seniorit"))
-    language_key = next(key for key in breakdown if key.startswith("nyelvtud"))
-    breakdown[seniority_key].explanation = _seniority_role_explanation(
-        seniority_role_details
-    )
-    breakdown[language_key].explanation = _language_explanation(language_details)
     return ProjectMatchResult(
         profile_id=profile.id,
         profile_name=profile.name,

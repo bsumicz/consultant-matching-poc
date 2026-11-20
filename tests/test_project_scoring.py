@@ -703,6 +703,46 @@ def test_language_scoring_does_not_modify_inputs_and_is_repeatable():
     assert requirement.model_dump() == original_requirement
 
 
+def test_score_component_accepts_consistent_values():
+    component = ScoreComponent(
+        raw_score=0.8,
+        weight=0.25,
+        weighted_score=0.2,
+        explanation="valid",
+    )
+
+    assert component.weighted_score == pytest.approx(0.2)
+
+
+def test_score_component_rejects_inconsistent_weighted_score():
+    with pytest.raises(ValueError, match="weighted_score"):
+        ScoreComponent(
+            raw_score=0.8,
+            weight=0.25,
+            weighted_score=0.3,
+            explanation="invalid",
+        )
+
+
+def test_score_component_accepts_values_within_consistency_tolerance():
+    ScoreComponent(
+        raw_score=0.8,
+        weight=0.25,
+        weighted_score=0.2 + 5e-10,
+        explanation="within tolerance",
+    )
+
+
+def test_score_component_rejects_values_outside_consistency_tolerance():
+    with pytest.raises(ValueError, match="weighted_score"):
+        ScoreComponent(
+            raw_score=0.8,
+            weight=0.25,
+            weighted_score=0.2 + 2e-9,
+            explanation="outside tolerance",
+        )
+
+
 def test_weighted_components_sum_to_total_and_explanations_are_hungarian():
     result = score_project_match(make_profile(), make_requirement())
 
@@ -725,11 +765,11 @@ def test_score_project_match_composes_custom_weights_and_result_components():
     assert result.status == "strong_match"
     assert all(isinstance(component, ScoreComponent) for component in result.score_breakdown.values())
     assert len(result.score_breakdown) == 4
-    assert set(result.score_breakdown) == set(result.score_breakdown) or {
-        "kĂ¶telezĹ‘_kompetenciĂˇk",
-        "iparĂˇgi_tapasztalat",
-        "senioritĂˇs_projektszerep",
-        "nyelvtudĂˇs",
+    assert set(result.score_breakdown) == {
+        "k\u00f6telez\u0151_kompetenci\u00e1k",
+        "ipar\u00e1gi_tapasztalat",
+        "seniorit\u00e1s_projektszerep",
+        "nyelvtud\u00e1s",
     }
     assert all(
         component.weighted_score == pytest.approx(component.raw_score * component.weight)
@@ -1021,24 +1061,16 @@ def test_ranking_returns_new_list_and_preserves_inputs():
     original_profiles = [profile.model_dump() for profile in profiles]
     original_requirement = requirement.model_dump()
 
-    ranked = rank_project_matches(profiles, requirement)
+    first = rank_project_matches(profiles, requirement)
+    second = rank_project_matches(profiles, requirement)
 
-    assert ranked is not profiles
+    assert first is not second
+    assert first == second
+    assert first is not profiles
+    assert second is not profiles
     assert [profile.id for profile in profiles] == original_profile_order
     assert [profile.model_dump() for profile in profiles] == original_profiles
     assert requirement.model_dump() == original_requirement
-
-
-def _test_ranking_propagates_scoring_errors_without_partial_results_legacy():
-    invalid_profile = make_profile(
-        skills=[
-            {"megnevezĂ©s": "Power BI", "szint": 5},
-            {"megnevezĂ©s": " power  bi ", "szint": 4},
-        ]
-    )
-
-    with pytest.raises(ValueError, match="duplicate normalized profile skill"):
-        rank_project_matches([make_profile(), invalid_profile], make_requirement())
 
 
 def test_ranking_propagates_scoring_errors_without_partial_results():
@@ -1062,23 +1094,32 @@ def test_current_data_ranking_is_reversible_deterministic_and_file_safe():
     original_profiles = [profile.model_dump() for profile in profiles]
     original_requirements = [requirement.model_dump() for requirement in requirements]
 
+    def ranking_comparison_key(result: ProjectMatchResult) -> tuple[str, float, float, float, int]:
+        return (
+            result.profile_id,
+            result.total_score,
+            result.skills_score,
+            result.seniority_role_score,
+            len(result.matched_preferred_skills),
+        )
+
     first_run = {
         requirement.id: [
-            result.profile_id
+            ranking_comparison_key(result)
             for result in rank_project_matches(profiles, requirement, limit=3)
         ]
         for requirement in requirements
     }
     second_run = {
         requirement.id: [
-            result.profile_id
+            ranking_comparison_key(result)
             for result in rank_project_matches(profiles, requirement, limit=3)
         ]
         for requirement in requirements
     }
     reversed_run = {
         requirement.id: [
-            result.profile_id
+            ranking_comparison_key(result)
             for result in rank_project_matches(list(reversed(profiles)), requirement, limit=3)
         ]
         for requirement in requirements

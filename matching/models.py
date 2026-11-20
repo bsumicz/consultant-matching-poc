@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import math
 from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, StrictInt, field_validator, model_validator
@@ -225,6 +226,18 @@ class ScoreComponent(ModelBase):
     weight: float = Field(ge=0.0, le=1.0)
     weighted_score: float = Field(ge=0.0, le=1.0)
     explanation: str
+
+    @model_validator(mode="after")
+    def validate_weighted_score_consistency(self) -> "ScoreComponent":
+        expected_weighted_score = self.raw_score * self.weight
+        if not math.isclose(
+            self.weighted_score,
+            expected_weighted_score,
+            rel_tol=1e-9,
+            abs_tol=1e-9,
+        ):
+            raise ValueError("weighted_score must equal raw_score * weight")
+        return self
 
 
 class ProjectMatchResult(ModelBase):
