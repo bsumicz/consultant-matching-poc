@@ -5,7 +5,12 @@ from collections.abc import Mapping
 from types import MappingProxyType
 from typing import Final
 
-from matching.models import ConsultantProfile, MentorTopicResult, MentoringRequest
+from matching.models import (
+    ConsultantProfile,
+    MentorLanguageResult,
+    MentorTopicResult,
+    MentoringRequest,
+)
 
 FREQUENCY_RANK: Final[Mapping[str, int]] = MappingProxyType(
     {
@@ -40,6 +45,13 @@ class _MentorTopicScores:
     missing_topics: list[str]
     below_minimum_topics: list[str]
     satisfied_topic_count: int
+
+
+@dataclass(frozen=True)
+class _MentorLanguageScores:
+    score: float
+    language_results: list[MentorLanguageResult]
+    missing_languages: list[str]
 
 
 def filter_mentor_candidates(
@@ -128,4 +140,136 @@ def _score_topics(
         satisfied_topic_count=sum(
             result.minimum_satisfied for result in topic_results
         ),
+    )
+
+
+def _score_languages(
+    profile: ConsultantProfile,
+    request: MentoringRequest,
+) -> _MentorLanguageScores:
+    profile_languages: dict[str, str] = {}
+    for language in profile.languages:
+        normalized_language = _normalize_text(language.language)
+        if normalized_language in profile_languages:
+            raise ValueError(
+                f"duplicate normalized profile language '{normalized_language}' "
+                f"for profile {profile.id}"
+            )
+        profile_languages[normalized_language] = language.level
+
+    if request.languages is not None:
+        requested_languages = request.languages
+        normalized_requested: set[str] = set()
+        for language in requested_languages:
+            normalized_language = _normalize_text(language)
+            if normalized_language in normalized_requested:
+                raise ValueError(
+                    f"duplicate normalized request language '{normalized_language}' "
+                    f"for request {request.id}"
+                )
+            normalized_requested.add(normalized_language)
+
+        if not requested_languages:
+            raise ValueError(
+                f"request {request.id} must contain at least one active language"
+            )
+
+        language_results: list[MentorLanguageResult] = []
+        missing_languages: list[str] = []
+        for language in requested_languages:
+            profile_level = profile_languages.get(_normalize_text(language))
+            if profile_level is None:
+                language_results.append(
+                    MentorLanguageResult(
+                        language=language,
+                        minimum_required_level=None,
+                        profile_level=None,
+                        partial_score=0.0,
+                        matched=False,
+                        minimum_satisfied=False,
+                    )
+                )
+                missing_languages.append(language)
+                continue
+
+            language_results.append(
+                MentorLanguageResult(
+                    language=language,
+                    minimum_required_level=None,
+                    profile_level=profile_level,
+                    partial_score=1.0,
+                    matched=True,
+                    minimum_satisfied=True,
+                )
+            )
+    else:
+        requested_requirements = request.language_requirements
+        if not requested_requirements:
+            raise ValueError(
+                f"request {request.id} must contain at least one active language"
+            )
+
+        normalized_requested = set()
+        for requirement in requested_requirements:
+            normalized_language = _normalize_text(requirement.language)
+            if normalized_language in normalized_requested:
+                raise ValueError(
+                    f"duplicate normalized request language '{normalized_language}' "
+                    f"for request {request.id}"
+                )
+            normalized_requested.add(normalized_language)
+
+        language_results = []
+        missing_languages = []
+        for requirement in requested_requirements:
+            if requirement.minimum_level not in LANGUAGE_LEVEL_RANK:
+                raise ValueError(
+                    f"unknown requirement CEFR level '{requirement.minimum_level}' "
+                    f"for request {request.id}"
+                )
+
+            profile_level = profile_languages.get(
+                _normalize_text(requirement.language)
+            )
+            if profile_level is None:
+                language_results.append(
+                    MentorLanguageResult(
+                        language=requirement.language,
+                        minimum_required_level=requirement.minimum_level,
+                        profile_level=None,
+                        partial_score=0.0,
+                        matched=False,
+                        minimum_satisfied=False,
+                    )
+                )
+                missing_languages.append(requirement.language)
+                continue
+
+            if profile_level not in LANGUAGE_LEVEL_RANK:
+                raise ValueError(
+                    f"unknown profile CEFR level '{profile_level}' "
+                    f"for profile {profile.id}"
+                )
+            minimum_satisfied = (
+                LANGUAGE_LEVEL_RANK[profile_level]
+                >= LANGUAGE_LEVEL_RANK[requirement.minimum_level]
+            )
+            language_results.append(
+                MentorLanguageResult(
+                    language=requirement.language,
+                    minimum_required_level=requirement.minimum_level,
+                    profile_level=profile_level,
+                    partial_score=1.0 if minimum_satisfied else 0.0,
+                    matched=True,
+                    minimum_satisfied=minimum_satisfied,
+                )
+            )
+            if not minimum_satisfied:
+                missing_languages.append(requirement.language)
+
+    return _MentorLanguageScores(
+        score=sum(result.partial_score for result in language_results)
+        / len(language_results),
+        language_results=language_results,
+        missing_languages=missing_languages,
     )

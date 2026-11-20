@@ -7,6 +7,7 @@ from matching.mentor_scoring import (
     FREQUENCY_RANK,
     LANGUAGE_LEVEL_RANK,
     _normalize_text,
+    _score_languages,
     _score_topics,
     filter_mentor_candidates,
 )
@@ -42,6 +43,45 @@ def make_request(*, topics, minimum=None, availability_required=True, request_id
     data["témák"] = topics
     data["minimum_kompetenciaszint"] = minimum
     data["mentor_elérhető_kötelező"] = availability_required
+    return MentoringRequest.model_validate(data)
+
+
+def make_language_profile(*, languages, profile_id="P-LANG"):
+    profiles, _, _ = load_all_data(DATA_DIR)
+    data = deepcopy(profiles[0].model_dump())
+    data["id"] = profile_id
+    data["languages"] = [
+        {
+            "language": name,
+            "level": level,
+            "certificate": "",
+            "certificate_type": "",
+        }
+        for name, level in languages
+    ]
+    data["mentor_available"] = "igen"
+    data["mentoring_frequency"] = "hetente"
+    return ConsultantProfile.model_validate(data)
+
+
+def make_language_request(
+    *,
+    languages=None,
+    requirements=None,
+    request_id="M-LANG",
+):
+    _, _, requests = load_all_data(DATA_DIR)
+    data = deepcopy(requests[0].model_dump())
+    data["id"] = request_id
+    data["languages"] = languages
+    data["language_requirements"] = (
+        None
+        if requirements is None
+        else [
+            {"language": name, "minimum_level": minimum, "required": True}
+            for name, minimum in requirements
+        ]
+    )
     return MentoringRequest.model_validate(data)
 
 
@@ -523,6 +563,164 @@ def test_topic_scoring_is_deterministic_and_does_not_modify_inputs():
     assert first == second
     assert profile.model_dump() == profile_snapshot
     assert request.model_dump() == request_snapshot
+
+
+def test_language_scoring_simple_present_missing_and_preserves_source_order():
+    profile = make_language_profile(languages=[(" ANGOL ", "X1")])
+    request = make_language_request(languages=["angol", "Nemet"])
+
+    result = _score_languages(profile, request)
+
+    assert result.score == pytest.approx(0.5)
+    assert [item.language for item in result.language_results] == ["angol", "Nemet"]
+    assert result.language_results[0].profile_level == "X1"
+    assert result.language_results[0].minimum_required_level is None
+    assert result.language_results[0].matched is True
+    assert result.language_results[0].partial_score == 1.0
+    assert result.missing_languages == ["Nemet"]
+
+
+def test_language_scoring_simple_uses_arithmetic_mean_and_normalized_exact_matching():
+    profile = make_language_profile(
+        languages=[("angol", "B2"), (" német ", "C1"), ("Power BI", "A1")]
+    )
+    request = make_language_request(languages=[" ANGOL ", "NÉMET", "PowerBI"])
+
+    result = _score_languages(profile, request)
+
+    assert result.score == pytest.approx(2.0 / 3.0)
+    assert result.missing_languages == ["PowerBI"]
+    assert [item.language for item in result.language_results] == [
+        " ANGOL ",
+        "NÉMET",
+        "PowerBI",
+    ]
+
+
+@pytest.mark.parametrize(
+    ("profile_level", "minimum_level", "expected_score", "satisfied"),
+    [("B2", "B2", 1.0, True), ("C1", "B2", 1.0, True), ("B1", "B2", 0.0, False)],
+)
+def test_language_scoring_structured_levels(
+    profile_level, minimum_level, expected_score, satisfied
+):
+    result = _score_languages(
+        make_language_profile(languages=[("angol", profile_level)]),
+        make_language_request(requirements=[(" ANGOL ", minimum_level)]),
+    )
+
+    detail = result.language_results[0]
+    assert result.score == expected_score
+    assert detail.language == " ANGOL "
+    assert detail.profile_level == profile_level
+    assert detail.minimum_required_level == minimum_level
+    assert detail.matched is True
+    assert detail.minimum_satisfied is satisfied
+    assert result.missing_languages == ([] if satisfied else [" ANGOL "])
+
+
+def test_language_scoring_structured_missing_language_is_unsatisfied():
+    result = _score_languages(
+        make_language_profile(languages=[("német", "C1")]),
+        make_language_request(requirements=[("angol", "B2")]),
+    )
+
+    detail = result.language_results[0]
+    assert result.score == 0.0
+    assert detail.matched is False
+    assert detail.profile_level is None
+    assert detail.partial_score == 0.0
+    assert detail.minimum_satisfied is False
+    assert result.missing_languages == ["angol"]
+
+
+def test_language_scoring_rejects_duplicates_and_empty_active_lists():
+    with pytest.raises(ValueError, match="M-LANG"):
+        _score_languages(
+            make_language_profile(languages=[("angol", "B2")]),
+            make_language_request(languages=["angol", " ANGOL "]),
+        )
+    with pytest.raises(ValueError, match="P-LANG"):
+        _score_languages(
+            make_language_profile(languages=[("angol", "B2"), (" ANGOL ", "C1")]),
+            make_language_request(languages=["angol"]),
+        )
+    with pytest.raises(ValueError, match="M-LANG"):
+        _score_languages(
+            make_language_profile(languages=[("angol", "B2")]),
+            make_language_request(languages=[]),
+        )
+    with pytest.raises(ValueError, match="M-LANG"):
+        _score_languages(
+            make_language_profile(languages=[("angol", "B2")]),
+            make_language_request(requirements=[]),
+        )
+
+
+def test_language_scoring_rejects_unknown_structured_levels_with_context():
+    with pytest.raises(ValueError, match="X9"):
+        _score_languages(
+            make_language_profile(languages=[("angol", "B2")]),
+            make_language_request(requirements=[("angol", "X9")]),
+        )
+    with pytest.raises(ValueError, match="X8"):
+        _score_languages(
+            make_language_profile(languages=[("angol", "X8")]),
+            make_language_request(requirements=[("angol", "B2")]),
+        )
+
+
+def test_language_scoring_does_not_validate_unmatched_profile_level():
+    result = _score_languages(
+        make_language_profile(languages=[("angol", "X8")]),
+        make_language_request(requirements=[("német", "B2")]),
+    )
+
+    assert result.score == 0.0
+    assert result.missing_languages == ["német"]
+
+
+def test_language_scoring_is_deterministic_fresh_and_non_mutating():
+    profile = make_language_profile(languages=[("angol", "B2")])
+    request = make_language_request(requirements=[("angol", "B1"), ("német", "B2")])
+    profile_snapshot = profile.model_dump()
+    request_snapshot = request.model_dump()
+
+    first = _score_languages(profile, request)
+    second = _score_languages(profile, request)
+
+    assert first == second
+    assert first is not second
+    assert first.language_results is not second.language_results
+    assert first.missing_languages is not second.missing_languages
+    assert profile.model_dump() == profile_snapshot
+    assert request.model_dump() == request_snapshot
+
+
+def test_current_data_profiles_can_all_be_filtered_and_language_scored():
+    paths = [
+        DATA_DIR / "profiles.json",
+        DATA_DIR / "project_requirements.json",
+        DATA_DIR / "mentoring_requests.json",
+    ]
+    before = {path: path.read_bytes() for path in paths}
+    profiles, _, requests = load_all_data(DATA_DIR)
+
+    assert len(profiles) == 50
+    assert len(requests) == 8
+    for request in requests:
+        candidates = filter_mentor_candidates(profiles, request)
+        for profile in candidates:
+            result = _score_languages(profile, request)
+            assert 0.0 <= result.score <= 1.0
+            active_count = (
+                len(request.languages)
+                if request.languages is not None
+                else len(request.language_requirements or [])
+            )
+            assert len(result.language_results) == active_count
+
+    assert {path: path.read_bytes() for path in paths} == before
 
 
 def test_current_data_profiles_can_all_be_filtered_and_topic_scored():
