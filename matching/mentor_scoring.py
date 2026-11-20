@@ -7,6 +7,7 @@ from typing import Final
 
 from matching.models import (
     ConsultantProfile,
+    MentorFrequencyResult,
     MentorLanguageResult,
     MentorTopicResult,
     MentoringRequest,
@@ -272,4 +273,53 @@ def _score_languages(
         / len(language_results),
         language_results=language_results,
         missing_languages=missing_languages,
+    )
+
+
+def _score_frequency(
+    profile: ConsultantProfile,
+    request: MentoringRequest,
+) -> MentorFrequencyResult:
+    requested_frequency = request.frequency
+    requested_rank = FREQUENCY_RANK.get(_normalize_text(requested_frequency))
+    if requested_rank is None:
+        raise ValueError(
+            f"unknown request frequency '{requested_frequency}' "
+            f"for request {request.id}"
+        )
+
+    profile_frequency = profile.mentoring_frequency
+    if profile_frequency is None:
+        return MentorFrequencyResult(
+            requested_frequency=requested_frequency,
+            profile_frequency=None,
+            rank_difference=None,
+            score=0.0,
+            satisfied=False,
+        )
+
+    profile_rank = FREQUENCY_RANK.get(_normalize_text(profile_frequency))
+    if profile_rank is None:
+        raise ValueError(
+            f"unknown profile frequency '{profile_frequency}' "
+            f"for profile {profile.id}"
+        )
+
+    rank_difference = profile_rank - requested_rank
+    if rank_difference >= 0:
+        score = 1.0
+        satisfied = True
+    elif rank_difference == -1:
+        score = 0.5
+        satisfied = False
+    else:
+        score = 0.0
+        satisfied = False
+
+    return MentorFrequencyResult(
+        requested_frequency=requested_frequency,
+        profile_frequency=profile_frequency,
+        rank_difference=rank_difference,
+        score=score,
+        satisfied=satisfied,
     )

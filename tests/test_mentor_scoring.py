@@ -7,6 +7,7 @@ from matching.mentor_scoring import (
     FREQUENCY_RANK,
     LANGUAGE_LEVEL_RANK,
     _normalize_text,
+    _score_frequency,
     _score_languages,
     _score_topics,
     filter_mentor_candidates,
@@ -82,6 +83,14 @@ def make_language_request(
             for name, minimum in requirements
         ]
     )
+    return MentoringRequest.model_validate(data)
+
+
+def make_frequency_request(*, frequency, request_id="M-FREQ"):
+    _, _, requests = load_all_data(DATA_DIR)
+    data = deepcopy(requests[0].model_dump())
+    data["id"] = request_id
+    data["frequency"] = frequency
     return MentoringRequest.model_validate(data)
 
 
@@ -719,6 +728,110 @@ def test_current_data_profiles_can_all_be_filtered_and_language_scored():
                 else len(request.language_requirements or [])
             )
             assert len(result.language_results) == active_count
+
+    assert {path: path.read_bytes() for path in paths} == before
+
+
+@pytest.mark.parametrize(
+    ("requested", "profile_frequency", "expected_difference", "expected_score", "satisfied"),
+    [
+        ("kéthetente", "kéthetente", 0, 1.0, True),
+        ("kéthetente", "hetente", 1, 1.0, True),
+        ("havonta", "hetente", 2, 1.0, True),
+        ("kéthetente", "havonta", -1, 0.5, False),
+        ("kéthetente", "negyedévente", -2, 0.0, False),
+        ("havonta", "negyedévente", -1, 0.5, False),
+    ],
+)
+def test_frequency_scoring_applies_rank_rules(
+    requested, profile_frequency, expected_difference, expected_score, satisfied
+):
+    profile = make_profile(skills=[], profile_id="P-FREQ")
+    profile = profile.model_copy(update={"mentoring_frequency": profile_frequency})
+    result = _score_frequency(profile, make_frequency_request(frequency=requested))
+
+    assert isinstance(result, MentorFrequencyResult)
+    assert result.requested_frequency == requested
+    assert result.profile_frequency == profile_frequency
+    assert result.rank_difference == expected_difference
+    assert result.score == expected_score
+    assert result.satisfied is satisfied
+
+
+def test_frequency_scoring_preserves_source_strings_and_normalizes_lookup():
+    profile = make_profile(skills=[], profile_id="P-FREQ")
+    profile = profile.model_copy(update={"mentoring_frequency": " HETENTE "})
+    request = make_frequency_request(frequency="  havonta  ")
+
+    result = _score_frequency(profile, request)
+
+    assert result.requested_frequency == "  havonta  "
+    assert result.profile_frequency == " HETENTE "
+    assert result.rank_difference == 2
+    assert result.score == 1.0
+    assert result.satisfied is True
+
+
+def test_frequency_scoring_handles_missing_profile_frequency():
+    profile = make_profile(skills=[], profile_id="P-FREQ", mentor_available=False)
+    request = make_frequency_request(frequency="kéthetente")
+
+    result = _score_frequency(profile, request)
+
+    assert result == MentorFrequencyResult(
+        requested_frequency="kéthetente",
+        profile_frequency=None,
+        rank_difference=None,
+        score=0.0,
+        satisfied=False,
+    )
+
+
+def test_frequency_scoring_rejects_unknown_values_with_context():
+    with pytest.raises(ValueError, match="ismeretlen") as request_error:
+        _score_frequency(
+            make_profile(skills=[], profile_id="P-FREQ"),
+            make_frequency_request(frequency="ismeretlen"),
+        )
+    assert "M-FREQ" in str(request_error.value)
+
+    profile = make_profile(skills=[], profile_id="P-FREQ")
+    profile = profile.model_copy(update={"mentoring_frequency": "ismeretlen"})
+    with pytest.raises(ValueError, match="ismeretlen") as profile_error:
+        _score_frequency(profile, make_frequency_request(frequency="havonta"))
+    assert "P-FREQ" in str(profile_error.value)
+
+
+def test_frequency_scoring_is_deterministic_fresh_and_non_mutating():
+    profile = make_profile(skills=[], profile_id="P-FREQ")
+    request = make_frequency_request(frequency="havonta")
+    profile_snapshot = profile.model_dump()
+    request_snapshot = request.model_dump()
+
+    first = _score_frequency(profile, request)
+    second = _score_frequency(profile, request)
+
+    assert first == second
+    assert first is not second
+    assert profile.model_dump() == profile_snapshot
+    assert request.model_dump() == request_snapshot
+
+
+def test_current_data_profiles_can_all_be_filtered_and_frequency_scored():
+    paths = [
+        DATA_DIR / "profiles.json",
+        DATA_DIR / "project_requirements.json",
+        DATA_DIR / "mentoring_requests.json",
+    ]
+    before = {path: path.read_bytes() for path in paths}
+    profiles, _, requests = load_all_data(DATA_DIR)
+
+    assert len(profiles) == 50
+    assert len(requests) == 8
+    for request in requests:
+        for profile in filter_mentor_candidates(profiles, request):
+            result = _score_frequency(profile, request)
+            assert result.score in {0.0, 0.5, 1.0}
 
     assert {path: path.read_bytes() for path in paths} == before
 
