@@ -80,8 +80,8 @@ def render_tags(values: Sequence[str]) -> None:
         st.caption("Nincs megadva.")
 
 
-def render_expertise(profile: ConsultantProfile) -> None:
-    with st.container(key="matchit-profile-skills", border=True):
+def render_expertise(profile: ConsultantProfile, *, key_suffix: str = "") -> None:
+    with st.container(key=f"matchit-profile-skills{key_suffix}", border=True):
         st.subheader("Kompetenciák")
         for skill in profile.skills:
             st.progress(skill.level / 5, text=f"{skill.name} · {skill.level}/5")
@@ -90,7 +90,7 @@ def render_expertise(profile: ConsultantProfile) -> None:
         st.subheader("Eszközök")
         render_tags(profile.tools)
 
-    with st.container(key="matchit-profile-languages", border=True):
+    with st.container(key=f"matchit-profile-languages{key_suffix}", border=True):
         st.subheader("Nyelvtudás")
         for language in profile.languages:
             with st.container(horizontal=True, vertical_alignment="center", gap="small"):
@@ -104,7 +104,7 @@ def render_expertise(profile: ConsultantProfile) -> None:
         if not profile.languages:
             st.caption("Nincs megadott nyelvtudás.")
 
-    with st.container(key="matchit-profile-mentoring", border=True):
+    with st.container(key=f"matchit-profile-mentoring{key_suffix}", border=True):
         st.subheader("Mentorálás")
         availability = "Igen" if profile.mentor_available else "Nem"
         st.text(f"Mentorálást vállal: {availability}")

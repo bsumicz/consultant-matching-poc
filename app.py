@@ -7,7 +7,7 @@ from matching.loader import DataLoadError
 from matching.profile_store import ProfileStoreError, load_effective_profiles, save_profile
 from ui.home import render_home
 from ui.login import DEMO_PROFILE_ID, render_login
-from ui.matching_pages import render_mentor_page
+from ui.mentor_page import clear_mentor_session, render_mentor_page
 from ui.profile import render_profile
 from ui.profile_editor import clear_profile_edit
 from ui.project_page import clear_project_session, render_project_page
@@ -47,6 +47,7 @@ if profile is None:
     st.session_state.pop(DEMO_PROFILE_ID, None)
     clear_profile_edit()
     clear_project_session()
+    clear_mentor_session()
     login_page = st.Page(
         lambda: render_login(profiles_by_id),
         title="Demóbelépés",
@@ -71,7 +72,10 @@ project_page = st.Page(
     url_path="projektillesztes",
 )
 mentor_page = st.Page(
-    render_mentor_page,
+    lambda: render_mentor_page(
+        profile, profiles, root / "data" / "mentoring_requests.json",
+        root / ".matchit" / "mentoring_requirements", profile_page,
+    ),
     title="Mentorkeresés",
     icon=":material/groups:",
     url_path="mentorkereses",

@@ -98,6 +98,61 @@ def make_frequency_request(*, frequency, request_id="M-FREQ"):
     return MentoringRequest.model_validate(data)
 
 
+def test_power_bi_seed_recognizes_tools_and_implicit_hungarian():
+    profiles, _, requests = load_all_data(DATA_DIR)
+    profile = next(profile for profile in profiles if profile.id == "P044")
+    request = next(request for request in requests if request.id == "MENTOR-001")
+    result = score_mentor_match(profile, request)
+
+    power_bi = next(item for item in result.topic_results if item.topic == "Power BI")
+    assert power_bi.matched and power_bi.tool_only
+    assert power_bi.profile_skill_level is None
+    assert power_bi.partial_score == pytest.approx(0.2)
+    assert not power_bi.minimum_satisfied
+    assert "Power BI" not in result.missing_topics
+    assert "Power BI" in result.below_minimum_topics
+    assert any("Power BI eszközként szerepel" in warning for warning in result.warnings)
+    assert "eszközként sorolja fel (Power BI)" in result.score_breakdown["téma_kompetencia"].explanation
+
+    hungarian = next(item for item in result.language_results if item.language == "magyar")
+    assert hungarian.implicit_default and hungarian.minimum_satisfied
+    assert hungarian.profile_level is None
+    assert result.missing_languages == []
+    assert "alapértelmezett nyelv" in result.score_breakdown["nyelv"].explanation
+    assert result.total_score == pytest.approx(0.8533333333333334)
+
+
+def test_tool_only_topic_and_explicit_competency_are_not_counted_twice():
+    profile = make_profile(skills=[]).model_copy(update={"tools": [" POWER  BI ", "Power BI"]})
+    request = make_request(topics=["Power BI"])
+    tool_only = score_mentor_match(profile, request).topic_results[0]
+    assert tool_only.minimum_satisfied and tool_only.profile_skill_level is None
+    assert tool_only.partial_score == pytest.approx(0.2)
+    with_skill = make_profile(skills=[("Power BI", 3)]).model_copy(update={"tools": profile.tools})
+    recorded = score_mentor_match(with_skill, request).topic_results[0]
+    assert not recorded.tool_only
+    assert recorded.profile_skill_level == 3
+    assert recorded.partial_score == pytest.approx(0.6)
+
+
+@pytest.mark.parametrize("recorded_level, satisfied", [(None, False), ("B1", False), ("C1", True)])
+def test_hungarian_minimum_requires_recorded_proficiency(recorded_level, satisfied):
+    languages = [("angol", "B2")]
+    if recorded_level:
+        languages.append(("magyar", recorded_level))
+    profile = make_language_profile(languages=languages)
+    request = make_language_request(requirements=[(" MAGYAR ", "B2"), ("angol", "B2"), ("német", "A1")])
+    result = score_mentor_match(profile, request)
+    hungarian, english, german = result.language_results
+    assert hungarian.matched and hungarian.minimum_satisfied is satisfied
+    assert hungarian.implicit_default is (recorded_level is None)
+    assert hungarian.profile_level == recorded_level
+    assert english.minimum_satisfied and not german.matched
+    assert result.language_score == pytest.approx((1 + int(satisfied)) / 3)
+    assert (" MAGYAR " in result.missing_languages) is not satisfied
+    assert any("szintje nincs rögzítve" in item for item in result.warnings) is (recorded_level is None)
+
+
 def make_domain_profile(
     *, competence_center="BI CC", industries=None, profile_id="P-DOMAIN"
 ):
