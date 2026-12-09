@@ -240,6 +240,7 @@ generated/
 
 # Allow an approved PowerPoint template later
 !ppt_generator/templates/*.pptx
+!templates/consultant_cv.pptx
 
 # Generated diagnostic reports
 schema_report.txt
