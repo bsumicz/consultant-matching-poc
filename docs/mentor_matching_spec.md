@@ -199,7 +199,8 @@ Mentorálási igény:
 Profil:
 
 - `skills[].name`;
-- `skills[].level`.
+- `skills[].level`
+- `tools[]` (rögzített eszköznév, kompetenciaszint nélkül).
 
 ### 7.2 Témánkénti pontozás
 
@@ -211,11 +212,13 @@ Ha a készség megtalálható:
 téma-részpont = készségszint / 5
 ```
 
-Ha a készség hiányzik:
+Ha a profilban sem a kompetencia, sem az eszköz nem szerepel:
 
 ```text
 téma-részpont = 0
 ```
+
+Ha a témához nincs rögzített kompetencia, de a normalizált neve egyezik egy eszköz nevével, az eszközegyezés 0,20 részpontot ér. Ez az eszköz ismeretét jelzi, és nem rendel hozzá kompetenciaszintet. Megadott minimumszint esetén a szint teljesítése igazolatlan. Ha ugyanaz a téma kompetenciaként is szerepel, kizárólag a rögzített kompetenciaszint számít.
 
 A teljes téma-kompetenciapont:
 
@@ -301,6 +304,8 @@ Ha az igény minimumszint nélküli nyelvlistát használ:
 | A mentor nem beszéli a nyelvet | 0,00 |
 
 A teljes nyelvi pont az egyedi részpontok számtani átlaga.
+
+A magyar a demóadatok alapértelmezett nyelve. Minimumszint nélküli magyar nyelvi igénynél a hiányzó profilbejegyzés mellett is jár az 1,00 részpont. Ha az igény CEFR-szintet ad meg, azt a profilban rögzített szint alapján kell elbírálni. Hiányzó bejegyzés esetén a kért szint igazolatlan, a részpont 0,00.
 
 ### 8.2 Strukturált nyelvi követelmények
 

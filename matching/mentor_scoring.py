@@ -14,7 +14,10 @@ from matching.models import (
     MentorTopicResult,
     MentoringRequest,
     ScoreComponent,
+    TOOL_TOPIC_PARTIAL_SCORE,
 )
+
+DEFAULT_MENTOR_LANGUAGE: Final = "magyar"
 
 FREQUENCY_RANK: Final[Mapping[str, int]] = MappingProxyType(
     {
@@ -94,6 +97,7 @@ def _score_topics(
             )
         normalized_topics.add(normalized_topic)
 
+    profile_tools = {_normalize_text(tool) for tool in profile.tools}
     topic_results: list[MentorTopicResult] = []
     matched_topics: list[str] = []
     missing_topics: list[str] = []
@@ -102,37 +106,32 @@ def _score_topics(
     for topic in request.topics:
         normalized_topic = _normalize_text(topic)
         skill_level = profile_skills.get(normalized_topic)
-        if skill_level is None:
-            topic_results.append(
-                MentorTopicResult(
-                    topic=topic,
-                    profile_skill_level=None,
-                    partial_score=0.0,
-                    minimum_required_level=request.minimum_competence_level,
-                    matched=False,
-                    minimum_satisfied=False,
-                )
-            )
-            missing_topics.append(topic)
-            continue
-
-        minimum_satisfied = (
+        tool_only = skill_level is None and normalized_topic in profile_tools
+        matched = skill_level is not None or tool_only
+        minimum_satisfied = matched and (
             request.minimum_competence_level is None
-            or skill_level >= request.minimum_competence_level
+            or (skill_level is not None and skill_level >= request.minimum_competence_level)
+        )
+        partial_score = skill_level / 5.0 if skill_level is not None else (
+            TOOL_TOPIC_PARTIAL_SCORE if tool_only else 0.0
         )
         topic_results.append(
             MentorTopicResult(
                 topic=topic,
                 profile_skill_level=skill_level,
-                partial_score=skill_level / 5.0,
+                partial_score=partial_score,
                 minimum_required_level=request.minimum_competence_level,
-                matched=True,
+                matched=matched,
                 minimum_satisfied=minimum_satisfied,
+                tool_only=tool_only,
             )
         )
-        matched_topics.append(topic)
-        if not minimum_satisfied:
-            below_minimum_topics.append(topic)
+        if matched:
+            matched_topics.append(topic)
+            if not minimum_satisfied:
+                below_minimum_topics.append(topic)
+        else:
+            missing_topics.append(topic)
 
     score = sum(result.partial_score for result in topic_results) / len(topic_results)
     return _MentorTopicScores(
@@ -181,8 +180,10 @@ def _score_languages(
         language_results: list[MentorLanguageResult] = []
         missing_languages: list[str] = []
         for language in requested_languages:
-            profile_level = profile_languages.get(_normalize_text(language))
-            if profile_level is None:
+            normalized_language = _normalize_text(language)
+            profile_level = profile_languages.get(normalized_language)
+            implicit_default = profile_level is None and normalized_language == DEFAULT_MENTOR_LANGUAGE
+            if profile_level is None and not implicit_default:
                 language_results.append(
                     MentorLanguageResult(
                         language=language,
@@ -204,6 +205,7 @@ def _score_languages(
                     partial_score=1.0,
                     matched=True,
                     minimum_satisfied=True,
+                    implicit_default=implicit_default,
                 )
             )
     else:
@@ -232,18 +234,19 @@ def _score_languages(
                     f"for request {request.id}"
                 )
 
-            profile_level = profile_languages.get(
-                _normalize_text(requirement.language)
-            )
+            normalized_language = _normalize_text(requirement.language)
+            profile_level = profile_languages.get(normalized_language)
             if profile_level is None:
+                implicit_default = normalized_language == DEFAULT_MENTOR_LANGUAGE
                 language_results.append(
                     MentorLanguageResult(
                         language=requirement.language,
                         minimum_required_level=requirement.minimum_level,
                         profile_level=None,
                         partial_score=0.0,
-                        matched=False,
+                        matched=implicit_default,
                         minimum_satisfied=False,
+                        implicit_default=implicit_default,
                     )
                 )
                 missing_languages.append(requirement.language)
@@ -459,9 +462,20 @@ def score_mentor_match(
 
     topic_explanation = (
         f"A mentor a {len(topic_scores.topic_results)} igényelt témából "
-        f"{len(topic_scores.matched_topics)} témában rendelkezik kompetenciával."
+        f"{len(topic_scores.matched_topics)} témához rendelkezik rögzített kompetenciával vagy eszközzel."
     )
-    if topic_scores.matched_topics and not topic_scores.below_minimum_topics:
+    tool_topics = [item.topic for item in topic_scores.topic_results if item.tool_only]
+    if tool_topics:
+        topic_explanation += (
+            f" A profil ezeket a témákat eszközként sorolja fel ({', '.join(tool_topics)}). "
+            f"Az eszközegyezés témánként {TOOL_TOPIC_PARTIAL_SCORE:.0%} részpontot ér. "
+            "A profilban ezekhez nincs rögzített kompetenciaszint."
+        )
+    if (
+        request.minimum_competence_level is not None
+        and topic_scores.matched_topics
+        and not topic_scores.below_minimum_topics
+    ):
         topic_explanation += (
             " A mentor minden megtalált témában eléri a minimum kompetenciaszintet."
         )
@@ -471,6 +485,13 @@ def score_mentor_match(
         if not language_scores.missing_languages
         else "A mentor nem teljesít minden nyelvi feltételt."
     )
+    for item in language_scores.language_results:
+        if item.implicit_default:
+            language_explanation += (
+                " A magyar alapértelmezett nyelv."
+                if item.minimum_satisfied
+                else " A magyar alapértelmezett nyelv, a kért szinthez rögzített nyelvi szint szükséges."
+            )
 
     if frequency_result.profile_frequency is None:
         frequency_explanation = "A mentor gyakorisági elérhetősége nincs megadva."
@@ -517,14 +538,22 @@ def score_mentor_match(
     for topic in topic_scores.missing_topics:
         add_warning(f"Hiányzó mentorálási téma: {topic}")
     for topic in topic_scores.below_minimum_topics:
-        add_warning(
-            f"A(z) {topic} kompetenciaszintje nem éri el a "
-            f"{request.minimum_competence_level}-as minimumot."
-        )
+        if topic in tool_topics:
+            add_warning(
+                f"A(z) {topic} eszközként szerepel. "
+                f"A kért {request.minimum_competence_level}/5 szint nem igazolt."
+            )
+        else:
+            add_warning(
+                f"A(z) {topic} kompetenciaszintje nem éri el a "
+                f"{request.minimum_competence_level}-as minimumot."
+            )
     for language_result in language_scores.language_results:
         if language_result.minimum_satisfied:
             continue
-        if language_result.minimum_required_level is None:
+        if language_result.implicit_default:
+            add_warning(f"A magyar nyelv kért {language_result.minimum_required_level} szintje nincs rögzítve.")
+        elif language_result.minimum_required_level is None:
             add_warning(
                 f"A mentor nem teljesíti a(z) {language_result.language} "
                 "nyelvi feltételt."

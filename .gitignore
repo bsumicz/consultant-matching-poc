@@ -219,6 +219,9 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 
+# Local matchIT profile edits
+/.matchit/
+
 # Local configuration and secrets
 .env
 .env.*

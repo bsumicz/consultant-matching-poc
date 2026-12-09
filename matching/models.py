@@ -240,6 +240,9 @@ class ScoreComponent(ModelBase):
         return self
 
 
+TOOL_TOPIC_PARTIAL_SCORE = 0.2
+
+
 class MentorTopicResult(ModelBase):
     topic: str
     profile_skill_level: StrictInt | None = Field(default=None, ge=1, le=5)
@@ -247,6 +250,7 @@ class MentorTopicResult(ModelBase):
     minimum_required_level: StrictInt | None = Field(default=None, ge=1, le=5)
     matched: bool
     minimum_satisfied: bool
+    tool_only: bool = False
 
     @field_validator("topic")
     @classmethod
@@ -257,6 +261,14 @@ class MentorTopicResult(ModelBase):
 
     @model_validator(mode="after")
     def validate_consistency(self) -> "MentorTopicResult":
+        if self.tool_only:
+            if not self.matched or self.profile_skill_level is not None:
+                raise ValueError("tool-only evidence requires a match without a skill level")
+            if not math.isclose(self.partial_score, TOOL_TOPIC_PARTIAL_SCORE, abs_tol=1e-9):
+                raise ValueError("tool-only evidence must use the tool partial score")
+            if self.minimum_satisfied != (self.minimum_required_level is None):
+                raise ValueError("tool-only evidence cannot verify a required skill level")
+            return self
         if not self.matched:
             if self.profile_skill_level is not None:
                 raise ValueError("unmatched topic cannot have a profile skill level")
@@ -293,6 +305,7 @@ class MentorLanguageResult(ModelBase):
     partial_score: float = Field(ge=0.0, le=1.0)
     matched: bool
     minimum_satisfied: bool
+    implicit_default: bool = False
 
     @field_validator("language")
     @classmethod
@@ -303,6 +316,14 @@ class MentorLanguageResult(ModelBase):
 
     @model_validator(mode="after")
     def validate_consistency(self) -> "MentorLanguageResult":
+        if self.implicit_default:
+            if not self.matched or self.profile_level is not None:
+                raise ValueError("implicit language evidence requires a match without a level")
+            if self.minimum_satisfied != (self.minimum_required_level is None):
+                raise ValueError("implicit language evidence cannot verify a required level")
+            if not math.isclose(self.partial_score, float(self.minimum_satisfied), abs_tol=1e-9):
+                raise ValueError("implicit language score is inconsistent with satisfaction")
+            return self
         if not self.matched:
             if self.profile_level is not None:
                 raise ValueError("unmatched language cannot have a profile level")
