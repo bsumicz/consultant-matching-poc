@@ -16,7 +16,6 @@ REQUIRED_DYNAMIC_FIELDS = {
     "TOOLS",
     "EDUCATION",
     "LANGUAGES",
-    "PROJECT_SPECIFIC_SUMMARY",
     "PROJECT_1",
     "PROJECT_1_DETAILS",
     "PROJECT_2",
@@ -86,3 +85,19 @@ def test_template_matches_documented_dynamic_field_contract():
 
     missing_fields = REQUIRED_DYNAMIC_FIELDS - shape_names
     assert not missing_fields
+    assert "PROJECT_SPECIFIC_SUMMARY" not in shape_names
+
+
+def test_template_uses_restructured_columns_and_hungarian_labels():
+    presentation, shapes = _template_shapes()
+    shapes = {shape.name: shape for shape in shapes}
+    sidebar = shapes["SIDEBAR"]
+    assert .35 <= sidebar.width / presentation.slide_width <= .38
+    left = {"EDUCATION": "Munkahelyek és tanulmányok", "TOOLS": "Eszközök és technológiák", "LANGUAGES": "Nyelvtudás"}
+    right = {"PROJECTS": "Kiemelt projekttapasztalatok", "RELEVANT_SKILLS": "Szakmai készségek és kompetenciák",
+             "RELEVANT_INDUSTRIES": "Iparági tapasztalatok"}
+    for column in (left, right):
+        labels = [shapes[f"LABEL_{name}"] for name in column]
+        assert [label.text for label in labels] == list(column.values())
+        assert [label.top for label in labels] == sorted(label.top for label in labels)
+        assert all((label.left < sidebar.width) == (column is left) for label in labels)

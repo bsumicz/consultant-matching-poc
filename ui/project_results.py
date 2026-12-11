@@ -10,6 +10,7 @@ from matching.project_explanations import (
     mandatory_gap_count,
     project_evidence,
 )
+from ui.cv_download import render_cv_download
 from ui.profile import render_read_only_profile
 
 
@@ -71,6 +72,7 @@ def render_project_results(
             result,
             profiles.get(result.profile_id),
             project_evidence(result, requirement),
+            requirement,
         )
 
 
@@ -79,6 +81,7 @@ def _render_result_card(
     result: ProjectMatchResult,
     profile: ConsultantProfile | None,
     evidence: ProjectEvidence,
+    requirement: ProjectRequirement,
 ) -> None:
     status, color = STATUS[result.status]
     with st.container(key=f"matchit-project-result-{rank}", border=True, gap="small"):
@@ -136,7 +139,12 @@ def _render_result_card(
                 for warning in result.warnings:
                     st.text(warning)
 
-        if profile is not None and st.button(
-            "Profil megtekintése", icon=":material/person:", key=f"project_view_{result.profile_id}"
-        ):
-            _show_profile(profile)
+        if profile is not None:
+            with st.container(horizontal=True, gap="small"):
+                if st.button(
+                    "Profil megtekintése", icon=":material/person:", key=f"project_view_{result.profile_id}"
+                ):
+                    _show_profile(profile)
+                render_cv_download(profile, context="project", requirement=requirement)
+        else:
+            st.caption("Az önéletrajz nem tölthető le, mert a mentett profil nem érhető el.")

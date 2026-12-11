@@ -6,6 +6,8 @@ Ez a dokumentum a Consultant Matching POC projektmatching-funkciójának v1 üzl
 
 A projektmatching célja, hogy egy kiválasztott projektigényhez rangsorolja a tanácsadói profilokat strukturált, determinisztikus és magyarázható szabályok alapján.
 
+A Streamlit munkafolyamatot a [README](../README.md), a találati kártyákról elérhető projektspecifikus CV-t a [CV-specifikáció](cv_generation_spec.md) ismerteti. Ez a dokumentum a matching szabályaira összpontosít.
+
 A projektilleszkedési eredmény:
 
 - kizárólag az adott projektigényhez való illeszkedést mutatja;
@@ -36,9 +38,7 @@ A projektilleszkedési eredmény:
 - kapacitás- és elérhetőségi adatok;
 - díjszint vagy költség alapú kiválasztás;
 - automatikus staffing-döntés;
-- mentor matching;
-- PowerPoint CV-generálás;
-- Streamlit-felület megvalósítása.
+- mentor matching szabályai, amelyeket a [mentor-specifikáció](mentor_matching_spec.md) tárgyal.
 
 ## 3. Bemeneti objektumok
 

@@ -33,14 +33,16 @@ class ProfessionalExperience(ModelBase):
     project: str = Field(alias="projekt")
     role: str = Field(alias="szerep")
     industry: str = Field(alias="iparág")
-    year: int = Field(alias="év")
+    year: int | None = Field(default=None, alias="év")
+    start_year: int | None = Field(default=None, alias="mettől")
+    end_year: int | Literal["jelenleg"] | None = Field(default=None, alias="meddig")
 
 
 class Education(ModelBase):
     institution: str = Field(alias="intézmény")
     program: str = Field(alias="képzés")
-    start_year: int = Field(alias="mettől")
-    end_year: int = Field(alias="meddig")
+    start_year: int | None = Field(default=None, alias="mettől")
+    end_year: int | Literal["jelenleg"] | None = Field(default=None, alias="meddig")
 
 
 class ConsultantProfile(ModelBase):

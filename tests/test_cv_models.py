@@ -45,7 +45,6 @@ def test_cv_content_rejects_extra_internal_fields():
     [
         ("consultant_name", " "),
         ("position", ""),
-        ("competence_center", "\t"),
         ("project_specific_summary", ""),
     ],
 )
@@ -65,6 +64,10 @@ def test_cv_content_enforces_template_item_limits():
                 ]
             )
         )
+
+
+def test_cv_content_accepts_empty_specialization():
+    assert CVContent.model_validate(_valid_content(competence_center="")).competence_center == ""
 
 
 def test_cv_project_rejects_empty_display_values():

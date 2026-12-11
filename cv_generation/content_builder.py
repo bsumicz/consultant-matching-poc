@@ -1,20 +1,23 @@
 from __future__ import annotations
 
-from dataclasses import dataclass
+from typing import Literal
 
-from matching.models import ConsultantProfile, ProjectMatchResult, ProjectRequirement
+from matching.models import ConsultantProfile, ProfessionalExperience, ProjectMatchResult, ProjectRequirement
 from matching.project_scoring import _normalize_text
 
-from .models import CVContent, CVProject
+from .models import CVCareerEntry, CVContent, CVEducation, CVProject
+from .wording import build_summary, reliable_specialization
 
 
-@dataclass(frozen=True)
-class _RelevantProject:
-    project: str
-    role: str
-    industry: str
-    year: int
-    relevance: int
+def _format_period(
+    start: int | None, end: int | Literal["jelenleg"] | None, year: int | None = None,
+) -> str:
+    if start is not None and end is not None:
+        return f"{start}–{end}"
+    if end == "jelenleg":
+        return f"{year} (jelenleg)" if year is not None else "jelenleg"
+    recorded_year = next((value for value in (start, end, year) if value is not None), None)
+    return str(recorded_year) if recorded_year is not None else ""
 
 
 def _normalized_set(values: list[str]) -> set[str]:
@@ -139,27 +142,61 @@ def _select_tools(profile: ConsultantProfile) -> list[str]:
     return _deduplicate_source_values(profile.tools, 6)
 
 
-def _select_education(profile: ConsultantProfile) -> list[str]:
+def _career_recency(start: int | None, end: int | Literal["jelenleg"] | None) -> tuple[bool, int, int]:
+    latest = end if isinstance(end, int) else start or 0
+    return end != "jelenleg", -latest, -(start or 0)
+
+
+def _select_education(profile: ConsultantProfile) -> list[CVEducation]:
     education = sorted(
         profile.education,
         key=lambda item: (
-            -item.end_year,
-            -item.start_year,
+            *_career_recency(item.start_year, item.end_year),
             _normalize_text(item.institution),
             _normalize_text(item.program),
         ),
     )
     return [
-        f"{item.institution} – {item.program} ({item.end_year})"
+        CVEducation(
+            institution=item.institution,
+            degree=item.program,
+            period=_format_period(item.start_year, item.end_year),
+        )
         for item in education[:2]
+    ]
+
+
+def _select_career_history(profile: ConsultantProfile) -> list[CVCareerEntry]:
+    def entries(records):
+        return sorted(
+            (record for record in records if record[2].strip() or record[3].strip()),
+            key=key,
+        )
+
+    def key(record):
+        start, end, organization, description = record
+        return (*_career_recency(start, end), _normalize_text(organization), _normalize_text(description))
+
+    employment = entries(
+        (item.start_year, item.end_year, item.employer, item.position)
+        for item in profile.employment
+    )
+    education = entries(
+        (item.start_year, item.end_year, item.institution, item.program)
+        for item in profile.education
+    )
+    selected = sorted(employment[:3] + education[:2], key=key)
+    return [
+        CVCareerEntry(organization=organization, description=description, period=_format_period(start, end))
+        for start, end, organization, description in selected
     ]
 
 
 def _select_languages(
     profile: ConsultantProfile,
-    requirement: ProjectRequirement,
+    requirement: ProjectRequirement | None = None,
 ) -> list[str]:
-    requested = [item.language for item in requirement.language_requirements]
+    requested = [item.language for item in requirement.language_requirements] if requirement else []
     requested_normalized = _normalized_set(requested)
     # Keep non-requested languages in their original profile order.
     requested_items = [
@@ -204,117 +241,122 @@ def _select_projects(
 ) -> list[CVProject]:
     requested_industries = _normalized_set(requirement.industries)
     requested_roles = _normalized_set(requirement.expected_project_roles)
-    candidates: list[_RelevantProject] = []
-    seen: set[tuple[str, str, str, int]] = set()
-    for experience in profile.professional_experience:
-        normalized_key = (
-            _normalize_text(experience.project),
-            _normalize_text(experience.role),
-            _normalize_text(experience.industry),
-            experience.year,
-        )
-        if normalized_key in seen:
-            continue
-        seen.add(normalized_key)
+    candidates: list[tuple[int, ProfessionalExperience]] = []
+    for experience in _distinct_projects(profile):
         relevance = (
             (2 if _normalize_text(experience.industry) in requested_industries else 0)
             + (2 if _normalize_text(experience.role) in requested_roles else 0)
         )
         if relevance > 0:
-            candidates.append(
-                _RelevantProject(
-                    project=experience.project,
-                    role=experience.role,
-                    industry=experience.industry,
-                    year=experience.year,
-                    relevance=relevance,
-                )
-            )
+            candidates.append((relevance, experience))
     candidates.sort(
         key=lambda item: (
-            -item.relevance,
-            -item.year,
+            -item[0],
+            *_project_recency(item[1]),
+            _normalize_text(item[1].project),
+            _normalize_text(item[1].role),
+            _normalize_text(item[1].industry),
+        )
+    )
+    return [_build_project_entry(item) for _, item in candidates[:3]]
+
+
+def _project_recency(item: ProfessionalExperience) -> tuple[bool, int]:
+    latest = item.end_year if isinstance(item.end_year, int) else item.year or item.start_year or 0
+    return item.end_year != "jelenleg", -latest
+
+
+def _distinct_projects(profile: ConsultantProfile) -> list[ProfessionalExperience]:
+    projects = {}
+    for item in profile.professional_experience:
+        key = (
             _normalize_text(item.project),
             _normalize_text(item.role),
             _normalize_text(item.industry),
+            _format_period(item.start_year, item.end_year, item.year),
         )
+        if item.project.strip():
+            projects.setdefault(key, item)
+    return list(projects.values())
+
+
+def _build_project_entry(item: ProfessionalExperience) -> CVProject:
+    period = _format_period(item.start_year, item.end_year, item.year)
+    details = " • ".join(value for value in (item.role.strip(), item.industry.strip(), period) if value)
+    return CVProject(project=item.project, details=details, role=item.role.strip())
+
+
+def _validate_profile_identity(profile: ConsultantProfile) -> None:
+    required_text = {
+        "profile.name": profile.name,
+        "profile.position": profile.position,
+    }
+    missing_text = [name for name, value in required_text.items() if not value.strip()]
+    if missing_text:
+        raise ValueError(f"missing required CV source text: {', '.join(missing_text)}")
+
+
+def build_general_cv(profile: ConsultantProfile, *, given_name: str | None = None) -> CVContent:
+    """Build a professional CV using profile order and recent project experience."""
+    _validate_profile_identity(profile)
+    skills = _deduplicate_source_values([skill.name for skill in profile.skills], 6)
+    industries = _deduplicate_source_values(profile.industry_experience, 4)
+    experiences = sorted(_distinct_projects(profile), key=_project_recency)
+    projects = [_build_project_entry(item) for item in experiences[:3]]
+    return CVContent(
+        profile_id=profile.id,
+        requirement_id="general",
+        consultant_name=profile.name,
+        position=profile.position,
+        competence_center=reliable_specialization(skills),
+        relevant_skills=skills,
+        tools=_select_tools(profile),
+        education=_select_education(profile),
+        career_history=_select_career_history(profile),
+        languages=_select_languages(profile),
+        project_specific_summary=build_summary(
+            full_name=profile.name, position=profile.position, skills=skills,
+            projects=projects, industries=industries, given_name=given_name,
+        ),
+        selected_projects=projects,
+        relevant_industries=industries,
     )
-    return [
-        CVProject(
-            project=item.project,
-            details=f"{item.role} • {item.industry} • {item.year}",
-        )
-        for item in candidates[:3]
-    ]
-
-
-def _build_summary(
-    profile: ConsultantProfile,
-    relevant_skills: list[str],
-    relevant_industries: list[str],
-) -> str:
-    sentences: list[str] = []
-    position = profile.position.strip()
-    competence_center = profile.competence_center.strip()
-    if position and competence_center:
-        sentences.append(
-            f"{position} munkakörben dolgozik, szakterülete: {competence_center}."
-        )
-    elif position:
-        sentences.append(f"{position} munkakörben dolgozik.")
-    elif competence_center:
-        sentences.append(f"Szakterülete: {competence_center}.")
-    if relevant_skills:
-        sentences.append(
-            "A projekt szempontjából releváns kompetenciái: "
-            + ", ".join(relevant_skills)
-            + "."
-        )
-    if relevant_industries:
-        sentences.append(
-            "Releváns iparági tapasztalatai: "
-            + ", ".join(relevant_industries)
-            + "."
-        )
-    return " ".join(sentences)
 
 
 def build_project_cv(
     profile: ConsultantProfile,
     requirement: ProjectRequirement,
     match_result: ProjectMatchResult,
+    *,
+    given_name: str | None = None,
 ) -> CVContent:
     """Build deterministic, source-backed project-specific CV content."""
     _validate_match_context(profile, requirement, match_result)
-    required_text = {
-        "profile.name": profile.name,
-        "profile.position": profile.position,
-        "profile.competence_center": profile.competence_center,
-    }
-    missing_text = [name for name, value in required_text.items() if not value.strip()]
-    if missing_text:
-        raise ValueError(f"missing required CV source text: {', '.join(missing_text)}")
+    _validate_profile_identity(profile)
 
     relevant_skills = _select_skills(profile, match_result)
     relevant_industries = _select_industries(profile, requirement)
+    matched_industries = _normalized_set(requirement.industries)
+    summary_industries = [value for value in relevant_industries if _normalize_text(value) in matched_industries]
+    projects = _select_projects(profile, requirement)
+    profile_skills = [skill.name for skill in profile.skills]
     return CVContent(
         profile_id=profile.id,
         requirement_id=requirement.id,
         consultant_name=profile.name,
         position=profile.position,
-        competence_center=profile.competence_center,
+        competence_center=reliable_specialization(relevant_skills or profile_skills),
         relevant_skills=relevant_skills,
         tools=_select_tools(profile),
         education=_select_education(profile),
+        career_history=_select_career_history(profile),
         languages=_select_languages(profile, requirement),
-        project_specific_summary=_build_summary(
-            profile,
-            relevant_skills,
-            [
-                value for value in relevant_industries
-                if _normalize_text(value) in _normalized_set(requirement.industries)
-            ],
+        project_specific_summary=build_summary(
+            full_name=profile.name, position=profile.position, skills=relevant_skills or profile_skills,
+            projects=projects,
+            industries=summary_industries or relevant_industries,
+            given_name=given_name,
         ),
-        selected_projects=_select_projects(profile, requirement),
+        selected_projects=projects,
         relevant_industries=relevant_industries,
     )
