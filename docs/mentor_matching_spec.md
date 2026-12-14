@@ -1,10 +1,12 @@
-# Mentor matching üzleti specifikáció – első vázlat
+# Mentor matching üzleti specifikáció
 
 ## 1. Dokumentum célja
 
-Ez a dokumentum a Consultant Matching POC mentor matching funkciójának első üzleti és technikai specifikációs vázlata. A dokumentum a későbbi implementáció, automatizált tesztelés, frontend-integráció és code review elsődleges hivatkozási alapja lesz.
+Ez a dokumentum a Consultant Matching POC mentor matching funkciójának üzleti és technikai szabályait rögzíti. A megvalósítás, az automatizált tesztelés és a code review hivatkozási alapja.
 
 A mentor matching célja, hogy egy kiválasztott mentorálási igényhez rangsorolja a megfelelő mentorprofilokat strukturált, determinisztikus és magyarázható szabályok alapján.
+
+A Streamlit munkafolyamatot a [README](../README.md), a mentorajánlásokból letölthető általános CV-t a [CV-specifikáció](cv_generation_spec.md) ismerteti. Ez a dokumentum a matching szabályaira összpontosít.
 
 A mentorilleszkedési eredmény:
 
@@ -15,7 +17,7 @@ A mentorilleszkedési eredmény:
 - minden pontszámhoz visszakövethető magyar magyarázatot biztosít;
 - csak szintetikus profiladatokat használ.
 
-> **Vázlat státusz:** a téma-, nyelv- és gyakoriságpontozási szabályok implementálható első verziót adnak. A szakterületi preferencia szabad szöveges értékeinek értelmezése tudatosan nincs automatizálva a v1-ben.
+> A szakterületi preferencia szabad szöveges megjegyzése tájékoztató jellegű. A pontozás a strukturált preferenciákat használja.
 
 ---
 
@@ -46,8 +48,7 @@ A mentorilleszkedési eredmény:
 - fuzzy vagy szemantikus szövegegyezés;
 - embedding- vagy LLM-alapú matching;
 - automatikus mentor-kijelölés;
-- HR-, staffing- vagy naptárrendszer-integráció;
-- Streamlit-felület implementációja.
+- HR-, staffing- vagy naptárrendszer-integráció.
 
 ### 2.3 Kapcsolattartási forma
 

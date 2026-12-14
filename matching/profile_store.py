@@ -74,6 +74,16 @@ def load_effective_profiles(
     return [_load_override(storage, profile) for profile in load_profiles(seed_path)]
 
 
+def load_effective_profile(
+    seed_path: Path | str, directory: Path | str, profile_id: str,
+) -> ConsultantProfile | None:
+    """Apply the current saved override for one profile, if it still exists."""
+    for seed in load_profiles(seed_path):
+        if seed.id == profile_id:
+            return _load_override(Path(directory), seed)
+    return None
+
+
 def _validate_matching_values(profile: ConsultantProfile) -> None:
     if profile.grade not in GRADE_RANK:
         raise ProfileCompatibilityError("Válassz érvényes szenioritási szintet.")

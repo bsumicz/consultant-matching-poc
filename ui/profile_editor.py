@@ -89,21 +89,23 @@ def clear_profile_edit() -> None:
 
 
 def _edit_row_field(
-    collection: str, field: str, label: str, value: str | int, key: str
-) -> str | int:
+    collection: str, field: str, label: str, value: str | int | None, key: str
+) -> str | int | None:
     if collection == "skills" and field == "level":
         return st.number_input(label, min_value=1, max_value=5, value=int(value), key=key)
     if collection == "languages" and field == "level":
         options = tuple(dict.fromkeys((*LANGUAGE_LEVEL_RANK, value)))
         return st.selectbox(label, options, index=options.index(value), key=key)
-    if collection == "employment" and field == "end_year":
+    if collection in ("employment", "education") and field == "end_year":
+        ongoing_label = "Jelenleg is itt dolgozom" if collection == "employment" else "Jelenleg is itt tanulok"
         ongoing = st.checkbox(
-            "Jelenleg is itt dolgozom", value=value == "jelenleg", key=f"{key}_ongoing"
+            ongoing_label, value=value == "jelenleg", key=f"{key}_ongoing"
         )
         if ongoing:
             return "jelenleg"
-        value = value if isinstance(value, int) else CURRENT_YEAR
-    if isinstance(value, int):
+        if value == "jelenleg":
+            value = CURRENT_YEAR if collection == "employment" else None
+    if isinstance(value, int) or value is None:
         return st.number_input(label, value=value, step=1, key=key)
     return st.text_input(label, value=value, key=key)
 
@@ -121,7 +123,7 @@ def _edit_collection(
             row_key = f"{prefix}_{field}_{index}"
             with st.container(border=True):
                 left, right = st.columns(2)
-                edited = {}
+                edited = row.copy()
                 for column_index, (key, (label, _)) in enumerate(fields.items()):
                     with (left, right)[column_index % 2]:
                         edited[key] = _edit_row_field(field, key, label, row[key], f"{row_key}_{key}")

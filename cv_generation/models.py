@@ -9,14 +9,32 @@ class CVProject(ModelBase):
     """A selected, positively relevant project experience entry."""
 
     project: str
-    details: str
+    details: str = ""
+    contribution: str = ""
+    role: str = ""
 
-    @field_validator("project", "details")
+    @field_validator("project")
     @classmethod
     def validate_non_empty_text(cls, value: str) -> str:
         if not value.strip():
             raise ValueError("CV project text must not be empty")
         return value
+
+
+class CVEducation(ModelBase):
+    """Source-backed education fields laid out independently in PowerPoint."""
+
+    institution: str
+    degree: str
+    period: str = ""
+
+
+class CVCareerEntry(ModelBase):
+    """A dated employment or education record for the combined section."""
+
+    organization: str
+    description: str
+    period: str = ""
 
 
 class CVContent(ModelBase):
@@ -26,10 +44,12 @@ class CVContent(ModelBase):
     requirement_id: str
     consultant_name: str
     position: str
-    competence_center: str
+    # Retain the template-facing name. This field now carries the client-facing specialization.
+    competence_center: str = ""
     relevant_skills: list[str] = Field(max_length=6)
     tools: list[str] = Field(max_length=6)
-    education: list[str] = Field(max_length=2)
+    education: list[CVEducation | str] = Field(max_length=2)
+    career_history: list[CVCareerEntry] = Field(default_factory=list, max_length=5)
     languages: list[str] = Field(max_length=4)
     project_specific_summary: str
     selected_projects: list[CVProject] = Field(max_length=3)
@@ -40,7 +60,6 @@ class CVContent(ModelBase):
         "requirement_id",
         "consultant_name",
         "position",
-        "competence_center",
         "project_specific_summary",
     )
     @classmethod

@@ -3,6 +3,7 @@ from collections.abc import Sequence
 import streamlit as st
 
 from matching.models import ConsultantProfile
+from ui.cv_download import render_cv_download
 from ui.profile_editor import (
     EDIT_SESSION,
     SAVE_NOTICE,
@@ -37,13 +38,15 @@ def _render_profile_header(
         with st.container(horizontal=True, horizontal_alignment="distribute"):
             st.badge("Saját profil" if own_profile else "Tanácsadói profil", icon=":material/person:")
             if own_profile and not editing:
-                st.button(
-                    "Profil szerkesztése",
-                    type="primary",
-                    icon=":material/edit:",
-                    on_click=start_profile_edit,
-                    args=(profile,),
-                )
+                with st.container(horizontal=True, gap="small"):
+                    render_cv_download(profile, context="own_profile")
+                    st.button(
+                        "Profil szerkesztése",
+                        type="primary",
+                        icon=":material/edit:",
+                        on_click=start_profile_edit,
+                        args=(profile,),
+                    )
         st.title(profile.name)
         if editing:
             st.caption("Szerkesztési mód")

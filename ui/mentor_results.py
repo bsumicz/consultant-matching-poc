@@ -4,6 +4,7 @@ from html import escape
 import streamlit as st
 
 from matching.models import ConsultantProfile, MentorMatchResult
+from ui.cv_download import render_cv_download
 from ui.profile import render_tags
 
 
@@ -56,6 +57,7 @@ def _render_card(rank: int, result: MentorMatchResult, profile: ConsultantProfil
             _render_scoring(result)
         with st.expander("Mentor profiladatai"):
             _render_profile(result, profile)
+        render_cv_download(profile, context="mentor")
 
 
 def _recommendation(result: MentorMatchResult) -> str:

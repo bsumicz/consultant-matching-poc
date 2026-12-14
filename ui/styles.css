@@ -8,6 +8,12 @@
     --matchit-tint: #eaf6fc;
 }
 
+/* Finish closing the topics list before its focus can scroll the mentor form
+   away from a language dropdown opened immediately afterwards. */
+[data-testid="stMultiSelectDropdown"][data-exiting]:has([aria-label="Mentorálási témák"]) {
+    transition: none;
+}
+
 [data-testid="stMainBlockContainer"] {
     max-width: 1200px;
     padding: 3.5rem clamp(1.25rem, 4vw, 3.5rem) 2.5rem;
