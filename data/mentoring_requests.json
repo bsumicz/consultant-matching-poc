@@ -1,0 +1,246 @@
+[
+  {
+    "id": "MENTOR-001",
+    "név": "Power BI és adatelemzés",
+    "igény_leírás": "Szeretném fejleszteni a Power BI és adatvizualizációs tudásomat. Olyan mentort keresek, aki már önállóan dolgozott vezetői riporting projekteken.",
+    "mentor_elérhető_kötelező": true,
+    "témák": [
+      "Power BI",
+      "adatvizualizáció",
+      "adatmodellezés"
+    ],
+    "minimum_kompetenciaszint": 4,
+    "preferált_cc": [
+      "BI CC",
+      "ACE CC"
+    ],
+    "nyelvek": [
+      "magyar",
+      "angol"
+    ],
+    "gyakoriság": "kéthetente",
+    "szakterületi_preferencia": "Hasonló terület",
+    "súlyok": {
+      "téma_kompetencia": 0.55,
+      "nyelv": 0.15,
+      "gyakoriság": 0.15,
+      "szakterületi_preferencia": 0.15
+    }
+  },
+  {
+    "id": "MENTOR-002",
+    "név": "Projektvezetővé fejlődés",
+    "igény_leírás": "Nagyobb munkacsomagok vezetésére szeretnék felkészülni, ezért olyan tapasztalt mentort keresek, aki támogat projektvezetésben és stakeholder-kezelésben.",
+    "mentor_elérhető_kötelező": true,
+    "témák": [
+      "projektmenedzsment",
+      "stakeholder-menedzsment",
+      "workshop-facilitálás",
+      "vezetői készségek"
+    ],
+    "minimum_senioritás": {
+      "pozíciók": [
+        "vezető tanácsadó",
+        "szenior szakértő",
+        "principális",
+        "Partner"
+      ],
+      "grade_minimum": "V2"
+    },
+    "nyelvek": [
+      "magyar"
+    ],
+    "gyakoriság": "havonta",
+    "szakterületi_preferencia": "Bármi",
+    "súlyok": {
+      "téma_kompetencia": 0.55,
+      "nyelv": 0.15,
+      "gyakoriság": 0.15,
+      "szakterületi_preferencia": 0.15
+    }
+  },
+  {
+    "id": "MENTOR-003",
+    "név": "AI szakmai fejlődés",
+    "igény_leírás": "Érdekel az AI tanácsadási alkalmazása, és gyakorlati tudást szeretnék szerezni arról, hogyan használható adatelemzési és üzleti problémák megoldására.",
+    "mentor_elérhető_kötelező": true,
+    "témák": [
+      "mesterséges intelligencia",
+      "adatelemzés",
+      "Python",
+      "adatmodellezés"
+    ],
+    "minimum_kompetenciaszint": 4,
+    "preferált_cc": [
+      "ACE CC"
+    ],
+    "nyelvi_követelmények": [
+      {
+        "nyelv": "angol",
+        "minimum_szint": "B2"
+      }
+    ],
+    "gyakoriság": "kéthetente",
+    "szakterületi_preferencia": "Bármi",
+    "súlyok": {
+      "téma_kompetencia": 0.55,
+      "nyelv": 0.15,
+      "gyakoriság": 0.15,
+      "szakterületi_preferencia": 0.15
+    }
+  },
+  {
+    "id": "MENTOR-004",
+    "név": "Stratégiai tanácsadói készségek",
+    "igény_leírás": "Szeretnék magabiztosabb lenni stratégiai problémák strukturálásában, workshopok vezetésében és vezetői prezentációk összeállításában.",
+    "mentor_elérhető_kötelező": true,
+    "témák": [
+      "stratégiaalkotás",
+      "workshop-facilitálás",
+      "stakeholder-menedzsment",
+      "prezentációkészítés"
+    ],
+    "minimum_senioritás": {
+      "pozíciók": [
+        "vezető tanácsadó",
+        "szenior szakértő",
+        "principális",
+        "Partner"
+      ],
+      "grade_minimum": "V1"
+    },
+    "preferált_cc": [
+      "SI&S CC"
+    ],
+    "nyelvek": [
+      "magyar",
+      "angol"
+    ],
+    "gyakoriság": "havonta",
+    "szakterületi_preferencia": "Preferáltan más terület",
+    "súlyok": {
+      "téma_kompetencia": 0.55,
+      "nyelv": 0.15,
+      "gyakoriság": 0.15,
+      "szakterületi_preferencia": 0.15
+    }
+  },
+  {
+    "id": "MENTOR-005",
+    "név": "Controlling és pénzügyi modellezés",
+    "igény_leírás": "Szeretném fejleszteni a controlling és pénzügyi modellezési tudásomat, különösen tervezési és előrejelzési helyzetekben.",
+    "mentor_elérhető_kötelező": true,
+    "témák": [
+      "kontrolling",
+      "pénzügyi modellezés",
+      "tervezés és előrejelzés"
+    ],
+    "minimum_kompetenciaszint": 4,
+    "preferált_cc": [
+      "CO&FI CC"
+    ],
+    "nyelvek": [
+      "magyar",
+      "angol"
+    ],
+    "gyakoriság": "havonta",
+    "szakterületi_preferencia": "Hasonló terület",
+    "súlyok": {
+      "téma_kompetencia": 0.55,
+      "nyelv": 0.15,
+      "gyakoriság": 0.15,
+      "szakterületi_preferencia": 0.15
+    }
+  },
+  {
+    "id": "MENTOR-006",
+    "név": "Változásmenedzsment és szervezetfejlesztés",
+    "igény_leírás": "Olyan mentort keresek, aki komplex transzformációkban szerzett tapasztalattal segít a változásmenedzsment és szervezetfejlesztés gyakorlati alkalmazásában.",
+    "mentor_elérhető_kötelező": true,
+    "témák": [
+      "változásmenedzsment",
+      "szervezetfejlesztés",
+      "workshop-facilitálás"
+    ],
+    "minimum_kompetenciaszint": 4,
+    "preferált_cc": [
+      "O&O CC",
+      "PS&HC CC"
+    ],
+    "nyelvek": [
+      "magyar"
+    ],
+    "gyakoriság": "havonta",
+    "szakterületi_preferencia": "Hasonló terület",
+    "súlyok": {
+      "téma_kompetencia": 0.55,
+      "nyelv": 0.15,
+      "gyakoriság": 0.15,
+      "szakterületi_preferencia": 0.15
+    }
+  },
+  {
+    "id": "MENTOR-007",
+    "név": "Autóipari és ellátásilánc-tapasztalat",
+    "igény_leírás": "Autóipari projektekbe szeretnék bekapcsolódni, ezért gyakorlati mentorálást keresek ellátásilánc-menedzsment és folyamatfejlesztés témában.",
+    "mentor_elérhető_kötelező": true,
+    "témák": [
+      "ellátásilánc-menedzsment",
+      "folyamatfejlesztés",
+      "termelésoptimalizálás"
+    ],
+    "minimum_kompetenciaszint": 4,
+    "preferált_cc": [
+      "IGHT&AUT CC"
+    ],
+    "iparági_preferencia": [
+      "autóipar"
+    ],
+    "nyelvek": [
+      "magyar",
+      "angol"
+    ],
+    "gyakoriság": "kéthetente",
+    "szakterületi_preferencia": "Bármi",
+    "súlyok": {
+      "téma_kompetencia": 0.55,
+      "nyelv": 0.15,
+      "gyakoriság": 0.15,
+      "szakterületi_preferencia": 0.15
+    }
+  },
+  {
+    "id": "MENTOR-008",
+    "név": "Karrierindítás tanácsadóként",
+    "igény_leírás": "Junior tanácsadóként szeretnék gyorsabban fejlődni az üzleti elemzésben, prezentációkészítésben és projektmunkában.",
+    "mentor_elérhető_kötelező": true,
+    "témák": [
+      "üzleti elemzés",
+      "prezentációkészítés",
+      "projektkoordináció",
+      "stakeholder-menedzsment"
+    ],
+    "minimum_senioritás": {
+      "pozíciók": [
+        "tanácsadó",
+        "vezető tanácsadó",
+        "szakértő",
+        "szenior szakértő",
+        "principális",
+        "Partner"
+      ],
+      "grade_minimum": "T3"
+    },
+    "nyelvek": [
+      "magyar"
+    ],
+    "gyakoriság": "kéthetente",
+    "szakterületi_preferencia": "Bármi",
+    "súlyok": {
+      "téma_kompetencia": 0.55,
+      "nyelv": 0.15,
+      "gyakoriság": 0.15,
+      "szakterületi_preferencia": 0.15
+    }
+  }
+]

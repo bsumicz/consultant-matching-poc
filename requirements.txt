@@ -1,0 +1,5 @@
+streamlit>=1.67,<2
+pydantic>=2,<3
+pytest
+python-pptx
+Pillow

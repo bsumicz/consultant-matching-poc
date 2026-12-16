@@ -1,0 +1,5867 @@
+{
+  "profilok": [
+    {
+      "id": "P001",
+      "név": "Bálint Áron",
+      "pozíció": "szakértő",
+      "grade": "T3",
+      "cc": "SI&S CC",
+      "nyelvtudás": [
+        {
+          "nyelv": "angol",
+          "szint": "B2",
+          "nyelvvizsga": "nem",
+          "nyelvvizsga_típusa": ""
+        }
+      ],
+      "hobbi_szabadidő": [
+        "futás",
+        "olvasás",
+        "úszás"
+      ],
+      "érdeklődési_kör": [
+        "vezetésfejlesztés",
+        "digitális transzformáció",
+        "fenntarthatóság"
+      ],
+      "iparági_tapasztalatok": [
+        "egészségügy",
+        "logisztika",
+        "telekommunikáció"
+      ],
+      "tanulmányok": [
+        {
+          "intézmény": "Pécsi Tudományegyetem",
+          "képzés": "pénzügy és számvitel BSc",
+          "mettől": 2014,
+          "meddig": 2017
+        },
+        {
+          "intézmény": "Budapesti Műszaki és Gazdaságtudományi Egyetem",
+          "képzés": "pénzügy MSc",
+          "mettől": 2017,
+          "meddig": 2019
+        }
+      ],
+      "munkahelyek": [
+        {
+          "munkahely": "Duna Stratégia Kft.",
+          "pozíció": "szakértő",
+          "mettől": 2017,
+          "meddig": 2020
+        },
+        {
+          "munkahely": "NovaFolyamat Zrt.",
+          "pozíció": "szenior elemző",
+          "mettől": 2020,
+          "meddig": 2023
+        },
+        {
+          "munkahely": "Minta Tanácsadó Kft.",
+          "pozíció": "szakértő",
+          "mettől": 2023,
+          "meddig": "jelenleg"
+        }
+      ],
+      "készségek_és_kompetenciák": [
+        {
+          "megnevezés": "stratégiaalkotás",
+          "szint": 4
+        },
+        {
+          "megnevezés": "innovációmenedzsment",
+          "szint": 4
+        },
+        {
+          "megnevezés": "értékesítésfejlesztés",
+          "szint": 3
+        },
+        {
+          "megnevezés": "stakeholder-menedzsment",
+          "szint": 3
+        },
+        {
+          "megnevezés": "projektmenedzsment",
+          "szint": 3
+        },
+        {
+          "megnevezés": "workshop-facilitálás",
+          "szint": 3
+        }
+      ],
+      "eszközök": [
+        "PowerPoint",
+        "Microsoft Excel",
+        "Miro",
+        "Figma",
+        "Microsoft Project"
+      ],
+      "szakmai_tapasztalatok": [
+        {
+          "projekt": "vállalati stratégia megújítása",
+          "szerep": "elemző",
+          "iparág": "egészségügy",
+          "év": 2018
+        },
+        {
+          "projekt": "innovációs portfólió kialakítása",
+          "szerep": "munkacsomag-felelős",
+          "iparág": "logisztika",
+          "év": 2020
+        },
+        {
+          "projekt": "értékesítési működés fejlesztése",
+          "szerep": "szakmai szakértő",
+          "iparág": "telekommunikáció",
+          "év": 2022
+        },
+        {
+          "projekt": "érintetti együttműködés fejlesztése",
+          "szerep": "szakmai szakértő",
+          "iparág": "egészségügy",
+          "év": 2024
+        }
+      ],
+      "mentor_elérhető": "igen",
+      "mentorálás_gyakorisága": "hetente"
+    },
+    {
+      "id": "P002",
+      "név": "Farkas Boglárka",
+      "pozíció": "junior tanácsadó",
+      "grade": "J1",
+      "cc": "UP&more",
+      "nyelvtudás": [
+        {
+          "nyelv": "angol",
+          "szint": "C2",
+          "nyelvvizsga": "nem",
+          "nyelvvizsga_típusa": ""
+        }
+      ],
+      "hobbi_szabadidő": [
+        "kerékpározás",
+        "vitorlázás",
+        "futás"
+      ],
+      "érdeklődési_kör": [
+        "mesterséges intelligencia",
+        "fenntarthatóság",
+        "vezetésfejlesztés"
+      ],
+      "iparági_tapasztalatok": [
+        "autóipar",
+        "feldolgozóipar"
+      ],
+      "tanulmányok": [
+        {
+          "intézmény": "Budapesti Gazdasági Egyetem",
+          "képzés": "gazdálkodás és menedzsment BSc",
+          "mettől": 2022,
+          "meddig": 2025
+        }
+      ],
+      "munkahelyek": [
+        {
+          "munkahely": "Minta Tanácsadó Kft.",
+          "pozíció": "junior tanácsadó",
+          "mettől": 2025,
+          "meddig": "jelenleg"
+        }
+      ],
+      "készségek_és_kompetenciák": [
+        {
+          "megnevezés": "üzleti elemzés",
+          "szint": 2
+        },
+        {
+          "megnevezés": "prezentációkészítés",
+          "szint": 1
+        },
+        {
+          "megnevezés": "adatelemzés",
+          "szint": 2
+        },
+        {
+          "megnevezés": "projektkoordináció",
+          "szint": 1
+        },
+        {
+          "megnevezés": "projektmenedzsment",
+          "szint": 1
+        },
+        {
+          "megnevezés": "workshop-facilitálás",
+          "szint": 1
+        }
+      ],
+      "eszközök": [
+        "Microsoft Excel",
+        "PowerPoint",
+        "Power BI",
+        "Miro"
+      ],
+      "szakmai_tapasztalatok": [
+        {
+          "projekt": "üzleti elemzési munkacsomag",
+          "szerep": "elemző",
+          "iparág": "autóipar",
+          "év": 2025
+        },
+        {
+          "projekt": "vezetői döntés-előkészítő anyag",
+          "szerep": "elemző",
+          "iparág": "feldolgozóipar",
+          "év": 2025
+        }
+      ],
+      "mentor_elérhető": "nem",
+      "mentorálás_gyakorisága": ""
+    },
+    {
+      "id": "P003",
+      "név": "Kelemen Csenge",
+      "pozíció": "tanácsadó",
+      "grade": "T1",
+      "cc": "CLS CC",
+      "nyelvtudás": [
+        {
+          "nyelv": "angol",
+          "szint": "C2",
+          "nyelvvizsga": "igen",
+          "nyelvvizsga_típusa": "IELTS"
+        }
+      ],
+      "hobbi_szabadidő": [
+        "futás",
+        "főzés",
+        "utazás"
+      ],
+      "érdeklődési_kör": [
+        "ügyfélélmény",
+        "automatizálás",
+        "vezetésfejlesztés"
+      ],
+      "iparági_tapasztalatok": [
+        "élettudományok",
+        "gyógyszeripar",
+        "telekommunikáció"
+      ],
+      "tanulmányok": [
+        {
+          "intézmény": "Budapesti Gazdasági Egyetem",
+          "képzés": "emberi erőforrások BSc",
+          "mettől": 2021,
+          "meddig": 2024
+        }
+      ],
+      "munkahelyek": [
+        {
+          "munkahely": "Minta Tanácsadó Kft.",
+          "pozíció": "tanácsadó",
+          "mettől": 2024,
+          "meddig": "jelenleg"
+        }
+      ],
+      "készségek_és_kompetenciák": [
+        {
+          "megnevezés": "folyamatfejlesztés",
+          "szint": 2
+        },
+        {
+          "megnevezés": "szabályozói megfelelés",
+          "szint": 2
+        },
+        {
+          "megnevezés": "ellátásilánc-menedzsment",
+          "szint": 2
+        },
+        {
+          "megnevezés": "minőségmenedzsment",
+          "szint": 1
+        },
+        {
+          "megnevezés": "projektmenedzsment",
+          "szint": 1
+        },
+        {
+          "megnevezés": "workshop-facilitálás",
+          "szint": 1
+        }
+      ],
+      "eszközök": [
+        "Microsoft Excel",
+        "Power BI",
+        "SAP S/4HANA",
+        "Jira"
+      ],
+      "szakmai_tapasztalatok": [
+        {
+          "projekt": "end-to-end folyamatfejlesztés",
+          "szerep": "elemző",
+          "iparág": "élettudományok",
+          "év": 2024
+        },
+        {
+          "projekt": "szabályozói megfelelési program",
+          "szerep": "elemző",
+          "iparág": "gyógyszeripar",
+          "év": 2025
+        }
+      ],
+      "mentor_elérhető": "nem",
+      "mentorálás_gyakorisága": ""
+    },
+    {
+      "id": "P004",
+      "név": "Sárközi Dániel",
+      "pozíció": "junior tanácsadó",
+      "grade": "J1",
+      "cc": "UP&more",
+      "nyelvtudás": [
+        {
+          "nyelv": "angol",
+          "szint": "C2",
+          "nyelvvizsga": "igen",
+          "nyelvvizsga_típusa": "Cambridge"
+        }
+      ],
+      "hobbi_szabadidő": [
+        "futás",
+        "fotózás",
+        "utazás"
+      ],
+      "érdeklődési_kör": [
+        "automatizálás",
+        "szervezeti kultúra",
+        "adatvezérelt döntéshozatal"
+      ],
+      "iparági_tapasztalatok": [
+        "kiskereskedelem",
+        "egészségügy"
+      ],
+      "tanulmányok": [
+        {
+          "intézmény": "Debreceni Egyetem",
+          "képzés": "emberi erőforrások BSc",
+          "mettől": 2022,
+          "meddig": 2025
+        }
+      ],
+      "munkahelyek": [
+        {
+          "munkahely": "Minta Tanácsadó Kft.",
+          "pozíció": "junior tanácsadó",
+          "mettől": 2025,
+          "meddig": "jelenleg"
+        }
+      ],
+      "készségek_és_kompetenciák": [
+        {
+          "megnevezés": "üzleti elemzés",
+          "szint": 1
+        },
+        {
+          "megnevezés": "prezentációkészítés",
+          "szint": 1
+        },
+        {
+          "megnevezés": "adatelemzés",
+          "szint": 2
+        },
+        {
+          "megnevezés": "projektkoordináció",
+          "szint": 2
+        },
+        {
+          "megnevezés": "projektmenedzsment",
+          "szint": 1
+        },
+        {
+          "megnevezés": "workshop-facilitálás",
+          "szint": 1
+        }
+      ],
+      "eszközök": [
+        "Microsoft Excel",
+        "PowerPoint",
+        "Power BI",
+        "Miro"
+      ],
+      "szakmai_tapasztalatok": [
+        {
+          "projekt": "üzleti elemzési munkacsomag",
+          "szerep": "elemző",
+          "iparág": "kiskereskedelem",
+          "év": 2025
+        },
+        {
+          "projekt": "vezetői döntés-előkészítő anyag",
+          "szerep": "elemző",
+          "iparág": "egészségügy",
+          "év": 2025
+        }
+      ],
+      "mentor_elérhető": "nem",
+      "mentorálás_gyakorisága": ""
+    },
+    {
+      "id": "P005",
+      "név": "Váradi Emese",
+      "pozíció": "vezető tanácsadó",
+      "grade": "V1",
+      "cc": "CO&FI CC",
+      "nyelvtudás": [
+        {
+          "nyelv": "angol",
+          "szint": "B2",
+          "nyelvvizsga": "igen",
+          "nyelvvizsga_típusa": "Cambridge"
+        }
+      ],
+      "hobbi_szabadidő": [
+        "úszás",
+        "kerékpározás",
+        "főzés"
+      ],
+      "érdeklődési_kör": [
+        "fenntarthatóság",
+        "szervezeti kultúra",
+        "ügyfélélmény"
+      ],
+      "iparági_tapasztalatok": [
+        "energia és közművek",
+        "logisztika",
+        "feldolgozóipar"
+      ],
+      "tanulmányok": [
+        {
+          "intézmény": "Pécsi Tudományegyetem",
+          "képzés": "mérnökinformatikus BSc",
+          "mettől": 2016,
+          "meddig": 2019
+        },
+        {
+          "intézmény": "Budapesti Gazdasági Egyetem",
+          "képzés": "adattudomány MSc",
+          "mettől": 2019,
+          "meddig": 2021
+        }
+      ],
+      "munkahelyek": [
+        {
+          "munkahely": "NovaFolyamat Zrt.",
+          "pozíció": "üzleti elemző",
+          "mettől": 2018,
+          "meddig": 2020
+        },
+        {
+          "munkahely": "NovaFolyamat Zrt.",
+          "pozíció": "tanácsadó",
+          "mettől": 2020,
+          "meddig": 2023
+        },
+        {
+          "munkahely": "Minta Tanácsadó Kft.",
+          "pozíció": "vezető tanácsadó",
+          "mettől": 2023,
+          "meddig": "jelenleg"
+        }
+      ],
+      "készségek_és_kompetenciák": [
+        {
+          "megnevezés": "kontrolling",
+          "szint": 3
+        },
+        {
+          "megnevezés": "pénzügyi modellezés",
+          "szint": 3
+        },
+        {
+          "megnevezés": "teljesítménymenedzsment",
+          "szint": 3
+        },
+        {
+          "megnevezés": "tervezés és előrejelzés",
+          "szint": 3
+        },
+        {
+          "megnevezés": "projektmenedzsment",
+          "szint": 3
+        },
+        {
+          "megnevezés": "workshop-facilitálás",
+          "szint": 2
+        }
+      ],
+      "eszközök": [
+        "Microsoft Excel",
+        "SAP Analytics Cloud",
+        "Power BI",
+        "SAP S/4HANA",
+        "Microsoft Project"
+      ],
+      "szakmai_tapasztalatok": [
+        {
+          "projekt": "kontrolling folyamat újratervezése",
+          "szerep": "elemző",
+          "iparág": "energia és közművek",
+          "év": 2018
+        },
+        {
+          "projekt": "üzleti és pénzügyi modell kialakítása",
+          "szerep": "munkacsomag-felelős",
+          "iparág": "logisztika",
+          "év": 2020
+        },
+        {
+          "projekt": "teljesítménymenedzsment rendszer megújítása",
+          "szerep": "szakmai szakértő",
+          "iparág": "feldolgozóipar",
+          "év": 2022
+        },
+        {
+          "projekt": "tervezési és előrejelzési folyamat fejlesztése",
+          "szerep": "szakmai szakértő",
+          "iparág": "energia és közművek",
+          "év": 2024
+        }
+      ],
+      "mentor_elérhető": "nem",
+      "mentorálás_gyakorisága": ""
+    },
+    {
+      "id": "P006",
+      "név": "Somogyi Flóra",
+      "pozíció": "tanácsadó",
+      "grade": "T3",
+      "cc": "CPM CC",
+      "nyelvtudás": [
+        {
+          "nyelv": "angol",
+          "szint": "C1",
+          "nyelvvizsga": "nem",
+          "nyelvvizsga_típusa": ""
+        }
+      ],
+      "hobbi_szabadidő": [
+        "túrázás",
+        "önkéntesség",
+        "olvasás"
+      ],
+      "érdeklődési_kör": [
+        "fenntarthatóság",
+        "automatizálás",
+        "folyamatbányászat"
+      ],
+      "iparági_tapasztalatok": [
+        "technológia",
+        "közszféra",
+        "gyógyszeripar"
+      ],
+      "tanulmányok": [
+        {
+          "intézmény": "Budapesti Műszaki és Gazdaságtudományi Egyetem",
+          "képzés": "mérnökinformatikus BSc",
+          "mettől": 2016,
+          "meddig": 2019
+        },
+        {
+          "intézmény": "Debreceni Egyetem",
+          "képzés": "adattudomány MSc",
+          "mettől": 2019,
+          "meddig": 2021
+        }
+      ],
+      "munkahelyek": [
+        {
+          "munkahely": "NovaFolyamat Zrt.",
+          "pozíció": "üzleti elemző",
+          "mettől": 2018,
+          "meddig": 2020
+        },
+        {
+          "munkahely": "NovaFolyamat Zrt.",
+          "pozíció": "projektkoordinátor",
+          "mettől": 2020,
+          "meddig": 2023
+        },
+        {
+          "munkahely": "Minta Tanácsadó Kft.",
+          "pozíció": "tanácsadó",
+          "mettől": 2023,
+          "meddig": "jelenleg"
+        }
+      ],
+      "készségek_és_kompetenciák": [
+        {
+          "megnevezés": "teljesítménymenedzsment",
+          "szint": 4
+        },
+        {
+          "megnevezés": "tervezés és előrejelzés",
+          "szint": 4
+        },
+        {
+          "megnevezés": "projektmenedzsment",
+          "szint": 4
+        },
+        {
+          "megnevezés": "PMO",
+          "szint": 4
+        },
+        {
+          "megnevezés": "workshop-facilitálás",
+          "szint": 2
+        },
+        {
+          "megnevezés": "stakeholder-menedzsment",
+          "szint": 3
+        }
+      ],
+      "eszközök": [
+        "Microsoft Excel",
+        "PowerPoint",
+        "Microsoft Project",
+        "Jira",
+        "SAP Analytics Cloud"
+      ],
+      "szakmai_tapasztalatok": [
+        {
+          "projekt": "teljesítménymenedzsment rendszer megújítása",
+          "szerep": "elemző",
+          "iparág": "technológia",
+          "év": 2018
+        },
+        {
+          "projekt": "tervezési és előrejelzési folyamat fejlesztése",
+          "szerep": "munkacsomag-felelős",
+          "iparág": "közszféra",
+          "év": 2020
+        },
+        {
+          "projekt": "nagyvállalati transzformáció projektvezetése",
+          "szerep": "szakmai szakértő",
+          "iparág": "gyógyszeripar",
+          "év": 2022
+        },
+        {
+          "projekt": "programmenedzsment iroda kialakítása",
+          "szerep": "szakmai szakértő",
+          "iparág": "technológia",
+          "év": 2024
+        }
+      ],
+      "mentor_elérhető": "igen",
+      "mentorálás_gyakorisága": "hetente"
+    },
+    {
+      "id": "P007",
+      "név": "Benedek Gergő",
+      "pozíció": "szakértő",
+      "grade": "T3",
+      "cc": "FI CC",
+      "nyelvtudás": [
+        {
+          "nyelv": "angol",
+          "szint": "C1",
+          "nyelvvizsga": "nem",
+          "nyelvvizsga_típusa": ""
+        }
+      ],
+      "hobbi_szabadidő": [
+        "utazás",
+        "főzés",
+        "tenisz"
+      ],
+      "érdeklődési_kör": [
+        "fenntarthatóság",
+        "mesterséges intelligencia",
+        "vezetésfejlesztés"
+      ],
+      "iparági_tapasztalatok": [
+        "bank",
+        "biztosítás",
+        "logisztika"
+      ],
+      "tanulmányok": [
+        {
+          "intézmény": "Eötvös Loránd Tudományegyetem",
+          "képzés": "emberi erőforrások BSc",
+          "mettől": 2016,
+          "meddig": 2019
+        },
+        {
+          "intézmény": "Szegedi Tudományegyetem",
+          "képzés": "vezetés és szervezés MSc",
+          "mettől": 2019,
+          "meddig": 2021
+        }
+      ],
+      "munkahelyek": [
+        {
+          "munkahely": "Pannon Bank Zrt.",
+          "pozíció": "szakértő",
+          "mettől": 2018,
+          "meddig": 2020
+        },
+        {
+          "munkahely": "NovaFolyamat Zrt.",
+          "pozíció": "szenior elemző",
+          "mettől": 2020,
+          "meddig": 2023
+        },
+        {
+          "munkahely": "Minta Tanácsadó Kft.",
+          "pozíció": "szakértő",
+          "mettől": 2023,
+          "meddig": "jelenleg"
+        }
+      ],
+      "készségek_és_kompetenciák": [
+        {
+          "megnevezés": "pénzügyi modellezés",
+          "szint": 4
+        },
+        {
+          "megnevezés": "kockázatkezelés",
+          "szint": 4
+        },
+        {
+          "megnevezés": "szabályozói megfelelés",
+          "szint": 4
+        },
+        {
+          "megnevezés": "üzleti elemzés",
+          "szint": 3
+        },
+        {
+          "megnevezés": "projektmenedzsment",
+          "szint": 2
+        },
+        {
+          "megnevezés": "workshop-facilitálás",
+          "szint": 2
+        }
+      ],
+      "eszközök": [
+        "Microsoft Excel",
+        "Power BI",
+        "SQL",
+        "SAP S/4HANA",
+        "Microsoft Project"
+      ],
+      "szakmai_tapasztalatok": [
+        {
+          "projekt": "üzleti és pénzügyi modell kialakítása",
+          "szerep": "elemző",
+          "iparág": "bank",
+          "év": 2018
+        },
+        {
+          "projekt": "kockázatkezelés fejlesztési projekt",
+          "szerep": "munkacsomag-felelős",
+          "iparág": "biztosítás",
+          "év": 2020
+        },
+        {
+          "projekt": "szabályozói megfelelési program",
+          "szerep": "szakmai szakértő",
+          "iparág": "logisztika",
+          "év": 2022
+        },
+        {
+          "projekt": "üzleti elemzési munkacsomag",
+          "szerep": "szakmai szakértő",
+          "iparág": "bank",
+          "év": 2024
+        }
+      ],
+      "mentor_elérhető": "nem",
+      "mentorálás_gyakorisága": ""
+    },
+    {
+      "id": "P008",
+      "név": "Király Hanna",
+      "pozíció": "vezető tanácsadó",
+      "grade": "V2",
+      "cc": "SI&S CC",
+      "nyelvtudás": [
+        {
+          "nyelv": "angol",
+          "szint": "B2",
+          "nyelvvizsga": "igen",
+          "nyelvvizsga_típusa": "államilag elismert"
+        }
+      ],
+      "hobbi_szabadidő": [
+        "úszás",
+        "síelés",
+        "jóga"
+      ],
+      "érdeklődési_kör": [
+        "innovációmenedzsment",
+        "szervezeti kultúra",
+        "digitális transzformáció"
+      ],
+      "iparági_tapasztalatok": [
+        "vegyipar",
+        "feldolgozóipar",
+        "logisztika"
+      ],
+      "tanulmányok": [
+        {
+          "intézmény": "Budapesti Műszaki és Gazdaságtudományi Egyetem",
+          "képzés": "mérnökinformatikus BSc",
+          "mettől": 2013,
+          "meddig": 2016
+        },
+        {
+          "intézmény": "Budapesti Műszaki és Gazdaságtudományi Egyetem",
+          "képzés": "adattudomány MSc",
+          "mettől": 2016,
+          "meddig": 2018
+        }
+      ],
+      "munkahelyek": [
+        {
+          "munkahely": "Kék Híd Tanácsadó Kft.",
+          "pozíció": "üzleti elemző",
+          "mettől": 2015,
+          "meddig": 2018
+        },
+        {
+          "munkahely": "Duna Stratégia Kft.",
+          "pozíció": "tanácsadó",
+          "mettől": 2018,
+          "meddig": 2022
+        },
+        {
+          "munkahely": "Minta Tanácsadó Kft.",
+          "pozíció": "vezető tanácsadó",
+          "mettől": 2022,
+          "meddig": "jelenleg"
+        }
+      ],
+      "készségek_és_kompetenciák": [
+        {
+          "megnevezés": "stratégiaalkotás",
+          "szint": 5
+        },
+        {
+          "megnevezés": "innovációmenedzsment",
+          "szint": 5
+        },
+        {
+          "megnevezés": "értékesítésfejlesztés",
+          "szint": 4
+        },
+        {
+          "megnevezés": "stakeholder-menedzsment",
+          "szint": 5
+        },
+        {
+          "megnevezés": "projektmenedzsment",
+          "szint": 4
+        },
+        {
+          "megnevezés": "workshop-facilitálás",
+          "szint": 3
+        }
+      ],
+      "eszközök": [
+        "PowerPoint",
+        "Microsoft Excel",
+        "Miro",
+        "Figma",
+        "Microsoft Project",
+        "Confluence"
+      ],
+      "szakmai_tapasztalatok": [
+        {
+          "projekt": "vállalati stratégia megújítása",
+          "szerep": "elemző",
+          "iparág": "vegyipar",
+          "év": 2016
+        },
+        {
+          "projekt": "innovációs portfólió kialakítása",
+          "szerep": "munkacsomag-felelős",
+          "iparág": "feldolgozóipar",
+          "év": 2018
+        },
+        {
+          "projekt": "értékesítési működés fejlesztése",
+          "szerep": "szakmai szakértő",
+          "iparág": "logisztika",
+          "év": 2020
+        },
+        {
+          "projekt": "érintetti együttműködés fejlesztése",
+          "szerep": "projektvezető",
+          "iparág": "vegyipar",
+          "év": 2022
+        },
+        {
+          "projekt": "nagyvállalati transzformáció projektvezetése",
+          "szerep": "projektvezető",
+          "iparág": "feldolgozóipar",
+          "év": 2024
+        }
+      ],
+      "mentor_elérhető": "igen",
+      "mentorálás_gyakorisága": "hetente"
+    },
+    {
+      "id": "P009",
+      "név": "Lakatos István",
+      "pozíció": "tanácsadó",
+      "grade": "T1",
+      "cc": "O&O CC",
+      "nyelvtudás": [
+        {
+          "nyelv": "angol",
+          "szint": "C1",
+          "nyelvvizsga": "igen",
+          "nyelvvizsga_típusa": "államilag elismert"
+        }
+      ],
+      "hobbi_szabadidő": [
+        "olvasás",
+        "kerékpározás",
+        "kertészkedés"
+      ],
+      "érdeklődési_kör": [
+        "digitális transzformáció",
+        "ügyfélélmény",
+        "vezetésfejlesztés"
+      ],
+      "iparági_tapasztalatok": [
+        "kiskereskedelem",
+        "pénzügyi szolgáltatások"
+      ],
+      "tanulmányok": [
+        {
+          "intézmény": "Szegedi Tudományegyetem",
+          "képzés": "mérnökinformatikus BSc",
+          "mettől": 2020,
+          "meddig": 2023
+        },
+        {
+          "intézmény": "Szegedi Tudományegyetem",
+          "képzés": "adattudomány MSc",
+          "mettől": 2023,
+          "meddig": 2025
+        }
+      ],
+      "munkahelyek": [
+        {
+          "munkahely": "Kék Híd Tanácsadó Kft.",
+          "pozíció": "üzleti elemző",
+          "mettől": 2023,
+          "meddig": 2024
+        },
+        {
+          "munkahely": "Minta Tanácsadó Kft.",
+          "pozíció": "tanácsadó",
+          "mettől": 2024,
+          "meddig": "jelenleg"
+        }
+      ],
+      "készségek_és_kompetenciák": [
+        {
+          "megnevezés": "operációs modell",
+          "szint": 3
+        },
+        {
+          "megnevezés": "folyamatfejlesztés",
+          "szint": 2
+        },
+        {
+          "megnevezés": "szervezetfejlesztés",
+          "szint": 3
+        },
+        {
+          "megnevezés": "változásmenedzsment",
+          "szint": 2
+        },
+        {
+          "megnevezés": "projektmenedzsment",
+          "szint": 2
+        },
+        {
+          "megnevezés": "workshop-facilitálás",
+          "szint": 2
+        }
+      ],
+      "eszközök": [
+        "Microsoft Excel",
+        "Miro",
+        "Visio",
+        "Celonis"
+      ],
+      "szakmai_tapasztalatok": [
+        {
+          "projekt": "célműködési modell kialakítása",
+          "szerep": "elemző",
+          "iparág": "kiskereskedelem",
+          "év": 2023
+        },
+        {
+          "projekt": "end-to-end folyamatfejlesztés",
+          "szerep": "munkacsomag-felelős",
+          "iparág": "pénzügyi szolgáltatások",
+          "év": 2024
+        },
+        {
+          "projekt": "szervezeti diagnózis és fejlesztés",
+          "szerep": "munkacsomag-felelős",
+          "iparág": "kiskereskedelem",
+          "év": 2025
+        }
+      ],
+      "mentor_elérhető": "nem",
+      "mentorálás_gyakorisága": ""
+    },
+    {
+      "id": "P010",
+      "név": "Pálfi Janka",
+      "pozíció": "tanácsadó",
+      "grade": "T3",
+      "cc": "ACE CC",
+      "nyelvtudás": [
+        {
+          "nyelv": "angol",
+          "szint": "C1",
+          "nyelvvizsga": "igen",
+          "nyelvvizsga_típusa": "Cambridge"
+        }
+      ],
+      "hobbi_szabadidő": [
+        "olvasás",
+        "társasjátékok",
+        "zene"
+      ],
+      "érdeklődési_kör": [
+        "szervezeti kultúra",
+        "mesterséges intelligencia",
+        "vezetésfejlesztés"
+      ],
+      "iparági_tapasztalatok": [
+        "feldolgozóipar",
+        "pénzügyi szolgáltatások",
+        "vegyipar"
+      ],
+      "tanulmányok": [
+        {
+          "intézmény": "Óbudai Egyetem",
+          "képzés": "nemzetközi gazdálkodás BSc",
+          "mettől": 2016,
+          "meddig": 2019
+        },
+        {
+          "intézmény": "Budapesti Műszaki és Gazdaságtudományi Egyetem",
+          "képzés": "nemzetközi gazdaság és gazdálkodás MSc",
+          "mettől": 2019,
+          "meddig": 2021
+        }
+      ],
+      "munkahelyek": [
+        {
+          "munkahely": "Duna Stratégia Kft.",
+          "pozíció": "üzleti elemző",
+          "mettől": 2018,
+          "meddig": 2020
+        },
+        {
+          "munkahely": "NovaFolyamat Zrt.",
+          "pozíció": "projektkoordinátor",
+          "mettől": 2020,
+          "meddig": 2023
+        },
+        {
+          "munkahely": "Minta Tanácsadó Kft.",
+          "pozíció": "tanácsadó",
+          "mettől": 2023,
+          "meddig": "jelenleg"
+        }
+      ],
+      "készségek_és_kompetenciák": [
+        {
+          "megnevezés": "adatelemzés",
+          "szint": 4
+        },
+        {
+          "megnevezés": "adatmodellezés",
+          "szint": 4
+        },
+        {
+          "megnevezés": "adatvizualizáció",
+          "szint": 3
+        },
+        {
+          "megnevezés": "mesterséges intelligencia",
+          "szint": 4
+        },
+        {
+          "megnevezés": "projektmenedzsment",
+          "szint": 3
+        },
+        {
+          "megnevezés": "workshop-facilitálás",
+          "szint": 2
+        }
+      ],
+      "eszközök": [
+        "Python",
+        "SQL",
+        "Power BI",
+        "Snowflake",
+        "Alteryx",
+        "Microsoft Project"
+      ],
+      "szakmai_tapasztalatok": [
+        {
+          "projekt": "prediktív elemzési pilot",
+          "szerep": "elemző",
+          "iparág": "feldolgozóipar",
+          "év": 2018
+        },
+        {
+          "projekt": "vállalati adatmodell kialakítása",
+          "szerep": "munkacsomag-felelős",
+          "iparág": "pénzügyi szolgáltatások",
+          "év": 2020
+        },
+        {
+          "projekt": "vezetői riporting bevezetése",
+          "szerep": "szakmai szakértő",
+          "iparág": "vegyipar",
+          "év": 2022
+        },
+        {
+          "projekt": "AI felhasználási esetek kialakítása",
+          "szerep": "szakmai szakértő",
+          "iparág": "feldolgozóipar",
+          "év": 2024
+        }
+      ],
+      "mentor_elérhető": "igen",
+      "mentorálás_gyakorisága": "hetente"
+    },
+    {
+      "id": "P011",
+      "név": "Szalai Kristóf",
+      "pozíció": "vezető tanácsadó",
+      "grade": "V1",
+      "cc": "PS&HC CC",
+      "nyelvtudás": [
+        {
+          "nyelv": "angol",
+          "szint": "C1",
+          "nyelvvizsga": "igen",
+          "nyelvvizsga_típusa": "Cambridge"
+        }
+      ],
+      "hobbi_szabadidő": [
+        "olvasás",
+        "kerékpározás",
+        "úszás"
+      ],
+      "érdeklődési_kör": [
+        "folyamatbányászat",
+        "szervezeti kultúra",
+        "vezetésfejlesztés"
+      ],
+      "iparági_tapasztalatok": [
+        "közszféra",
+        "egészségügy",
+        "telekommunikáció"
+      ],
+      "tanulmányok": [
+        {
+          "intézmény": "Budapesti Műszaki és Gazdaságtudományi Egyetem",
+          "képzés": "gazdaságinformatikus BSc",
+          "mettől": 2013,
+          "meddig": 2016
+        },
+        {
+          "intézmény": "Budapesti Műszaki és Gazdaságtudományi Egyetem",
+          "képzés": "gazdaságinformatikus MSc",
+          "mettől": 2016,
+          "meddig": 2018
+        }
+      ],
+      "munkahelyek": [
+        {
+          "munkahely": "Közszolgálati Fejlesztési Központ",
+          "pozíció": "üzleti elemző",
+          "mettől": 2016,
+          "meddig": 2019
+        },
+        {
+          "munkahely": "Duna Stratégia Kft.",
+          "pozíció": "tanácsadó",
+          "mettől": 2019,
+          "meddig": 2022
+        },
+        {
+          "munkahely": "Minta Tanácsadó Kft.",
+          "pozíció": "vezető tanácsadó",
+          "mettől": 2022,
+          "meddig": "jelenleg"
+        }
+      ],
+      "készségek_és_kompetenciák": [
+        {
+          "megnevezés": "szervezetfejlesztés",
+          "szint": 4
+        },
+        {
+          "megnevezés": "folyamatfejlesztés",
+          "szint": 4
+        },
+        {
+          "megnevezés": "változásmenedzsment",
+          "szint": 4
+        },
+        {
+          "megnevezés": "stakeholder-menedzsment",
+          "szint": 3
+        },
+        {
+          "megnevezés": "projektmenedzsment",
+          "szint": 3
+        },
+        {
+          "megnevezés": "workshop-facilitálás",
+          "szint": 3
+        }
+      ],
+      "eszközök": [
+        "Microsoft Excel",
+        "PowerPoint",
+        "Miro",
+        "Power BI",
+        "Microsoft Project",
+        "Confluence"
+      ],
+      "szakmai_tapasztalatok": [
+        {
+          "projekt": "szervezeti diagnózis és fejlesztés",
+          "szerep": "elemző",
+          "iparág": "közszféra",
+          "év": 2018
+        },
+        {
+          "projekt": "end-to-end folyamatfejlesztés",
+          "szerep": "munkacsomag-felelős",
+          "iparág": "egészségügy",
+          "év": 2020
+        },
+        {
+          "projekt": "transzformáció változáskezelése",
+          "szerep": "szakmai szakértő",
+          "iparág": "telekommunikáció",
+          "év": 2022
+        },
+        {
+          "projekt": "érintetti együttműködés fejlesztése",
+          "szerep": "szakmai szakértő",
+          "iparág": "közszféra",
+          "év": 2024
+        }
+      ],
+      "mentor_elérhető": "nem",
+      "mentorálás_gyakorisága": ""
+    },
+    {
+      "id": "P012",
+      "név": "Takács Lilla",
+      "pozíció": "vezető tanácsadó",
+      "grade": "V2",
+      "cc": "DT CC",
+      "nyelvtudás": [
+        {
+          "nyelv": "angol",
+          "szint": "C1",
+          "nyelvvizsga": "nem",
+          "nyelvvizsga_típusa": ""
+        }
+      ],
+      "hobbi_szabadidő": [
+        "síelés",
+        "önkéntesség",
+        "kerékpározás"
+      ],
+      "érdeklődési_kör": [
+        "adatvezérelt döntéshozatal",
+        "digitális transzformáció",
+        "vezetésfejlesztés"
+      ],
+      "iparági_tapasztalatok": [
+        "energia és közművek",
+        "egészségügy",
+        "pénzügyi szolgáltatások"
+      ],
+      "tanulmányok": [
+        {
+          "intézmény": "Eötvös Loránd Tudományegyetem",
+          "képzés": "emberi erőforrások BSc",
+          "mettől": 2014,
+          "meddig": 2017
+        },
+        {
+          "intézmény": "Debreceni Egyetem",
+          "képzés": "vezetés és szervezés MSc",
+          "mettől": 2017,
+          "meddig": 2019
+        }
+      ],
+      "munkahelyek": [
+        {
+          "munkahely": "Kék Híd Tanácsadó Kft.",
+          "pozíció": "üzleti elemző",
+          "mettől": 2016,
+          "meddig": 2019
+        },
+        {
+          "munkahely": "NovaFolyamat Zrt.",
+          "pozíció": "tanácsadó",
+          "mettől": 2019,
+          "meddig": 2022
+        },
+        {
+          "munkahely": "Minta Tanácsadó Kft.",
+          "pozíció": "vezető tanácsadó",
+          "mettől": 2022,
+          "meddig": "jelenleg"
+        }
+      ],
+      "készségek_és_kompetenciák": [
+        {
+          "megnevezés": "digitális transzformáció",
+          "szint": 4
+        },
+        {
+          "megnevezés": "IT-architektúra",
+          "szint": 4
+        },
+        {
+          "megnevezés": "automatizálás",
+          "szint": 4
+        },
+        {
+          "megnevezés": "követelménykezelés",
+          "szint": 4
+        },
+        {
+          "megnevezés": "projektmenedzsment",
+          "szint": 2
+        },
+        {
+          "megnevezés": "workshop-facilitálás",
+          "szint": 2
+        }
+      ],
+      "eszközök": [
+        "Azure DevOps",
+        "Jira",
+        "Confluence",
+        "Power Automate",
+        "Power Apps",
+        "Microsoft Project"
+      ],
+      "szakmai_tapasztalatok": [
+        {
+          "projekt": "digitális transzformációs program",
+          "szerep": "elemző",
+          "iparág": "energia és közművek",
+          "év": 2018
+        },
+        {
+          "projekt": "IT-célarchitektúra kialakítása",
+          "szerep": "munkacsomag-felelős",
+          "iparág": "egészségügy",
+          "év": 2020
+        },
+        {
+          "projekt": "folyamatautomatizálási program",
+          "szerep": "szakmai szakértő",
+          "iparág": "pénzügyi szolgáltatások",
+          "év": 2022
+        },
+        {
+          "projekt": "üzleti követelmények kialakítása",
+          "szerep": "szakmai szakértő",
+          "iparág": "energia és közművek",
+          "év": 2024
+        }
+      ],
+      "mentor_elérhető": "igen",
+      "mentorálás_gyakorisága": "hetente"
+    },
+    {
+      "id": "P013",
+      "név": "Kovácsi Márk",
+      "pozíció": "junior tanácsadó",
+      "grade": "J2",
+      "cc": "UP&more",
+      "nyelvtudás": [
+        {
+          "nyelv": "angol",
+          "szint": "C2",
+          "nyelvvizsga": "nem",
+          "nyelvvizsga_típusa": ""
+        }
+      ],
+      "hobbi_szabadidő": [
+        "olvasás",
+        "vitorlázás",
+        "önkéntesség"
+      ],
+      "érdeklődési_kör": [
+        "folyamatbányászat",
+        "automatizálás",
+        "szervezeti kultúra"
+      ],
+      "iparági_tapasztalatok": [
+        "egészségügy",
+        "fogyasztási cikkek"
+      ],
+      "tanulmányok": [
+        {
+          "intézmény": "Debreceni Egyetem",
+          "képzés": "gazdaságinformatikus BSc",
+          "mettől": 2021,
+          "meddig": 2024
+        }
+      ],
+      "munkahelyek": [
+        {
+          "munkahely": "Minta Tanácsadó Kft.",
+          "pozíció": "junior tanácsadó",
+          "mettől": 2024,
+          "meddig": "jelenleg"
+        }
+      ],
+      "készségek_és_kompetenciák": [
+        {
+          "megnevezés": "üzleti elemzés",
+          "szint": 2
+        },
+        {
+          "megnevezés": "prezentációkészítés",
+          "szint": 1
+        },
+        {
+          "megnevezés": "adatelemzés",
+          "szint": 2
+        },
+        {
+          "megnevezés": "projektkoordináció",
+          "szint": 1
+        },
+        {
+          "megnevezés": "projektmenedzsment",
+          "szint": 1
+        },
+        {
+          "megnevezés": "workshop-facilitálás",
+          "szint": 1
+        }
+      ],
+      "eszközök": [
+        "Microsoft Excel",
+        "PowerPoint",
+        "Power BI",
+        "Miro"
+      ],
+      "szakmai_tapasztalatok": [
+        {
+          "projekt": "üzleti elemzési munkacsomag",
+          "szerep": "elemző",
+          "iparág": "egészségügy",
+          "év": 2024
+        },
+        {
+          "projekt": "vezetői döntés-előkészítő anyag",
+          "szerep": "elemző",
+          "iparág": "fogyasztási cikkek",
+          "év": 2025
+        }
+      ],
+      "mentor_elérhető": "nem",
+      "mentorálás_gyakorisága": ""
+    },
+    {
+      "id": "P014",
+      "név": "Némethy Nóra",
+      "pozíció": "szenior szakértő",
+      "grade": "V2",
+      "cc": "IGHT&AUT CC",
+      "nyelvtudás": [
+        {
+          "nyelv": "angol",
+          "szint": "B2",
+          "nyelvvizsga": "igen",
+          "nyelvvizsga_típusa": "IELTS"
+        }
+      ],
+      "hobbi_szabadidő": [
+        "színház",
+        "kerékpározás",
+        "síelés"
+      ],
+      "érdeklődési_kör": [
+        "mesterséges intelligencia",
+        "fenntarthatóság",
+        "digitális transzformáció"
+      ],
+      "iparági_tapasztalatok": [
+        "autóipar",
+        "feldolgozóipar",
+        "kiskereskedelem"
+      ],
+      "tanulmányok": [
+        {
+          "intézmény": "Budapesti Gazdasági Egyetem",
+          "képzés": "nemzetközi gazdálkodás BSc",
+          "mettől": 2010,
+          "meddig": 2013
+        },
+        {
+          "intézmény": "Pécsi Tudományegyetem",
+          "képzés": "nemzetközi gazdaság és gazdálkodás MSc",
+          "mettől": 2013,
+          "meddig": 2015
+        }
+      ],
+      "munkahelyek": [
+        {
+          "munkahely": "Vektor Autóipari Kft.",
+          "pozíció": "szakértő",
+          "mettől": 2012,
+          "meddig": 2015
+        },
+        {
+          "munkahely": "Kék Híd Tanácsadó Kft.",
+          "pozíció": "szenior szakértő",
+          "mettől": 2015,
+          "meddig": 2018
+        },
+        {
+          "munkahely": "Kék Híd Tanácsadó Kft.",
+          "pozíció": "szenior szakértő",
+          "mettől": 2018,
+          "meddig": 2022
+        },
+        {
+          "munkahely": "Minta Tanácsadó Kft.",
+          "pozíció": "szenior szakértő",
+          "mettől": 2022,
+          "meddig": "jelenleg"
+        }
+      ],
+      "készségek_és_kompetenciák": [
+        {
+          "megnevezés": "ellátásilánc-menedzsment",
+          "szint": 5
+        },
+        {
+          "megnevezés": "folyamatfejlesztés",
+          "szint": 4
+        },
+        {
+          "megnevezés": "termelésoptimalizálás",
+          "szint": 4
+        },
+        {
+          "megnevezés": "adatvizualizáció",
+          "szint": 5
+        },
+        {
+          "megnevezés": "projektmenedzsment",
+          "szint": 4
+        },
+        {
+          "megnevezés": "workshop-facilitálás",
+          "szint": 3
+        }
+      ],
+      "eszközök": [
+        "SAP S/4HANA",
+        "Power BI",
+        "Celonis",
+        "Microsoft Excel",
+        "Microsoft Project",
+        "Confluence"
+      ],
+      "szakmai_tapasztalatok": [
+        {
+          "projekt": "ellátási lánc optimalizálása",
+          "szerep": "elemző",
+          "iparág": "autóipar",
+          "év": 2016
+        },
+        {
+          "projekt": "end-to-end folyamatfejlesztés",
+          "szerep": "munkacsomag-felelős",
+          "iparág": "feldolgozóipar",
+          "év": 2018
+        },
+        {
+          "projekt": "termelési hatékonyság javítása",
+          "szerep": "szakmai szakértő",
+          "iparág": "kiskereskedelem",
+          "év": 2020
+        },
+        {
+          "projekt": "vezetői riporting bevezetése",
+          "szerep": "projektvezető",
+          "iparág": "autóipar",
+          "év": 2022
+        },
+        {
+          "projekt": "nagyvállalati transzformáció projektvezetése",
+          "szerep": "projektvezető",
+          "iparág": "feldolgozóipar",
+          "év": 2024
+        }
+      ],
+      "mentor_elérhető": "nem",
+      "mentorálás_gyakorisága": ""
+    },
+    {
+      "id": "P015",
+      "név": "Boros Olivér",
+      "pozíció": "principális",
+      "grade": "PR",
+      "cc": "SI&S CC",
+      "nyelvtudás": [
+        {
+          "nyelv": "angol",
+          "szint": "B2",
+          "nyelvvizsga": "nem",
+          "nyelvvizsga_típusa": ""
+        }
+      ],
+      "hobbi_szabadidő": [
+        "vitorlázás",
+        "kerékpározás",
+        "főzés"
+      ],
+      "érdeklődési_kör": [
+        "automatizálás",
+        "innovációmenedzsment",
+        "adatvezérelt döntéshozatal"
+      ],
+      "iparági_tapasztalatok": [
+        "autóipar",
+        "feldolgozóipar",
+        "vegyipar"
+      ],
+      "tanulmányok": [
+        {
+          "intézmény": "Budapesti Műszaki és Gazdaságtudományi Egyetem",
+          "képzés": "gazdaságinformatikus BSc",
+          "mettől": 2008,
+          "meddig": 2011
+        },
+        {
+          "intézmény": "Eötvös Loránd Tudományegyetem",
+          "képzés": "gazdaságinformatikus MSc",
+          "mettől": 2011,
+          "meddig": 2013
+        }
+      ],
+      "munkahelyek": [
+        {
+          "munkahely": "Duna Stratégia Kft.",
+          "pozíció": "tanácsadó",
+          "mettől": 2010,
+          "meddig": 2014
+        },
+        {
+          "munkahely": "NovaFolyamat Zrt.",
+          "pozíció": "projektvezető",
+          "mettől": 2014,
+          "meddig": 2018
+        },
+        {
+          "munkahely": "Kék Híd Tanácsadó Kft.",
+          "pozíció": "vezető tanácsadó",
+          "mettől": 2018,
+          "meddig": 2022
+        },
+        {
+          "munkahely": "Minta Tanácsadó Kft.",
+          "pozíció": "principális",
+          "mettől": 2022,
+          "meddig": "jelenleg"
+        }
+      ],
+      "készségek_és_kompetenciák": [
+        {
+          "megnevezés": "stratégiaalkotás",
+          "szint": 4
+        },
+        {
+          "megnevezés": "innovációmenedzsment",
+          "szint": 5
+        },
+        {
+          "megnevezés": "értékesítésfejlesztés",
+          "szint": 5
+        },
+        {
+          "megnevezés": "stakeholder-menedzsment",
+          "szint": 5
+        },
+        {
+          "megnevezés": "projektmenedzsment",
+          "szint": 4
+        },
+        {
+          "megnevezés": "workshop-facilitálás",
+          "szint": 4
+        }
+      ],
+      "eszközök": [
+        "PowerPoint",
+        "Microsoft Excel",
+        "Miro",
+        "Figma",
+        "Microsoft Project",
+        "Confluence"
+      ],
+      "szakmai_tapasztalatok": [
+        {
+          "projekt": "vállalati stratégia megújítása",
+          "szerep": "elemző",
+          "iparág": "autóipar",
+          "év": 2016
+        },
+        {
+          "projekt": "innovációs portfólió kialakítása",
+          "szerep": "munkacsomag-felelős",
+          "iparág": "feldolgozóipar",
+          "év": 2018
+        },
+        {
+          "projekt": "értékesítési működés fejlesztése",
+          "szerep": "szakmai szakértő",
+          "iparág": "vegyipar",
+          "év": 2020
+        },
+        {
+          "projekt": "érintetti együttműködés fejlesztése",
+          "szerep": "projektvezető",
+          "iparág": "autóipar",
+          "év": 2022
+        },
+        {
+          "projekt": "nagyvállalati transzformáció projektvezetése",
+          "szerep": "projektvezető",
+          "iparág": "feldolgozóipar",
+          "év": 2024
+        }
+      ],
+      "mentor_elérhető": "igen",
+      "mentorálás_gyakorisága": "havonta"
+    },
+    {
+      "id": "P016",
+      "név": "Halász Petra",
+      "pozíció": "junior tanácsadó",
+      "grade": "J2",
+      "cc": "UP&more",
+      "nyelvtudás": [
+        {
+          "nyelv": "angol",
+          "szint": "B2",
+          "nyelvvizsga": "nem",
+          "nyelvvizsga_típusa": ""
+        }
+      ],
+      "hobbi_szabadidő": [
+        "úszás",
+        "olvasás",
+        "síelés"
+      ],
+      "érdeklődési_kör": [
+        "szervezeti kultúra",
+        "fenntarthatóság",
+        "adatvezérelt döntéshozatal"
+      ],
+      "iparági_tapasztalatok": [
+        "technológia",
+        "telekommunikáció"
+      ],
+      "tanulmányok": [
+        {
+          "intézmény": "Debreceni Egyetem",
+          "képzés": "emberi erőforrások BSc",
+          "mettől": 2022,
+          "meddig": 2025
+        }
+      ],
+      "munkahelyek": [
+        {
+          "munkahely": "Minta Tanácsadó Kft.",
+          "pozíció": "junior tanácsadó",
+          "mettől": 2025,
+          "meddig": "jelenleg"
+        }
+      ],
+      "készségek_és_kompetenciák": [
+        {
+          "megnevezés": "üzleti elemzés",
+          "szint": 2
+        },
+        {
+          "megnevezés": "prezentációkészítés",
+          "szint": 1
+        },
+        {
+          "megnevezés": "adatelemzés",
+          "szint": 2
+        },
+        {
+          "megnevezés": "projektkoordináció",
+          "szint": 2
+        },
+        {
+          "megnevezés": "projektmenedzsment",
+          "szint": 1
+        },
+        {
+          "megnevezés": "workshop-facilitálás",
+          "szint": 1
+        }
+      ],
+      "eszközök": [
+        "Microsoft Excel",
+        "PowerPoint",
+        "Power BI",
+        "Miro"
+      ],
+      "szakmai_tapasztalatok": [
+        {
+          "projekt": "üzleti elemzési munkacsomag",
+          "szerep": "elemző",
+          "iparág": "technológia",
+          "év": 2025
+        },
+        {
+          "projekt": "vezetői döntés-előkészítő anyag",
+          "szerep": "elemző",
+          "iparág": "telekommunikáció",
+          "év": 2025
+        }
+      ],
+      "mentor_elérhető": "nem",
+      "mentorálás_gyakorisága": ""
+    },
+    {
+      "id": "P017",
+      "név": "Márton Róbert",
+      "pozíció": "junior tanácsadó",
+      "grade": "J2",
+      "cc": "CLS CC",
+      "nyelvtudás": [
+        {
+          "nyelv": "angol",
+          "szint": "B2",
+          "nyelvvizsga": "igen",
+          "nyelvvizsga_típusa": "Cambridge"
+        }
+      ],
+      "hobbi_szabadidő": [
+        "futás",
+        "olvasás",
+        "színház"
+      ],
+      "érdeklődési_kör": [
+        "digitális transzformáció",
+        "ügyfélélmény",
+        "fenntarthatóság"
+      ],
+      "iparági_tapasztalatok": [
+        "élettudományok",
+        "gyógyszeripar",
+        "pénzügyi szolgáltatások"
+      ],
+      "tanulmányok": [
+        {
+          "intézmény": "Óbudai Egyetem",
+          "képzés": "pénzügy és számvitel BSc",
+          "mettől": 2021,
+          "meddig": 2024
+        }
+      ],
+      "munkahelyek": [
+        {
+          "munkahely": "Minta Tanácsadó Kft.",
+          "pozíció": "junior tanácsadó",
+          "mettől": 2024,
+          "meddig": "jelenleg"
+        }
+      ],
+      "készségek_és_kompetenciák": [
+        {
+          "megnevezés": "folyamatfejlesztés",
+          "szint": 1
+        },
+        {
+          "megnevezés": "szabályozói megfelelés",
+          "szint": 1
+        },
+        {
+          "megnevezés": "ellátásilánc-menedzsment",
+          "szint": 2
+        },
+        {
+          "megnevezés": "minőségmenedzsment",
+          "szint": 2
+        },
+        {
+          "megnevezés": "projektmenedzsment",
+          "szint": 1
+        },
+        {
+          "megnevezés": "workshop-facilitálás",
+          "szint": 1
+        }
+      ],
+      "eszközök": [
+        "Microsoft Excel",
+        "Power BI",
+        "SAP S/4HANA",
+        "Jira"
+      ],
+      "szakmai_tapasztalatok": [
+        {
+          "projekt": "end-to-end folyamatfejlesztés",
+          "szerep": "elemző",
+          "iparág": "élettudományok",
+          "év": 2024
+        },
+        {
+          "projekt": "szabályozói megfelelési program",
+          "szerep": "elemző",
+          "iparág": "gyógyszeripar",
+          "év": 2025
+        }
+      ],
+      "mentor_elérhető": "nem",
+      "mentorálás_gyakorisága": ""
+    },
+    {
+      "id": "P018",
+      "név": "Orbán Sára",
+      "pozíció": "tanácsadó",
+      "grade": "T2",
+      "cc": "RCG CC",
+      "nyelvtudás": [
+        {
+          "nyelv": "angol",
+          "szint": "C1",
+          "nyelvvizsga": "nem",
+          "nyelvvizsga_típusa": ""
+        }
+      ],
+      "hobbi_szabadidő": [
+        "tenisz",
+        "főzés",
+        "kerékpározás"
+      ],
+      "érdeklődési_kör": [
+        "szervezeti kultúra",
+        "digitális transzformáció",
+        "mesterséges intelligencia"
+      ],
+      "iparági_tapasztalatok": [
+        "kiskereskedelem",
+        "fogyasztási cikkek",
+        "pénzügyi szolgáltatások"
+      ],
+      "tanulmányok": [
+        {
+          "intézmény": "Pécsi Tudományegyetem",
+          "képzés": "gazdálkodás és menedzsment BSc",
+          "mettől": 2018,
+          "meddig": 2021
+        },
+        {
+          "intézmény": "Budapesti Gazdasági Egyetem",
+          "képzés": "vezetés és szervezés MSc",
+          "mettől": 2021,
+          "meddig": 2023
+        }
+      ],
+      "munkahelyek": [
+        {
+          "munkahely": "Liget Kereskedelmi Zrt.",
+          "pozíció": "üzleti elemző",
+          "mettől": 2020,
+          "meddig": 2023
+        },
+        {
+          "munkahely": "Minta Tanácsadó Kft.",
+          "pozíció": "tanácsadó",
+          "mettől": 2023,
+          "meddig": "jelenleg"
+        }
+      ],
+      "készségek_és_kompetenciák": [
+        {
+          "megnevezés": "ügyfélélmény",
+          "szint": 4
+        },
+        {
+          "megnevezés": "folyamatfejlesztés",
+          "szint": 4
+        },
+        {
+          "megnevezés": "árazás",
+          "szint": 4
+        },
+        {
+          "megnevezés": "üzleti elemzés",
+          "szint": 4
+        },
+        {
+          "megnevezés": "projektmenedzsment",
+          "szint": 2
+        },
+        {
+          "megnevezés": "workshop-facilitálás",
+          "szint": 3
+        }
+      ],
+      "eszközök": [
+        "Microsoft Excel",
+        "Power BI",
+        "Tableau",
+        "SQL",
+        "Microsoft Project"
+      ],
+      "szakmai_tapasztalatok": [
+        {
+          "projekt": "ügyfélút újratervezése",
+          "szerep": "elemző",
+          "iparág": "kiskereskedelem",
+          "év": 2020
+        },
+        {
+          "projekt": "end-to-end folyamatfejlesztés",
+          "szerep": "munkacsomag-felelős",
+          "iparág": "fogyasztási cikkek",
+          "év": 2022
+        },
+        {
+          "projekt": "árazási modell kialakítása",
+          "szerep": "szakmai szakértő",
+          "iparág": "pénzügyi szolgáltatások",
+          "év": 2024
+        },
+        {
+          "projekt": "üzleti elemzési munkacsomag",
+          "szerep": "szakmai szakértő",
+          "iparág": "kiskereskedelem",
+          "év": 2025
+        }
+      ],
+      "mentor_elérhető": "igen",
+      "mentorálás_gyakorisága": "negyedévente"
+    },
+    {
+      "id": "P019",
+      "név": "Rácz Tamás",
+      "pozíció": "junior tanácsadó",
+      "grade": "J1",
+      "cc": "CO&FI CC",
+      "nyelvtudás": [
+        {
+          "nyelv": "angol",
+          "szint": "C1",
+          "nyelvvizsga": "nem",
+          "nyelvvizsga_típusa": ""
+        }
+      ],
+      "hobbi_szabadidő": [
+        "színház",
+        "futás",
+        "túrázás"
+      ],
+      "érdeklődési_kör": [
+        "szervezeti kultúra",
+        "adatvezérelt döntéshozatal",
+        "vezetésfejlesztés"
+      ],
+      "iparági_tapasztalatok": [
+        "közszféra",
+        "vegyipar"
+      ],
+      "tanulmányok": [
+        {
+          "intézmény": "Pécsi Tudományegyetem",
+          "képzés": "pénzügy és számvitel BSc",
+          "mettől": 2022,
+          "meddig": 2025
+        }
+      ],
+      "munkahelyek": [
+        {
+          "munkahely": "Minta Tanácsadó Kft.",
+          "pozíció": "junior tanácsadó",
+          "mettől": 2025,
+          "meddig": "jelenleg"
+        }
+      ],
+      "készségek_és_kompetenciák": [
+        {
+          "megnevezés": "kontrolling",
+          "szint": 2
+        },
+        {
+          "megnevezés": "pénzügyi modellezés",
+          "szint": 2
+        },
+        {
+          "megnevezés": "teljesítménymenedzsment",
+          "szint": 1
+        },
+        {
+          "megnevezés": "tervezés és előrejelzés",
+          "szint": 2
+        },
+        {
+          "megnevezés": "projektmenedzsment",
+          "szint": 1
+        },
+        {
+          "megnevezés": "workshop-facilitálás",
+          "szint": 1
+        }
+      ],
+      "eszközök": [
+        "Microsoft Excel",
+        "SAP Analytics Cloud",
+        "Power BI",
+        "SAP S/4HANA"
+      ],
+      "szakmai_tapasztalatok": [
+        {
+          "projekt": "kontrolling folyamat újratervezése",
+          "szerep": "elemző",
+          "iparág": "közszféra",
+          "év": 2025
+        },
+        {
+          "projekt": "üzleti és pénzügyi modell kialakítása",
+          "szerep": "elemző",
+          "iparág": "vegyipar",
+          "év": 2025
+        }
+      ],
+      "mentor_elérhető": "nem",
+      "mentorálás_gyakorisága": ""
+    },
+    {
+      "id": "P020",
+      "név": "Végh Viktória",
+      "pozíció": "tanácsadó",
+      "grade": "T1",
+      "cc": "CPM CC",
+      "nyelvtudás": [
+        {
+          "nyelv": "angol",
+          "szint": "B2",
+          "nyelvvizsga": "igen",
+          "nyelvvizsga_típusa": "IELTS"
+        }
+      ],
+      "hobbi_szabadidő": [
+        "kerékpározás",
+        "tenisz",
+        "utazás"
+      ],
+      "érdeklődési_kör": [
+        "innovációmenedzsment",
+        "fenntarthatóság",
+        "digitális transzformáció"
+      ],
+      "iparági_tapasztalatok": [
+        "energia és közművek",
+        "gyógyszeripar"
+      ],
+      "tanulmányok": [
+        {
+          "intézmény": "Szegedi Tudományegyetem",
+          "képzés": "nemzetközi gazdálkodás BSc",
+          "mettől": 2021,
+          "meddig": 2024
+        },
+        {
+          "intézmény": "Óbudai Egyetem",
+          "képzés": "nemzetközi gazdaság és gazdálkodás MSc",
+          "mettől": 2024,
+          "meddig": 2026
+        }
+      ],
+      "munkahelyek": [
+        {
+          "munkahely": "Duna Stratégia Kft.",
+          "pozíció": "üzleti elemző",
+          "mettől": 2023,
+          "meddig": 2024
+        },
+        {
+          "munkahely": "Minta Tanácsadó Kft.",
+          "pozíció": "tanácsadó",
+          "mettől": 2024,
+          "meddig": "jelenleg"
+        }
+      ],
+      "készségek_és_kompetenciák": [
+        {
+          "megnevezés": "teljesítménymenedzsment",
+          "szint": 3
+        },
+        {
+          "megnevezés": "tervezés és előrejelzés",
+          "szint": 3
+        },
+        {
+          "megnevezés": "projektmenedzsment",
+          "szint": 3
+        },
+        {
+          "megnevezés": "PMO",
+          "szint": 2
+        },
+        {
+          "megnevezés": "workshop-facilitálás",
+          "szint": 2
+        },
+        {
+          "megnevezés": "stakeholder-menedzsment",
+          "szint": 2
+        }
+      ],
+      "eszközök": [
+        "Microsoft Excel",
+        "PowerPoint",
+        "Microsoft Project",
+        "Jira",
+        "SAP Analytics Cloud"
+      ],
+      "szakmai_tapasztalatok": [
+        {
+          "projekt": "teljesítménymenedzsment rendszer megújítása",
+          "szerep": "elemző",
+          "iparág": "energia és közművek",
+          "év": 2023
+        },
+        {
+          "projekt": "tervezési és előrejelzési folyamat fejlesztése",
+          "szerep": "munkacsomag-felelős",
+          "iparág": "gyógyszeripar",
+          "év": 2024
+        },
+        {
+          "projekt": "nagyvállalati transzformáció projektvezetése",
+          "szerep": "munkacsomag-felelős",
+          "iparág": "energia és közművek",
+          "év": 2025
+        }
+      ],
+      "mentor_elérhető": "igen",
+      "mentorálás_gyakorisága": "kéthetente"
+    },
+    {
+      "id": "P021",
+      "név": "Gáspár Zalán",
+      "pozíció": "vezető tanácsadó",
+      "grade": "V3",
+      "cc": "FI CC",
+      "nyelvtudás": [
+        {
+          "nyelv": "angol",
+          "szint": "C2",
+          "nyelvvizsga": "igen",
+          "nyelvvizsga_típusa": "Cambridge"
+        }
+      ],
+      "hobbi_szabadidő": [
+        "fotózás",
+        "olvasás",
+        "színház"
+      ],
+      "érdeklődési_kör": [
+        "folyamatbányászat",
+        "automatizálás",
+        "vezetésfejlesztés"
+      ],
+      "iparági_tapasztalatok": [
+        "bank",
+        "pénzügyi szolgáltatások",
+        "gyógyszeripar"
+      ],
+      "tanulmányok": [
+        {
+          "intézmény": "Pécsi Tudományegyetem",
+          "képzés": "emberi erőforrások BSc",
+          "mettől": 2007,
+          "meddig": 2010
+        },
+        {
+          "intézmény": "Debreceni Egyetem",
+          "képzés": "vezetés és szervezés MSc",
+          "mettől": 2010,
+          "meddig": 2012
+        }
+      ],
+      "munkahelyek": [
+        {
+          "munkahely": "Pannon Bank Zrt.",
+          "pozíció": "üzleti elemző",
+          "mettől": 2010,
+          "meddig": 2014
+        },
+        {
+          "munkahely": "NovaFolyamat Zrt.",
+          "pozíció": "tanácsadó",
+          "mettől": 2014,
+          "meddig": 2018
+        },
+        {
+          "munkahely": "Duna Stratégia Kft.",
+          "pozíció": "projektmenedzser",
+          "mettől": 2018,
+          "meddig": 2022
+        },
+        {
+          "munkahely": "Minta Tanácsadó Kft.",
+          "pozíció": "vezető tanácsadó",
+          "mettől": 2022,
+          "meddig": "jelenleg"
+        }
+      ],
+      "készségek_és_kompetenciák": [
+        {
+          "megnevezés": "pénzügyi modellezés",
+          "szint": 4
+        },
+        {
+          "megnevezés": "kockázatkezelés",
+          "szint": 5
+        },
+        {
+          "megnevezés": "szabályozói megfelelés",
+          "szint": 5
+        },
+        {
+          "megnevezés": "üzleti elemzés",
+          "szint": 4
+        },
+        {
+          "megnevezés": "projektmenedzsment",
+          "szint": 4
+        },
+        {
+          "megnevezés": "workshop-facilitálás",
+          "szint": 4
+        }
+      ],
+      "eszközök": [
+        "Microsoft Excel",
+        "Power BI",
+        "SQL",
+        "SAP S/4HANA",
+        "Microsoft Project",
+        "Confluence"
+      ],
+      "szakmai_tapasztalatok": [
+        {
+          "projekt": "üzleti és pénzügyi modell kialakítása",
+          "szerep": "elemző",
+          "iparág": "bank",
+          "év": 2016
+        },
+        {
+          "projekt": "kockázatkezelés fejlesztési projekt",
+          "szerep": "munkacsomag-felelős",
+          "iparág": "pénzügyi szolgáltatások",
+          "év": 2018
+        },
+        {
+          "projekt": "szabályozói megfelelési program",
+          "szerep": "szakmai szakértő",
+          "iparág": "gyógyszeripar",
+          "év": 2020
+        },
+        {
+          "projekt": "üzleti elemzési munkacsomag",
+          "szerep": "projektvezető",
+          "iparág": "bank",
+          "év": 2022
+        },
+        {
+          "projekt": "nagyvállalati transzformáció projektvezetése",
+          "szerep": "projektvezető",
+          "iparág": "pénzügyi szolgáltatások",
+          "év": 2024
+        }
+      ],
+      "mentor_elérhető": "igen",
+      "mentorálás_gyakorisága": "hetente"
+    },
+    {
+      "id": "P022",
+      "név": "Kertész Adél",
+      "pozíció": "Partner",
+      "grade": "PA",
+      "cc": "FI CC",
+      "nyelvtudás": [
+        {
+          "nyelv": "angol",
+          "szint": "C2",
+          "nyelvvizsga": "nem",
+          "nyelvvizsga_típusa": ""
+        }
+      ],
+      "hobbi_szabadidő": [
+        "főzés",
+        "kertészkedés",
+        "tenisz"
+      ],
+      "érdeklődési_kör": [
+        "szervezeti kultúra",
+        "innovációmenedzsment",
+        "ügyfélélmény"
+      ],
+      "iparági_tapasztalatok": [
+        "pénzügyi szolgáltatások",
+        "biztosítás",
+        "feldolgozóipar"
+      ],
+      "tanulmányok": [
+        {
+          "intézmény": "Budapesti Corvinus Egyetem",
+          "képzés": "gazdálkodás és menedzsment BSc",
+          "mettől": 2000,
+          "meddig": 2003
+        },
+        {
+          "intézmény": "Pécsi Tudományegyetem",
+          "képzés": "vezetés és szervezés MSc",
+          "mettől": 2003,
+          "meddig": 2005
+        }
+      ],
+      "munkahelyek": [
+        {
+          "munkahely": "Duna Pénzügyi Zrt.",
+          "pozíció": "tanácsadó",
+          "mettől": 2002,
+          "meddig": 2008
+        },
+        {
+          "munkahely": "Duna Stratégia Kft.",
+          "pozíció": "projektvezető",
+          "mettől": 2008,
+          "meddig": 2014
+        },
+        {
+          "munkahely": "NovaFolyamat Zrt.",
+          "pozíció": "üzletágvezető",
+          "mettől": 2014,
+          "meddig": 2020
+        },
+        {
+          "munkahely": "Minta Tanácsadó Kft.",
+          "pozíció": "Partner",
+          "mettől": 2020,
+          "meddig": "jelenleg"
+        }
+      ],
+      "készségek_és_kompetenciák": [
+        {
+          "megnevezés": "pénzügyi modellezés",
+          "szint": 5
+        },
+        {
+          "megnevezés": "kockázatkezelés",
+          "szint": 5
+        },
+        {
+          "megnevezés": "szabályozói megfelelés",
+          "szint": 5
+        },
+        {
+          "megnevezés": "üzleti elemzés",
+          "szint": 5
+        },
+        {
+          "megnevezés": "projektmenedzsment",
+          "szint": 3
+        },
+        {
+          "megnevezés": "workshop-facilitálás",
+          "szint": 3
+        }
+      ],
+      "eszközök": [
+        "Microsoft Excel",
+        "Power BI",
+        "SQL",
+        "SAP S/4HANA",
+        "Microsoft Project",
+        "Confluence"
+      ],
+      "szakmai_tapasztalatok": [
+        {
+          "projekt": "üzleti és pénzügyi modell kialakítása",
+          "szerep": "elemző",
+          "iparág": "pénzügyi szolgáltatások",
+          "év": 2016
+        },
+        {
+          "projekt": "kockázatkezelés fejlesztési projekt",
+          "szerep": "munkacsomag-felelős",
+          "iparág": "biztosítás",
+          "év": 2018
+        },
+        {
+          "projekt": "szabályozói megfelelési program",
+          "szerep": "szakmai szakértő",
+          "iparág": "feldolgozóipar",
+          "év": 2020
+        },
+        {
+          "projekt": "üzleti elemzési munkacsomag",
+          "szerep": "projektvezető",
+          "iparág": "pénzügyi szolgáltatások",
+          "év": 2022
+        },
+        {
+          "projekt": "nagyvállalati transzformáció projektvezetése",
+          "szerep": "projektvezető",
+          "iparág": "biztosítás",
+          "év": 2024
+        }
+      ],
+      "mentor_elérhető": "igen",
+      "mentorálás_gyakorisága": "negyedévente"
+    },
+    {
+      "id": "P023",
+      "név": "Lukácsi Bence",
+      "pozíció": "tanácsadó",
+      "grade": "T2",
+      "cc": "O&O CC",
+      "nyelvtudás": [
+        {
+          "nyelv": "angol",
+          "szint": "B2",
+          "nyelvvizsga": "igen",
+          "nyelvvizsga_típusa": "államilag elismert"
+        }
+      ],
+      "hobbi_szabadidő": [
+        "kerékpározás",
+        "zene",
+        "futás"
+      ],
+      "érdeklődési_kör": [
+        "folyamatbányászat",
+        "ügyfélélmény",
+        "vezetésfejlesztés"
+      ],
+      "iparági_tapasztalatok": [
+        "gyógyszeripar",
+        "energia és közművek",
+        "logisztika"
+      ],
+      "tanulmányok": [
+        {
+          "intézmény": "Óbudai Egyetem",
+          "képzés": "pénzügy és számvitel BSc",
+          "mettől": 2017,
+          "meddig": 2020
+        },
+        {
+          "intézmény": "Budapesti Gazdasági Egyetem",
+          "képzés": "pénzügy MSc",
+          "mettől": 2020,
+          "meddig": 2022
+        }
+      ],
+      "munkahelyek": [
+        {
+          "munkahely": "Duna Stratégia Kft.",
+          "pozíció": "üzleti elemző",
+          "mettől": 2020,
+          "meddig": 2023
+        },
+        {
+          "munkahely": "Minta Tanácsadó Kft.",
+          "pozíció": "tanácsadó",
+          "mettől": 2023,
+          "meddig": "jelenleg"
+        }
+      ],
+      "készségek_és_kompetenciák": [
+        {
+          "megnevezés": "operációs modell",
+          "szint": 4
+        },
+        {
+          "megnevezés": "folyamatfejlesztés",
+          "szint": 4
+        },
+        {
+          "megnevezés": "szervezetfejlesztés",
+          "szint": 3
+        },
+        {
+          "megnevezés": "változásmenedzsment",
+          "szint": 4
+        },
+        {
+          "megnevezés": "projektmenedzsment",
+          "szint": 3
+        },
+        {
+          "megnevezés": "workshop-facilitálás",
+          "szint": 2
+        }
+      ],
+      "eszközök": [
+        "Microsoft Excel",
+        "Miro",
+        "Visio",
+        "Celonis",
+        "Microsoft Project"
+      ],
+      "szakmai_tapasztalatok": [
+        {
+          "projekt": "célműködési modell kialakítása",
+          "szerep": "elemző",
+          "iparág": "gyógyszeripar",
+          "év": 2020
+        },
+        {
+          "projekt": "end-to-end folyamatfejlesztés",
+          "szerep": "munkacsomag-felelős",
+          "iparág": "energia és közművek",
+          "év": 2022
+        },
+        {
+          "projekt": "szervezeti diagnózis és fejlesztés",
+          "szerep": "szakmai szakértő",
+          "iparág": "logisztika",
+          "év": 2024
+        },
+        {
+          "projekt": "transzformáció változáskezelése",
+          "szerep": "szakmai szakértő",
+          "iparág": "gyógyszeripar",
+          "év": 2025
+        }
+      ],
+      "mentor_elérhető": "nem",
+      "mentorálás_gyakorisága": ""
+    },
+    {
+      "id": "P024",
+      "név": "Molnári Dorina",
+      "pozíció": "junior tanácsadó",
+      "grade": "J2",
+      "cc": "ACE CC",
+      "nyelvtudás": [
+        {
+          "nyelv": "angol",
+          "szint": "B2",
+          "nyelvvizsga": "nem",
+          "nyelvvizsga_típusa": ""
+        }
+      ],
+      "hobbi_szabadidő": [
+        "futás",
+        "kerékpározás",
+        "utazás"
+      ],
+      "érdeklődési_kör": [
+        "mesterséges intelligencia",
+        "vezetésfejlesztés",
+        "fenntarthatóság"
+      ],
+      "iparági_tapasztalatok": [
+        "biztosítás",
+        "technológia"
+      ],
+      "tanulmányok": [
+        {
+          "intézmény": "Szegedi Tudományegyetem",
+          "képzés": "nemzetközi gazdálkodás BSc",
+          "mettől": 2022,
+          "meddig": 2025
+        }
+      ],
+      "munkahelyek": [
+        {
+          "munkahely": "Minta Tanácsadó Kft.",
+          "pozíció": "junior tanácsadó",
+          "mettől": 2025,
+          "meddig": "jelenleg"
+        }
+      ],
+      "készségek_és_kompetenciák": [
+        {
+          "megnevezés": "adatelemzés",
+          "szint": 1
+        },
+        {
+          "megnevezés": "adatmodellezés",
+          "szint": 2
+        },
+        {
+          "megnevezés": "adatvizualizáció",
+          "szint": 1
+        },
+        {
+          "megnevezés": "mesterséges intelligencia",
+          "szint": 1
+        },
+        {
+          "megnevezés": "projektmenedzsment",
+          "szint": 1
+        },
+        {
+          "megnevezés": "workshop-facilitálás",
+          "szint": 1
+        }
+      ],
+      "eszközök": [
+        "Python",
+        "SQL",
+        "Power BI",
+        "Snowflake",
+        "Alteryx"
+      ],
+      "szakmai_tapasztalatok": [
+        {
+          "projekt": "prediktív elemzési pilot",
+          "szerep": "elemző",
+          "iparág": "biztosítás",
+          "év": 2025
+        },
+        {
+          "projekt": "vállalati adatmodell kialakítása",
+          "szerep": "elemző",
+          "iparág": "technológia",
+          "év": 2025
+        }
+      ],
+      "mentor_elérhető": "nem",
+      "mentorálás_gyakorisága": ""
+    },
+    {
+      "id": "P025",
+      "név": "Orosz Erik",
+      "pozíció": "junior tanácsadó",
+      "grade": "J1",
+      "cc": "PS&HC CC",
+      "nyelvtudás": [
+        {
+          "nyelv": "angol",
+          "szint": "C1",
+          "nyelvvizsga": "igen",
+          "nyelvvizsga_típusa": "államilag elismert"
+        }
+      ],
+      "hobbi_szabadidő": [
+        "tenisz",
+        "társasjátékok",
+        "jóga"
+      ],
+      "érdeklődési_kör": [
+        "innovációmenedzsment",
+        "vezetésfejlesztés",
+        "digitális transzformáció"
+      ],
+      "iparági_tapasztalatok": [
+        "közszféra",
+        "egészségügy",
+        "feldolgozóipar"
+      ],
+      "tanulmányok": [
+        {
+          "intézmény": "Óbudai Egyetem",
+          "képzés": "emberi erőforrások BSc",
+          "mettől": 2022,
+          "meddig": 2025
+        }
+      ],
+      "munkahelyek": [
+        {
+          "munkahely": "Minta Tanácsadó Kft.",
+          "pozíció": "junior tanácsadó",
+          "mettől": 2026,
+          "meddig": "jelenleg"
+        }
+      ],
+      "készségek_és_kompetenciák": [
+        {
+          "megnevezés": "szervezetfejlesztés",
+          "szint": 2
+        },
+        {
+          "megnevezés": "folyamatfejlesztés",
+          "szint": 1
+        },
+        {
+          "megnevezés": "változásmenedzsment",
+          "szint": 2
+        },
+        {
+          "megnevezés": "stakeholder-menedzsment",
+          "szint": 2
+        },
+        {
+          "megnevezés": "projektmenedzsment",
+          "szint": 1
+        },
+        {
+          "megnevezés": "workshop-facilitálás",
+          "szint": 1
+        }
+      ],
+      "eszközök": [
+        "Microsoft Excel",
+        "PowerPoint",
+        "Miro",
+        "Power BI"
+      ],
+      "szakmai_tapasztalatok": [
+        {
+          "projekt": "szervezeti diagnózis és fejlesztés",
+          "szerep": "elemző",
+          "iparág": "közszféra",
+          "év": 2026
+        },
+        {
+          "projekt": "end-to-end folyamatfejlesztés",
+          "szerep": "elemző",
+          "iparág": "egészségügy",
+          "év": 2025
+        }
+      ],
+      "mentor_elérhető": "nem",
+      "mentorálás_gyakorisága": ""
+    },
+    {
+      "id": "P026",
+      "név": "Péterfi Fanni",
+      "pozíció": "tanácsadó",
+      "grade": "T2",
+      "cc": "DT CC",
+      "nyelvtudás": [
+        {
+          "nyelv": "angol",
+          "szint": "C2",
+          "nyelvvizsga": "nem",
+          "nyelvvizsga_típusa": ""
+        }
+      ],
+      "hobbi_szabadidő": [
+        "színház",
+        "társasjátékok",
+        "síelés"
+      ],
+      "érdeklődési_kör": [
+        "innovációmenedzsment",
+        "automatizálás",
+        "vezetésfejlesztés"
+      ],
+      "iparági_tapasztalatok": [
+        "gyógyszeripar",
+        "autóipar",
+        "logisztika"
+      ],
+      "tanulmányok": [
+        {
+          "intézmény": "Debreceni Egyetem",
+          "képzés": "gazdaságinformatikus BSc",
+          "mettől": 2018,
+          "meddig": 2021
+        },
+        {
+          "intézmény": "Budapesti Gazdasági Egyetem",
+          "képzés": "gazdaságinformatikus MSc",
+          "mettől": 2021,
+          "meddig": 2023
+        }
+      ],
+      "munkahelyek": [
+        {
+          "munkahely": "Duna Stratégia Kft.",
+          "pozíció": "üzleti elemző",
+          "mettől": 2020,
+          "meddig": 2023
+        },
+        {
+          "munkahely": "Minta Tanácsadó Kft.",
+          "pozíció": "tanácsadó",
+          "mettől": 2023,
+          "meddig": "jelenleg"
+        }
+      ],
+      "készségek_és_kompetenciák": [
+        {
+          "megnevezés": "digitális transzformáció",
+          "szint": 4
+        },
+        {
+          "megnevezés": "IT-architektúra",
+          "szint": 3
+        },
+        {
+          "megnevezés": "automatizálás",
+          "szint": 4
+        },
+        {
+          "megnevezés": "követelménykezelés",
+          "szint": 4
+        },
+        {
+          "megnevezés": "projektmenedzsment",
+          "szint": 2
+        },
+        {
+          "megnevezés": "workshop-facilitálás",
+          "szint": 2
+        }
+      ],
+      "eszközök": [
+        "Azure DevOps",
+        "Jira",
+        "Confluence",
+        "Power Automate",
+        "Power Apps",
+        "Microsoft Project"
+      ],
+      "szakmai_tapasztalatok": [
+        {
+          "projekt": "digitális transzformációs program",
+          "szerep": "elemző",
+          "iparág": "gyógyszeripar",
+          "év": 2020
+        },
+        {
+          "projekt": "IT-célarchitektúra kialakítása",
+          "szerep": "munkacsomag-felelős",
+          "iparág": "autóipar",
+          "év": 2022
+        },
+        {
+          "projekt": "folyamatautomatizálási program",
+          "szerep": "szakmai szakértő",
+          "iparág": "logisztika",
+          "év": 2024
+        },
+        {
+          "projekt": "üzleti követelmények kialakítása",
+          "szerep": "szakmai szakértő",
+          "iparág": "gyógyszeripar",
+          "év": 2025
+        }
+      ],
+      "mentor_elérhető": "igen",
+      "mentorálás_gyakorisága": "hetente"
+    },
+    {
+      "id": "P027",
+      "név": "Szilágyi Gábor",
+      "pozíció": "tanácsadó",
+      "grade": "T3",
+      "cc": "EE&T CC",
+      "nyelvtudás": [
+        {
+          "nyelv": "angol",
+          "szint": "B2",
+          "nyelvvizsga": "igen",
+          "nyelvvizsga_típusa": "IELTS"
+        }
+      ],
+      "hobbi_szabadidő": [
+        "vitorlázás",
+        "utazás",
+        "főzés"
+      ],
+      "érdeklődési_kör": [
+        "automatizálás",
+        "innovációmenedzsment",
+        "mesterséges intelligencia"
+      ],
+      "iparági_tapasztalatok": [
+        "telekommunikáció",
+        "energia és közművek",
+        "vegyipar"
+      ],
+      "tanulmányok": [
+        {
+          "intézmény": "Budapesti Műszaki és Gazdaságtudományi Egyetem",
+          "képzés": "nemzetközi gazdálkodás BSc",
+          "mettől": 2018,
+          "meddig": 2021
+        },
+        {
+          "intézmény": "Budapesti Műszaki és Gazdaságtudományi Egyetem",
+          "képzés": "nemzetközi gazdaság és gazdálkodás MSc",
+          "mettől": 2021,
+          "meddig": 2023
+        }
+      ],
+      "munkahelyek": [
+        {
+          "munkahely": "Pannon Telekom Zrt.",
+          "pozíció": "üzleti elemző",
+          "mettől": 2020,
+          "meddig": 2023
+        },
+        {
+          "munkahely": "Minta Tanácsadó Kft.",
+          "pozíció": "tanácsadó",
+          "mettől": 2023,
+          "meddig": "jelenleg"
+        }
+      ],
+      "készségek_és_kompetenciák": [
+        {
+          "megnevezés": "fenntarthatóság",
+          "szint": 3
+        },
+        {
+          "megnevezés": "energiaipari működés",
+          "szint": 4
+        },
+        {
+          "megnevezés": "szabályozói megfelelés",
+          "szint": 3
+        },
+        {
+          "megnevezés": "stratégiaalkotás",
+          "szint": 3
+        },
+        {
+          "megnevezés": "projektmenedzsment",
+          "szint": 3
+        },
+        {
+          "megnevezés": "workshop-facilitálás",
+          "szint": 2
+        }
+      ],
+      "eszközök": [
+        "Microsoft Excel",
+        "Power BI",
+        "SAP S/4HANA",
+        "Tableau",
+        "Microsoft Project"
+      ],
+      "szakmai_tapasztalatok": [
+        {
+          "projekt": "fenntarthatósági stratégia kialakítása",
+          "szerep": "elemző",
+          "iparág": "telekommunikáció",
+          "év": 2020
+        },
+        {
+          "projekt": "energiapiaci működés fejlesztése",
+          "szerep": "munkacsomag-felelős",
+          "iparág": "energia és közművek",
+          "év": 2022
+        },
+        {
+          "projekt": "szabályozói megfelelési program",
+          "szerep": "szakmai szakértő",
+          "iparág": "vegyipar",
+          "év": 2024
+        },
+        {
+          "projekt": "vállalati stratégia megújítása",
+          "szerep": "szakmai szakértő",
+          "iparág": "telekommunikáció",
+          "év": 2025
+        }
+      ],
+      "mentor_elérhető": "igen",
+      "mentorálás_gyakorisága": "negyedévente"
+    },
+    {
+      "id": "P028",
+      "név": "Tóthfalvi Helga",
+      "pozíció": "junior tanácsadó",
+      "grade": "J2",
+      "cc": "IGHT&AUT CC",
+      "nyelvtudás": [
+        {
+          "nyelv": "angol",
+          "szint": "C2",
+          "nyelvvizsga": "nem",
+          "nyelvvizsga_típusa": ""
+        }
+      ],
+      "hobbi_szabadidő": [
+        "úszás",
+        "túrázás",
+        "főzés"
+      ],
+      "érdeklődési_kör": [
+        "szervezeti kultúra",
+        "fenntarthatóság",
+        "vezetésfejlesztés"
+      ],
+      "iparági_tapasztalatok": [
+        "autóipar",
+        "technológia",
+        "kiskereskedelem"
+      ],
+      "tanulmányok": [
+        {
+          "intézmény": "Budapesti Gazdasági Egyetem",
+          "képzés": "gazdaságinformatikus BSc",
+          "mettől": 2021,
+          "meddig": 2024
+        }
+      ],
+      "munkahelyek": [
+        {
+          "munkahely": "Minta Tanácsadó Kft.",
+          "pozíció": "junior tanácsadó",
+          "mettől": 2024,
+          "meddig": "jelenleg"
+        }
+      ],
+      "készségek_és_kompetenciák": [
+        {
+          "megnevezés": "ellátásilánc-menedzsment",
+          "szint": 2
+        },
+        {
+          "megnevezés": "folyamatfejlesztés",
+          "szint": 2
+        },
+        {
+          "megnevezés": "termelésoptimalizálás",
+          "szint": 1
+        },
+        {
+          "megnevezés": "adatvizualizáció",
+          "szint": 2
+        },
+        {
+          "megnevezés": "projektmenedzsment",
+          "szint": 1
+        },
+        {
+          "megnevezés": "workshop-facilitálás",
+          "szint": 1
+        }
+      ],
+      "eszközök": [
+        "SAP S/4HANA",
+        "Power BI",
+        "Celonis",
+        "Microsoft Excel"
+      ],
+      "szakmai_tapasztalatok": [
+        {
+          "projekt": "ellátási lánc optimalizálása",
+          "szerep": "elemző",
+          "iparág": "autóipar",
+          "év": 2024
+        },
+        {
+          "projekt": "end-to-end folyamatfejlesztés",
+          "szerep": "elemző",
+          "iparág": "technológia",
+          "év": 2025
+        }
+      ],
+      "mentor_elérhető": "nem",
+      "mentorálás_gyakorisága": ""
+    },
+    {
+      "id": "P029",
+      "név": "Vadász Imre",
+      "pozíció": "vezető tanácsadó",
+      "grade": "V1",
+      "cc": "SI&S CC",
+      "nyelvtudás": [
+        {
+          "nyelv": "angol",
+          "szint": "B2",
+          "nyelvvizsga": "igen",
+          "nyelvvizsga_típusa": "IELTS"
+        }
+      ],
+      "hobbi_szabadidő": [
+        "önkéntesség",
+        "jóga",
+        "főzés"
+      ],
+      "érdeklődési_kör": [
+        "digitális transzformáció",
+        "adatvezérelt döntéshozatal",
+        "innovációmenedzsment"
+      ],
+      "iparági_tapasztalatok": [
+        "kiskereskedelem",
+        "vegyipar",
+        "energia és közművek"
+      ],
+      "tanulmányok": [
+        {
+          "intézmény": "Szegedi Tudományegyetem",
+          "képzés": "nemzetközi gazdálkodás BSc",
+          "mettől": 2015,
+          "meddig": 2018
+        },
+        {
+          "intézmény": "Budapesti Műszaki és Gazdaságtudományi Egyetem",
+          "képzés": "nemzetközi gazdaság és gazdálkodás MSc",
+          "mettől": 2018,
+          "meddig": 2020
+        }
+      ],
+      "munkahelyek": [
+        {
+          "munkahely": "Duna Stratégia Kft.",
+          "pozíció": "üzleti elemző",
+          "mettől": 2018,
+          "meddig": 2020
+        },
+        {
+          "munkahely": "Duna Stratégia Kft.",
+          "pozíció": "tanácsadó",
+          "mettől": 2020,
+          "meddig": 2023
+        },
+        {
+          "munkahely": "Minta Tanácsadó Kft.",
+          "pozíció": "vezető tanácsadó",
+          "mettől": 2023,
+          "meddig": "jelenleg"
+        }
+      ],
+      "készségek_és_kompetenciák": [
+        {
+          "megnevezés": "stratégiaalkotás",
+          "szint": 3
+        },
+        {
+          "megnevezés": "innovációmenedzsment",
+          "szint": 4
+        },
+        {
+          "megnevezés": "értékesítésfejlesztés",
+          "szint": 4
+        },
+        {
+          "megnevezés": "stakeholder-menedzsment",
+          "szint": 3
+        },
+        {
+          "megnevezés": "projektmenedzsment",
+          "szint": 3
+        },
+        {
+          "megnevezés": "workshop-facilitálás",
+          "szint": 2
+        }
+      ],
+      "eszközök": [
+        "PowerPoint",
+        "Microsoft Excel",
+        "Miro",
+        "Figma",
+        "Microsoft Project"
+      ],
+      "szakmai_tapasztalatok": [
+        {
+          "projekt": "vállalati stratégia megújítása",
+          "szerep": "elemző",
+          "iparág": "kiskereskedelem",
+          "év": 2018
+        },
+        {
+          "projekt": "innovációs portfólió kialakítása",
+          "szerep": "munkacsomag-felelős",
+          "iparág": "vegyipar",
+          "év": 2020
+        },
+        {
+          "projekt": "értékesítési működés fejlesztése",
+          "szerep": "szakmai szakértő",
+          "iparág": "energia és közművek",
+          "év": 2022
+        },
+        {
+          "projekt": "érintetti együttműködés fejlesztése",
+          "szerep": "szakmai szakértő",
+          "iparág": "kiskereskedelem",
+          "év": 2024
+        }
+      ],
+      "mentor_elérhető": "igen",
+      "mentorálás_gyakorisága": "negyedévente"
+    },
+    {
+      "id": "P030",
+      "név": "Zentai Júlia",
+      "pozíció": "tanácsadó",
+      "grade": "T1",
+      "cc": "BI CC",
+      "nyelvtudás": [
+        {
+          "nyelv": "angol",
+          "szint": "B2",
+          "nyelvvizsga": "igen",
+          "nyelvvizsga_típusa": "Cambridge"
+        }
+      ],
+      "hobbi_szabadidő": [
+        "úszás",
+        "túrázás",
+        "zene"
+      ],
+      "érdeklődési_kör": [
+        "ügyfélélmény",
+        "mesterséges intelligencia",
+        "fenntarthatóság"
+      ],
+      "iparági_tapasztalatok": [
+        "telekommunikáció",
+        "biztosítás"
+      ],
+      "tanulmányok": [
+        {
+          "intézmény": "Eötvös Loránd Tudományegyetem",
+          "képzés": "emberi erőforrások BSc",
+          "mettől": 2020,
+          "meddig": 2023
+        },
+        {
+          "intézmény": "Eötvös Loránd Tudományegyetem",
+          "képzés": "vezetés és szervezés MSc",
+          "mettől": 2023,
+          "meddig": 2025
+        }
+      ],
+      "munkahelyek": [
+        {
+          "munkahely": "Kék Híd Tanácsadó Kft.",
+          "pozíció": "üzleti elemző",
+          "mettől": 2022,
+          "meddig": 2024
+        },
+        {
+          "munkahely": "Minta Tanácsadó Kft.",
+          "pozíció": "tanácsadó",
+          "mettől": 2024,
+          "meddig": "jelenleg"
+        }
+      ],
+      "készségek_és_kompetenciák": [
+        {
+          "megnevezés": "adatvizualizáció",
+          "szint": 3
+        },
+        {
+          "megnevezés": "adatmodellezés",
+          "szint": 2
+        },
+        {
+          "megnevezés": "vezetői riporting",
+          "szint": 3
+        },
+        {
+          "megnevezés": "üzleti elemzés",
+          "szint": 2
+        },
+        {
+          "megnevezés": "projektmenedzsment",
+          "szint": 1
+        },
+        {
+          "megnevezés": "workshop-facilitálás",
+          "szint": 2
+        }
+      ],
+      "eszközök": [
+        "Power BI",
+        "SQL",
+        "Microsoft Excel",
+        "Tableau",
+        "Snowflake"
+      ],
+      "szakmai_tapasztalatok": [
+        {
+          "projekt": "vezetői riporting bevezetése",
+          "szerep": "elemző",
+          "iparág": "telekommunikáció",
+          "év": 2022
+        },
+        {
+          "projekt": "vállalati adatmodell kialakítása",
+          "szerep": "munkacsomag-felelős",
+          "iparág": "biztosítás",
+          "év": 2024
+        },
+        {
+          "projekt": "vezetői riporting rendszer kialakítása",
+          "szerep": "munkacsomag-felelős",
+          "iparág": "telekommunikáció",
+          "év": 2025
+        }
+      ],
+      "mentor_elérhető": "nem",
+      "mentorálás_gyakorisága": ""
+    },
+    {
+      "id": "P031",
+      "név": "Árvai Kornél",
+      "pozíció": "tanácsadó",
+      "grade": "T2",
+      "cc": "CLS CC",
+      "nyelvtudás": [
+        {
+          "nyelv": "angol",
+          "szint": "B2",
+          "nyelvvizsga": "igen",
+          "nyelvvizsga_típusa": "Cambridge"
+        }
+      ],
+      "hobbi_szabadidő": [
+        "színház",
+        "tenisz",
+        "úszás"
+      ],
+      "érdeklődési_kör": [
+        "automatizálás",
+        "mesterséges intelligencia",
+        "digitális transzformáció"
+      ],
+      "iparági_tapasztalatok": [
+        "élettudományok",
+        "vegyipar",
+        "kiskereskedelem"
+      ],
+      "tanulmányok": [
+        {
+          "intézmény": "Eötvös Loránd Tudományegyetem",
+          "képzés": "gazdaságinformatikus BSc",
+          "mettől": 2019,
+          "meddig": 2022
+        }
+      ],
+      "munkahelyek": [
+        {
+          "munkahely": "Nova Iparági Szolgáltató Zrt.",
+          "pozíció": "üzleti elemző",
+          "mettől": 2021,
+          "meddig": 2023
+        },
+        {
+          "munkahely": "Minta Tanácsadó Kft.",
+          "pozíció": "tanácsadó",
+          "mettől": 2023,
+          "meddig": "jelenleg"
+        }
+      ],
+      "készségek_és_kompetenciák": [
+        {
+          "megnevezés": "folyamatfejlesztés",
+          "szint": 3
+        },
+        {
+          "megnevezés": "szabályozói megfelelés",
+          "szint": 3
+        },
+        {
+          "megnevezés": "ellátásilánc-menedzsment",
+          "szint": 3
+        },
+        {
+          "megnevezés": "minőségmenedzsment",
+          "szint": 3
+        },
+        {
+          "megnevezés": "projektmenedzsment",
+          "szint": 2
+        },
+        {
+          "megnevezés": "workshop-facilitálás",
+          "szint": 1
+        }
+      ],
+      "eszközök": [
+        "Microsoft Excel",
+        "Power BI",
+        "SAP S/4HANA",
+        "Jira"
+      ],
+      "szakmai_tapasztalatok": [
+        {
+          "projekt": "end-to-end folyamatfejlesztés",
+          "szerep": "elemző",
+          "iparág": "élettudományok",
+          "év": 2021
+        },
+        {
+          "projekt": "szabályozói megfelelési program",
+          "szerep": "munkacsomag-felelős",
+          "iparág": "vegyipar",
+          "év": 2022
+        },
+        {
+          "projekt": "ellátási lánc optimalizálása",
+          "szerep": "munkacsomag-felelős",
+          "iparág": "kiskereskedelem",
+          "év": 2024
+        }
+      ],
+      "mentor_elérhető": "nem",
+      "mentorálás_gyakorisága": ""
+    },
+    {
+      "id": "P032",
+      "név": "Csiszár Luca",
+      "pozíció": "tanácsadó",
+      "grade": "T3",
+      "cc": "RCG CC",
+      "nyelvtudás": [
+        {
+          "nyelv": "angol",
+          "szint": "B2",
+          "nyelvvizsga": "igen",
+          "nyelvvizsga_típusa": "Cambridge"
+        }
+      ],
+      "hobbi_szabadidő": [
+        "olvasás",
+        "önkéntesség",
+        "jóga"
+      ],
+      "érdeklődési_kör": [
+        "automatizálás",
+        "ügyfélélmény",
+        "innovációmenedzsment"
+      ],
+      "iparági_tapasztalatok": [
+        "fogyasztási cikkek",
+        "kiskereskedelem",
+        "logisztika"
+      ],
+      "tanulmányok": [
+        {
+          "intézmény": "Budapesti Műszaki és Gazdaságtudományi Egyetem",
+          "képzés": "mérnökinformatikus BSc",
+          "mettől": 2016,
+          "meddig": 2019
+        },
+        {
+          "intézmény": "Budapesti Műszaki és Gazdaságtudományi Egyetem",
+          "képzés": "adattudomány MSc",
+          "mettől": 2019,
+          "meddig": 2021
+        }
+      ],
+      "munkahelyek": [
+        {
+          "munkahely": "Nova Fogyasztási Cikkek Kft.",
+          "pozíció": "üzleti elemző",
+          "mettől": 2018,
+          "meddig": 2020
+        },
+        {
+          "munkahely": "Kék Híd Tanácsadó Kft.",
+          "pozíció": "projektkoordinátor",
+          "mettől": 2020,
+          "meddig": 2023
+        },
+        {
+          "munkahely": "Minta Tanácsadó Kft.",
+          "pozíció": "tanácsadó",
+          "mettől": 2023,
+          "meddig": "jelenleg"
+        }
+      ],
+      "készségek_és_kompetenciák": [
+        {
+          "megnevezés": "ügyfélélmény",
+          "szint": 3
+        },
+        {
+          "megnevezés": "folyamatfejlesztés",
+          "szint": 4
+        },
+        {
+          "megnevezés": "árazás",
+          "szint": 4
+        },
+        {
+          "megnevezés": "üzleti elemzés",
+          "szint": 3
+        },
+        {
+          "megnevezés": "projektmenedzsment",
+          "szint": 2
+        },
+        {
+          "megnevezés": "workshop-facilitálás",
+          "szint": 3
+        }
+      ],
+      "eszközök": [
+        "Microsoft Excel",
+        "Power BI",
+        "Tableau",
+        "SQL",
+        "Microsoft Project"
+      ],
+      "szakmai_tapasztalatok": [
+        {
+          "projekt": "ügyfélút újratervezése",
+          "szerep": "elemző",
+          "iparág": "fogyasztási cikkek",
+          "év": 2018
+        },
+        {
+          "projekt": "end-to-end folyamatfejlesztés",
+          "szerep": "munkacsomag-felelős",
+          "iparág": "kiskereskedelem",
+          "év": 2020
+        },
+        {
+          "projekt": "árazási modell kialakítása",
+          "szerep": "szakmai szakértő",
+          "iparág": "logisztika",
+          "év": 2022
+        },
+        {
+          "projekt": "üzleti elemzési munkacsomag",
+          "szerep": "szakmai szakértő",
+          "iparág": "fogyasztási cikkek",
+          "év": 2024
+        }
+      ],
+      "mentor_elérhető": "nem",
+      "mentorálás_gyakorisága": ""
+    },
+    {
+      "id": "P033",
+      "név": "Dénes Máté",
+      "pozíció": "tanácsadó",
+      "grade": "T1",
+      "cc": "CO&FI CC",
+      "nyelvtudás": [
+        {
+          "nyelv": "angol",
+          "szint": "B2",
+          "nyelvvizsga": "igen",
+          "nyelvvizsga_típusa": "Cambridge"
+        }
+      ],
+      "hobbi_szabadidő": [
+        "főzés",
+        "túrázás",
+        "kertészkedés"
+      ],
+      "érdeklődési_kör": [
+        "ügyfélélmény",
+        "mesterséges intelligencia",
+        "szervezeti kultúra"
+      ],
+      "iparági_tapasztalatok": [
+        "vegyipar",
+        "gyógyszeripar"
+      ],
+      "tanulmányok": [
+        {
+          "intézmény": "Pécsi Tudományegyetem",
+          "képzés": "gazdaságinformatikus BSc",
+          "mettől": 2021,
+          "meddig": 2024
+        }
+      ],
+      "munkahelyek": [
+        {
+          "munkahely": "Minta Tanácsadó Kft.",
+          "pozíció": "tanácsadó",
+          "mettől": 2024,
+          "meddig": "jelenleg"
+        }
+      ],
+      "készségek_és_kompetenciák": [
+        {
+          "megnevezés": "kontrolling",
+          "szint": 2
+        },
+        {
+          "megnevezés": "pénzügyi modellezés",
+          "szint": 2
+        },
+        {
+          "megnevezés": "teljesítménymenedzsment",
+          "szint": 2
+        },
+        {
+          "megnevezés": "tervezés és előrejelzés",
+          "szint": 2
+        },
+        {
+          "megnevezés": "projektmenedzsment",
+          "szint": 1
+        },
+        {
+          "megnevezés": "workshop-facilitálás",
+          "szint": 1
+        }
+      ],
+      "eszközök": [
+        "Microsoft Excel",
+        "SAP Analytics Cloud",
+        "Power BI",
+        "SAP S/4HANA"
+      ],
+      "szakmai_tapasztalatok": [
+        {
+          "projekt": "kontrolling folyamat újratervezése",
+          "szerep": "elemző",
+          "iparág": "vegyipar",
+          "év": 2024
+        },
+        {
+          "projekt": "üzleti és pénzügyi modell kialakítása",
+          "szerep": "elemző",
+          "iparág": "gyógyszeripar",
+          "év": 2025
+        }
+      ],
+      "mentor_elérhető": "nem",
+      "mentorálás_gyakorisága": ""
+    },
+    {
+      "id": "P034",
+      "név": "Elek Noémi",
+      "pozíció": "vezető tanácsadó",
+      "grade": "V2",
+      "cc": "CPM CC",
+      "nyelvtudás": [
+        {
+          "nyelv": "angol",
+          "szint": "B2",
+          "nyelvvizsga": "igen",
+          "nyelvvizsga_típusa": "IELTS"
+        }
+      ],
+      "hobbi_szabadidő": [
+        "színház",
+        "fotózás",
+        "futás"
+      ],
+      "érdeklődési_kör": [
+        "ügyfélélmény",
+        "fenntarthatóság",
+        "digitális transzformáció"
+      ],
+      "iparági_tapasztalatok": [
+        "technológia",
+        "egészségügy",
+        "feldolgozóipar"
+      ],
+      "tanulmányok": [
+        {
+          "intézmény": "Debreceni Egyetem",
+          "képzés": "mérnökinformatikus BSc",
+          "mettől": 2011,
+          "meddig": 2014
+        },
+        {
+          "intézmény": "Debreceni Egyetem",
+          "képzés": "adattudomány MSc",
+          "mettől": 2014,
+          "meddig": 2016
+        }
+      ],
+      "munkahelyek": [
+        {
+          "munkahely": "Duna Stratégia Kft.",
+          "pozíció": "üzleti elemző",
+          "mettől": 2013,
+          "meddig": 2017
+        },
+        {
+          "munkahely": "NovaFolyamat Zrt.",
+          "pozíció": "tanácsadó",
+          "mettől": 2017,
+          "meddig": 2021
+        },
+        {
+          "munkahely": "Minta Tanácsadó Kft.",
+          "pozíció": "vezető tanácsadó",
+          "mettől": 2021,
+          "meddig": "jelenleg"
+        }
+      ],
+      "készségek_és_kompetenciák": [
+        {
+          "megnevezés": "teljesítménymenedzsment",
+          "szint": 4
+        },
+        {
+          "megnevezés": "tervezés és előrejelzés",
+          "szint": 4
+        },
+        {
+          "megnevezés": "projektmenedzsment",
+          "szint": 5
+        },
+        {
+          "megnevezés": "PMO",
+          "szint": 4
+        },
+        {
+          "megnevezés": "workshop-facilitálás",
+          "szint": 4
+        },
+        {
+          "megnevezés": "stakeholder-menedzsment",
+          "szint": 4
+        }
+      ],
+      "eszközök": [
+        "Microsoft Excel",
+        "PowerPoint",
+        "Microsoft Project",
+        "Jira",
+        "SAP Analytics Cloud",
+        "Confluence"
+      ],
+      "szakmai_tapasztalatok": [
+        {
+          "projekt": "teljesítménymenedzsment rendszer megújítása",
+          "szerep": "elemző",
+          "iparág": "technológia",
+          "év": 2016
+        },
+        {
+          "projekt": "tervezési és előrejelzési folyamat fejlesztése",
+          "szerep": "munkacsomag-felelős",
+          "iparág": "egészségügy",
+          "év": 2018
+        },
+        {
+          "projekt": "nagyvállalati transzformáció projektvezetése",
+          "szerep": "szakmai szakértő",
+          "iparág": "feldolgozóipar",
+          "év": 2020
+        },
+        {
+          "projekt": "programmenedzsment iroda kialakítása",
+          "szerep": "projektvezető",
+          "iparág": "technológia",
+          "év": 2022
+        },
+        {
+          "projekt": "workshop-facilitálás fejlesztési projekt",
+          "szerep": "projektvezető",
+          "iparág": "egészségügy",
+          "év": 2024
+        }
+      ],
+      "mentor_elérhető": "igen",
+      "mentorálás_gyakorisága": "havonta"
+    },
+    {
+      "id": "P035",
+      "név": "Fehér Ottó",
+      "pozíció": "tanácsadó",
+      "grade": "T2",
+      "cc": "FI CC",
+      "nyelvtudás": [
+        {
+          "nyelv": "angol",
+          "szint": "C2",
+          "nyelvvizsga": "igen",
+          "nyelvvizsga_típusa": "államilag elismert"
+        }
+      ],
+      "hobbi_szabadidő": [
+        "társasjátékok",
+        "síelés",
+        "túrázás"
+      ],
+      "érdeklődési_kör": [
+        "folyamatbányászat",
+        "vezetésfejlesztés",
+        "mesterséges intelligencia"
+      ],
+      "iparági_tapasztalatok": [
+        "pénzügyi szolgáltatások",
+        "bank",
+        "közszféra"
+      ],
+      "tanulmányok": [
+        {
+          "intézmény": "Debreceni Egyetem",
+          "képzés": "emberi erőforrások BSc",
+          "mettől": 2017,
+          "meddig": 2020
+        },
+        {
+          "intézmény": "Budapesti Műszaki és Gazdaságtudományi Egyetem",
+          "képzés": "vezetés és szervezés MSc",
+          "mettől": 2020,
+          "meddig": 2022
+        }
+      ],
+      "munkahelyek": [
+        {
+          "munkahely": "Duna Pénzügyi Zrt.",
+          "pozíció": "üzleti elemző",
+          "mettől": 2020,
+          "meddig": 2023
+        },
+        {
+          "munkahely": "Minta Tanácsadó Kft.",
+          "pozíció": "tanácsadó",
+          "mettől": 2023,
+          "meddig": "jelenleg"
+        }
+      ],
+      "készségek_és_kompetenciák": [
+        {
+          "megnevezés": "pénzügyi modellezés",
+          "szint": 4
+        },
+        {
+          "megnevezés": "kockázatkezelés",
+          "szint": 3
+        },
+        {
+          "megnevezés": "szabályozói megfelelés",
+          "szint": 3
+        },
+        {
+          "megnevezés": "üzleti elemzés",
+          "szint": 4
+        },
+        {
+          "megnevezés": "projektmenedzsment",
+          "szint": 2
+        },
+        {
+          "megnevezés": "workshop-facilitálás",
+          "szint": 2
+        }
+      ],
+      "eszközök": [
+        "Microsoft Excel",
+        "Power BI",
+        "SQL",
+        "SAP S/4HANA",
+        "Microsoft Project"
+      ],
+      "szakmai_tapasztalatok": [
+        {
+          "projekt": "üzleti és pénzügyi modell kialakítása",
+          "szerep": "elemző",
+          "iparág": "pénzügyi szolgáltatások",
+          "év": 2020
+        },
+        {
+          "projekt": "kockázatkezelés fejlesztési projekt",
+          "szerep": "munkacsomag-felelős",
+          "iparág": "bank",
+          "év": 2022
+        },
+        {
+          "projekt": "szabályozói megfelelési program",
+          "szerep": "szakmai szakértő",
+          "iparág": "közszféra",
+          "év": 2024
+        },
+        {
+          "projekt": "üzleti elemzési munkacsomag",
+          "szerep": "szakmai szakértő",
+          "iparág": "pénzügyi szolgáltatások",
+          "év": 2025
+        }
+      ],
+      "mentor_elérhető": "nem",
+      "mentorálás_gyakorisága": ""
+    },
+    {
+      "id": "P036",
+      "név": "Gergely Réka",
+      "pozíció": "vezető tanácsadó",
+      "grade": "V3",
+      "cc": "SI&S CC",
+      "nyelvtudás": [
+        {
+          "nyelv": "angol",
+          "szint": "B2",
+          "nyelvvizsga": "nem",
+          "nyelvvizsga_típusa": ""
+        }
+      ],
+      "hobbi_szabadidő": [
+        "vitorlázás",
+        "zene",
+        "önkéntesség"
+      ],
+      "érdeklődési_kör": [
+        "adatvezérelt döntéshozatal",
+        "vezetésfejlesztés",
+        "szervezeti kultúra"
+      ],
+      "iparági_tapasztalatok": [
+        "feldolgozóipar",
+        "logisztika",
+        "közszféra"
+      ],
+      "tanulmányok": [
+        {
+          "intézmény": "Pécsi Tudományegyetem",
+          "képzés": "gazdaságinformatikus BSc",
+          "mettől": 2007,
+          "meddig": 2010
+        },
+        {
+          "intézmény": "Eötvös Loránd Tudományegyetem",
+          "képzés": "gazdaságinformatikus MSc",
+          "mettől": 2010,
+          "meddig": 2012
+        }
+      ],
+      "munkahelyek": [
+        {
+          "munkahely": "NovaFolyamat Zrt.",
+          "pozíció": "üzleti elemző",
+          "mettől": 2010,
+          "meddig": 2014
+        },
+        {
+          "munkahely": "NovaFolyamat Zrt.",
+          "pozíció": "tanácsadó",
+          "mettől": 2014,
+          "meddig": 2018
+        },
+        {
+          "munkahely": "NovaFolyamat Zrt.",
+          "pozíció": "projektmenedzser",
+          "mettől": 2018,
+          "meddig": 2022
+        },
+        {
+          "munkahely": "Minta Tanácsadó Kft.",
+          "pozíció": "vezető tanácsadó",
+          "mettől": 2022,
+          "meddig": "jelenleg"
+        }
+      ],
+      "készségek_és_kompetenciák": [
+        {
+          "megnevezés": "stratégiaalkotás",
+          "szint": 4
+        },
+        {
+          "megnevezés": "innovációmenedzsment",
+          "szint": 5
+        },
+        {
+          "megnevezés": "értékesítésfejlesztés",
+          "szint": 5
+        },
+        {
+          "megnevezés": "stakeholder-menedzsment",
+          "szint": 4
+        },
+        {
+          "megnevezés": "projektmenedzsment",
+          "szint": 3
+        },
+        {
+          "megnevezés": "workshop-facilitálás",
+          "szint": 3
+        }
+      ],
+      "eszközök": [
+        "PowerPoint",
+        "Microsoft Excel",
+        "Miro",
+        "Figma",
+        "Microsoft Project",
+        "Confluence"
+      ],
+      "szakmai_tapasztalatok": [
+        {
+          "projekt": "vállalati stratégia megújítása",
+          "szerep": "elemző",
+          "iparág": "feldolgozóipar",
+          "év": 2016
+        },
+        {
+          "projekt": "innovációs portfólió kialakítása",
+          "szerep": "munkacsomag-felelős",
+          "iparág": "logisztika",
+          "év": 2018
+        },
+        {
+          "projekt": "értékesítési működés fejlesztése",
+          "szerep": "szakmai szakértő",
+          "iparág": "közszféra",
+          "év": 2020
+        },
+        {
+          "projekt": "érintetti együttműködés fejlesztése",
+          "szerep": "projektvezető",
+          "iparág": "feldolgozóipar",
+          "év": 2022
+        },
+        {
+          "projekt": "nagyvállalati transzformáció projektvezetése",
+          "szerep": "projektvezető",
+          "iparág": "logisztika",
+          "év": 2024
+        }
+      ],
+      "mentor_elérhető": "igen",
+      "mentorálás_gyakorisága": "havonta"
+    },
+    {
+      "id": "P037",
+      "név": "Hajdu Sándor",
+      "pozíció": "vezető tanácsadó",
+      "grade": "V1",
+      "cc": "O&O CC",
+      "nyelvtudás": [
+        {
+          "nyelv": "angol",
+          "szint": "C1",
+          "nyelvvizsga": "igen",
+          "nyelvvizsga_típusa": "Cambridge"
+        }
+      ],
+      "hobbi_szabadidő": [
+        "jóga",
+        "kertészkedés",
+        "társasjátékok"
+      ],
+      "érdeklődési_kör": [
+        "szervezeti kultúra",
+        "fenntarthatóság",
+        "mesterséges intelligencia"
+      ],
+      "iparági_tapasztalatok": [
+        "logisztika",
+        "kiskereskedelem",
+        "közszféra"
+      ],
+      "tanulmányok": [
+        {
+          "intézmény": "Pécsi Tudományegyetem",
+          "képzés": "gazdaságinformatikus BSc",
+          "mettől": 2016,
+          "meddig": 2019
+        },
+        {
+          "intézmény": "Budapesti Corvinus Egyetem",
+          "képzés": "gazdaságinformatikus MSc",
+          "mettől": 2019,
+          "meddig": 2021
+        }
+      ],
+      "munkahelyek": [
+        {
+          "munkahely": "NovaFolyamat Zrt.",
+          "pozíció": "üzleti elemző",
+          "mettől": 2018,
+          "meddig": 2020
+        },
+        {
+          "munkahely": "NovaFolyamat Zrt.",
+          "pozíció": "tanácsadó",
+          "mettől": 2020,
+          "meddig": 2023
+        },
+        {
+          "munkahely": "Minta Tanácsadó Kft.",
+          "pozíció": "vezető tanácsadó",
+          "mettől": 2023,
+          "meddig": "jelenleg"
+        }
+      ],
+      "készségek_és_kompetenciák": [
+        {
+          "megnevezés": "operációs modell",
+          "szint": 3
+        },
+        {
+          "megnevezés": "folyamatfejlesztés",
+          "szint": 3
+        },
+        {
+          "megnevezés": "szervezetfejlesztés",
+          "szint": 4
+        },
+        {
+          "megnevezés": "változásmenedzsment",
+          "szint": 4
+        },
+        {
+          "megnevezés": "projektmenedzsment",
+          "szint": 3
+        },
+        {
+          "megnevezés": "workshop-facilitálás",
+          "szint": 3
+        }
+      ],
+      "eszközök": [
+        "Microsoft Excel",
+        "Miro",
+        "Visio",
+        "Celonis",
+        "Microsoft Project"
+      ],
+      "szakmai_tapasztalatok": [
+        {
+          "projekt": "célműködési modell kialakítása",
+          "szerep": "elemző",
+          "iparág": "logisztika",
+          "év": 2018
+        },
+        {
+          "projekt": "end-to-end folyamatfejlesztés",
+          "szerep": "munkacsomag-felelős",
+          "iparág": "kiskereskedelem",
+          "év": 2020
+        },
+        {
+          "projekt": "szervezeti diagnózis és fejlesztés",
+          "szerep": "szakmai szakértő",
+          "iparág": "közszféra",
+          "év": 2022
+        },
+        {
+          "projekt": "transzformáció változáskezelése",
+          "szerep": "szakmai szakértő",
+          "iparág": "logisztika",
+          "év": 2024
+        }
+      ],
+      "mentor_elérhető": "igen",
+      "mentorálás_gyakorisága": "havonta"
+    },
+    {
+      "id": "P038",
+      "név": "Illés Tímea",
+      "pozíció": "principális",
+      "grade": "PR",
+      "cc": "ACE CC",
+      "nyelvtudás": [
+        {
+          "nyelv": "angol",
+          "szint": "C2",
+          "nyelvvizsga": "igen",
+          "nyelvvizsga_típusa": "IELTS"
+        }
+      ],
+      "hobbi_szabadidő": [
+        "úszás",
+        "kerékpározás",
+        "olvasás"
+      ],
+      "érdeklődési_kör": [
+        "vezetésfejlesztés",
+        "ügyfélélmény",
+        "adatvezérelt döntéshozatal"
+      ],
+      "iparági_tapasztalatok": [
+        "telekommunikáció",
+        "feldolgozóipar",
+        "biztosítás"
+      ],
+      "tanulmányok": [
+        {
+          "intézmény": "Eötvös Loránd Tudományegyetem",
+          "képzés": "pénzügy és számvitel BSc",
+          "mettől": 2008,
+          "meddig": 2011
+        },
+        {
+          "intézmény": "Budapesti Gazdasági Egyetem",
+          "képzés": "pénzügy MSc",
+          "mettől": 2011,
+          "meddig": 2013
+        }
+      ],
+      "munkahelyek": [
+        {
+          "munkahely": "Kék Híd Tanácsadó Kft.",
+          "pozíció": "tanácsadó",
+          "mettől": 2010,
+          "meddig": 2014
+        },
+        {
+          "munkahely": "Duna Stratégia Kft.",
+          "pozíció": "projektvezető",
+          "mettől": 2014,
+          "meddig": 2018
+        },
+        {
+          "munkahely": "Kék Híd Tanácsadó Kft.",
+          "pozíció": "vezető tanácsadó",
+          "mettől": 2018,
+          "meddig": 2022
+        },
+        {
+          "munkahely": "Minta Tanácsadó Kft.",
+          "pozíció": "principális",
+          "mettől": 2022,
+          "meddig": "jelenleg"
+        }
+      ],
+      "készségek_és_kompetenciák": [
+        {
+          "megnevezés": "adatelemzés",
+          "szint": 4
+        },
+        {
+          "megnevezés": "adatmodellezés",
+          "szint": 4
+        },
+        {
+          "megnevezés": "adatvizualizáció",
+          "szint": 5
+        },
+        {
+          "megnevezés": "mesterséges intelligencia",
+          "szint": 5
+        },
+        {
+          "megnevezés": "projektmenedzsment",
+          "szint": 4
+        },
+        {
+          "megnevezés": "workshop-facilitálás",
+          "szint": 4
+        }
+      ],
+      "eszközök": [
+        "Python",
+        "SQL",
+        "Power BI",
+        "Snowflake",
+        "Alteryx",
+        "Microsoft Project"
+      ],
+      "szakmai_tapasztalatok": [
+        {
+          "projekt": "prediktív elemzési pilot",
+          "szerep": "elemző",
+          "iparág": "telekommunikáció",
+          "év": 2016
+        },
+        {
+          "projekt": "vállalati adatmodell kialakítása",
+          "szerep": "munkacsomag-felelős",
+          "iparág": "feldolgozóipar",
+          "év": 2018
+        },
+        {
+          "projekt": "vezetői riporting bevezetése",
+          "szerep": "szakmai szakértő",
+          "iparág": "biztosítás",
+          "év": 2020
+        },
+        {
+          "projekt": "AI felhasználási esetek kialakítása",
+          "szerep": "projektvezető",
+          "iparág": "telekommunikáció",
+          "év": 2022
+        },
+        {
+          "projekt": "nagyvállalati transzformáció projektvezetése",
+          "szerep": "projektvezető",
+          "iparág": "feldolgozóipar",
+          "év": 2024
+        }
+      ],
+      "mentor_elérhető": "igen",
+      "mentorálás_gyakorisága": "hetente"
+    },
+    {
+      "id": "P039",
+      "név": "Juhász Zsolt",
+      "pozíció": "tanácsadó",
+      "grade": "T1",
+      "cc": "PS&HC CC",
+      "nyelvtudás": [
+        {
+          "nyelv": "angol",
+          "szint": "C1",
+          "nyelvvizsga": "igen",
+          "nyelvvizsga_típusa": "államilag elismert"
+        }
+      ],
+      "hobbi_szabadidő": [
+        "társasjátékok",
+        "utazás",
+        "jóga"
+      ],
+      "érdeklődési_kör": [
+        "digitális transzformáció",
+        "innovációmenedzsment",
+        "adatvezérelt döntéshozatal"
+      ],
+      "iparági_tapasztalatok": [
+        "egészségügy",
+        "közszféra",
+        "gyógyszeripar"
+      ],
+      "tanulmányok": [
+        {
+          "intézmény": "Óbudai Egyetem",
+          "képzés": "nemzetközi gazdálkodás BSc",
+          "mettől": 2021,
+          "meddig": 2024
+        }
+      ],
+      "munkahelyek": [
+        {
+          "munkahely": "Minta Tanácsadó Kft.",
+          "pozíció": "tanácsadó",
+          "mettől": 2024,
+          "meddig": "jelenleg"
+        }
+      ],
+      "készségek_és_kompetenciák": [
+        {
+          "megnevezés": "szervezetfejlesztés",
+          "szint": 1
+        },
+        {
+          "megnevezés": "folyamatfejlesztés",
+          "szint": 1
+        },
+        {
+          "megnevezés": "változásmenedzsment",
+          "szint": 1
+        },
+        {
+          "megnevezés": "stakeholder-menedzsment",
+          "szint": 2
+        },
+        {
+          "megnevezés": "projektmenedzsment",
+          "szint": 1
+        },
+        {
+          "megnevezés": "workshop-facilitálás",
+          "szint": 1
+        }
+      ],
+      "eszközök": [
+        "Microsoft Excel",
+        "PowerPoint",
+        "Miro",
+        "Power BI"
+      ],
+      "szakmai_tapasztalatok": [
+        {
+          "projekt": "szervezeti diagnózis és fejlesztés",
+          "szerep": "elemző",
+          "iparág": "egészségügy",
+          "év": 2024
+        },
+        {
+          "projekt": "end-to-end folyamatfejlesztés",
+          "szerep": "elemző",
+          "iparág": "közszféra",
+          "év": 2025
+        }
+      ],
+      "mentor_elérhető": "nem",
+      "mentorálás_gyakorisága": ""
+    },
+    {
+      "id": "P040",
+      "név": "Kádár Alíz",
+      "pozíció": "szenior szakértő",
+      "grade": "V2",
+      "cc": "DT CC",
+      "nyelvtudás": [
+        {
+          "nyelv": "angol",
+          "szint": "C2",
+          "nyelvvizsga": "nem",
+          "nyelvvizsga_típusa": ""
+        }
+      ],
+      "hobbi_szabadidő": [
+        "tenisz",
+        "futás",
+        "zene"
+      ],
+      "érdeklődési_kör": [
+        "ügyfélélmény",
+        "adatvezérelt döntéshozatal",
+        "fenntarthatóság"
+      ],
+      "iparági_tapasztalatok": [
+        "telekommunikáció",
+        "egészségügy",
+        "fogyasztási cikkek"
+      ],
+      "tanulmányok": [
+        {
+          "intézmény": "Budapesti Műszaki és Gazdaságtudományi Egyetem",
+          "képzés": "mérnökinformatikus BSc",
+          "mettől": 2010,
+          "meddig": 2013
+        },
+        {
+          "intézmény": "Pécsi Tudományegyetem",
+          "képzés": "adattudomány MSc",
+          "mettől": 2013,
+          "meddig": 2015
+        }
+      ],
+      "munkahelyek": [
+        {
+          "munkahely": "NovaFolyamat Zrt.",
+          "pozíció": "szakértő",
+          "mettől": 2012,
+          "meddig": 2015
+        },
+        {
+          "munkahely": "NovaFolyamat Zrt.",
+          "pozíció": "szenior szakértő",
+          "mettől": 2015,
+          "meddig": 2018
+        },
+        {
+          "munkahely": "Duna Stratégia Kft.",
+          "pozíció": "szenior szakértő",
+          "mettől": 2018,
+          "meddig": 2022
+        },
+        {
+          "munkahely": "Minta Tanácsadó Kft.",
+          "pozíció": "szenior szakértő",
+          "mettől": 2022,
+          "meddig": "jelenleg"
+        }
+      ],
+      "készségek_és_kompetenciák": [
+        {
+          "megnevezés": "digitális transzformáció",
+          "szint": 5
+        },
+        {
+          "megnevezés": "IT-architektúra",
+          "szint": 5
+        },
+        {
+          "megnevezés": "automatizálás",
+          "szint": 4
+        },
+        {
+          "megnevezés": "követelménykezelés",
+          "szint": 4
+        },
+        {
+          "megnevezés": "projektmenedzsment",
+          "szint": 4
+        },
+        {
+          "megnevezés": "workshop-facilitálás",
+          "szint": 4
+        }
+      ],
+      "eszközök": [
+        "Azure DevOps",
+        "Jira",
+        "Confluence",
+        "Power Automate",
+        "Power Apps",
+        "Microsoft Project"
+      ],
+      "szakmai_tapasztalatok": [
+        {
+          "projekt": "digitális transzformációs program",
+          "szerep": "elemző",
+          "iparág": "telekommunikáció",
+          "év": 2016
+        },
+        {
+          "projekt": "IT-célarchitektúra kialakítása",
+          "szerep": "munkacsomag-felelős",
+          "iparág": "egészségügy",
+          "év": 2018
+        },
+        {
+          "projekt": "folyamatautomatizálási program",
+          "szerep": "szakmai szakértő",
+          "iparág": "fogyasztási cikkek",
+          "év": 2020
+        },
+        {
+          "projekt": "üzleti követelmények kialakítása",
+          "szerep": "projektvezető",
+          "iparág": "telekommunikáció",
+          "év": 2022
+        },
+        {
+          "projekt": "nagyvállalati transzformáció projektvezetése",
+          "szerep": "projektvezető",
+          "iparág": "egészségügy",
+          "év": 2024
+        }
+      ],
+      "mentor_elérhető": "igen",
+      "mentorálás_gyakorisága": "havonta"
+    },
+    {
+      "id": "P041",
+      "név": "Lendvai Balázs",
+      "pozíció": "junior tanácsadó",
+      "grade": "J1",
+      "cc": "EE&T CC",
+      "nyelvtudás": [
+        {
+          "nyelv": "angol",
+          "szint": "C1",
+          "nyelvvizsga": "igen",
+          "nyelvvizsga_típusa": "államilag elismert"
+        }
+      ],
+      "hobbi_szabadidő": [
+        "úszás",
+        "jóga",
+        "színház"
+      ],
+      "érdeklődési_kör": [
+        "adatvezérelt döntéshozatal",
+        "vezetésfejlesztés",
+        "szervezeti kultúra"
+      ],
+      "iparági_tapasztalatok": [
+        "telekommunikáció",
+        "környezetvédelem",
+        "gyógyszeripar"
+      ],
+      "tanulmányok": [
+        {
+          "intézmény": "Budapesti Corvinus Egyetem",
+          "képzés": "emberi erőforrások BSc",
+          "mettől": 2022,
+          "meddig": 2025
+        }
+      ],
+      "munkahelyek": [
+        {
+          "munkahely": "Minta Tanácsadó Kft.",
+          "pozíció": "junior tanácsadó",
+          "mettől": 2025,
+          "meddig": "jelenleg"
+        }
+      ],
+      "készségek_és_kompetenciák": [
+        {
+          "megnevezés": "fenntarthatóság",
+          "szint": 2
+        },
+        {
+          "megnevezés": "energiaipari működés",
+          "szint": 2
+        },
+        {
+          "megnevezés": "szabályozói megfelelés",
+          "szint": 2
+        },
+        {
+          "megnevezés": "stratégiaalkotás",
+          "szint": 2
+        },
+        {
+          "megnevezés": "projektmenedzsment",
+          "szint": 1
+        },
+        {
+          "megnevezés": "workshop-facilitálás",
+          "szint": 1
+        }
+      ],
+      "eszközök": [
+        "Microsoft Excel",
+        "Power BI",
+        "SAP S/4HANA",
+        "Tableau"
+      ],
+      "szakmai_tapasztalatok": [
+        {
+          "projekt": "fenntarthatósági stratégia kialakítása",
+          "szerep": "elemző",
+          "iparág": "telekommunikáció",
+          "év": 2025
+        },
+        {
+          "projekt": "energiapiaci működés fejlesztése",
+          "szerep": "elemző",
+          "iparág": "környezetvédelem",
+          "év": 2025
+        }
+      ],
+      "mentor_elérhető": "nem",
+      "mentorálás_gyakorisága": ""
+    },
+    {
+      "id": "P042",
+      "név": "Mészáros Dóra",
+      "pozíció": "vezető tanácsadó",
+      "grade": "V2",
+      "cc": "IGHT&AUT CC",
+      "nyelvtudás": [
+        {
+          "nyelv": "angol",
+          "szint": "C2",
+          "nyelvvizsga": "igen",
+          "nyelvvizsga_típusa": "IELTS"
+        }
+      ],
+      "hobbi_szabadidő": [
+        "olvasás",
+        "színház",
+        "jóga"
+      ],
+      "érdeklődési_kör": [
+        "mesterséges intelligencia",
+        "fenntarthatóság",
+        "automatizálás"
+      ],
+      "iparági_tapasztalatok": [
+        "technológia",
+        "feldolgozóipar",
+        "közszféra"
+      ],
+      "tanulmányok": [
+        {
+          "intézmény": "Debreceni Egyetem",
+          "képzés": "gazdaságinformatikus BSc",
+          "mettől": 2014,
+          "meddig": 2017
+        },
+        {
+          "intézmény": "Pécsi Tudományegyetem",
+          "képzés": "gazdaságinformatikus MSc",
+          "mettől": 2017,
+          "meddig": 2019
+        }
+      ],
+      "munkahelyek": [
+        {
+          "munkahely": "Orion Rendszerház Kft.",
+          "pozíció": "üzleti elemző",
+          "mettől": 2016,
+          "meddig": 2019
+        },
+        {
+          "munkahely": "Kék Híd Tanácsadó Kft.",
+          "pozíció": "tanácsadó",
+          "mettől": 2019,
+          "meddig": 2022
+        },
+        {
+          "munkahely": "Minta Tanácsadó Kft.",
+          "pozíció": "vezető tanácsadó",
+          "mettől": 2022,
+          "meddig": "jelenleg"
+        }
+      ],
+      "készségek_és_kompetenciák": [
+        {
+          "megnevezés": "ellátásilánc-menedzsment",
+          "szint": 3
+        },
+        {
+          "megnevezés": "folyamatfejlesztés",
+          "szint": 4
+        },
+        {
+          "megnevezés": "termelésoptimalizálás",
+          "szint": 3
+        },
+        {
+          "megnevezés": "adatvizualizáció",
+          "szint": 4
+        },
+        {
+          "megnevezés": "projektmenedzsment",
+          "szint": 2
+        },
+        {
+          "megnevezés": "workshop-facilitálás",
+          "szint": 2
+        }
+      ],
+      "eszközök": [
+        "SAP S/4HANA",
+        "Power BI",
+        "Celonis",
+        "Microsoft Excel",
+        "Microsoft Project",
+        "Confluence"
+      ],
+      "szakmai_tapasztalatok": [
+        {
+          "projekt": "ellátási lánc optimalizálása",
+          "szerep": "elemző",
+          "iparág": "technológia",
+          "év": 2018
+        },
+        {
+          "projekt": "end-to-end folyamatfejlesztés",
+          "szerep": "munkacsomag-felelős",
+          "iparág": "feldolgozóipar",
+          "év": 2020
+        },
+        {
+          "projekt": "termelési hatékonyság javítása",
+          "szerep": "szakmai szakértő",
+          "iparág": "közszféra",
+          "év": 2022
+        },
+        {
+          "projekt": "vezetői riporting bevezetése",
+          "szerep": "szakmai szakértő",
+          "iparág": "technológia",
+          "év": 2024
+        }
+      ],
+      "mentor_elérhető": "nem",
+      "mentorálás_gyakorisága": ""
+    },
+    {
+      "id": "P043",
+      "név": "Nagyvári Eszter",
+      "pozíció": "tanácsadó",
+      "grade": "T2",
+      "cc": "SI&S CC",
+      "nyelvtudás": [
+        {
+          "nyelv": "angol",
+          "szint": "B2",
+          "nyelvvizsga": "igen",
+          "nyelvvizsga_típusa": "államilag elismert"
+        }
+      ],
+      "hobbi_szabadidő": [
+        "zene",
+        "jóga",
+        "tenisz"
+      ],
+      "érdeklődési_kör": [
+        "adatvezérelt döntéshozatal",
+        "digitális transzformáció",
+        "innovációmenedzsment"
+      ],
+      "iparági_tapasztalatok": [
+        "feldolgozóipar",
+        "bank",
+        "fogyasztási cikkek"
+      ],
+      "tanulmányok": [
+        {
+          "intézmény": "Budapesti Gazdasági Egyetem",
+          "képzés": "emberi erőforrások BSc",
+          "mettől": 2017,
+          "meddig": 2020
+        },
+        {
+          "intézmény": "Budapesti Műszaki és Gazdaságtudományi Egyetem",
+          "képzés": "vezetés és szervezés MSc",
+          "mettől": 2020,
+          "meddig": 2022
+        }
+      ],
+      "munkahelyek": [
+        {
+          "munkahely": "NovaFolyamat Zrt.",
+          "pozíció": "üzleti elemző",
+          "mettől": 2020,
+          "meddig": 2023
+        },
+        {
+          "munkahely": "Minta Tanácsadó Kft.",
+          "pozíció": "tanácsadó",
+          "mettől": 2023,
+          "meddig": "jelenleg"
+        }
+      ],
+      "készségek_és_kompetenciák": [
+        {
+          "megnevezés": "stratégiaalkotás",
+          "szint": 4
+        },
+        {
+          "megnevezés": "innovációmenedzsment",
+          "szint": 3
+        },
+        {
+          "megnevezés": "értékesítésfejlesztés",
+          "szint": 3
+        },
+        {
+          "megnevezés": "stakeholder-menedzsment",
+          "szint": 3
+        },
+        {
+          "megnevezés": "projektmenedzsment",
+          "szint": 2
+        },
+        {
+          "megnevezés": "workshop-facilitálás",
+          "szint": 2
+        }
+      ],
+      "eszközök": [
+        "PowerPoint",
+        "Microsoft Excel",
+        "Miro",
+        "Figma",
+        "Microsoft Project"
+      ],
+      "szakmai_tapasztalatok": [
+        {
+          "projekt": "vállalati stratégia megújítása",
+          "szerep": "elemző",
+          "iparág": "feldolgozóipar",
+          "év": 2020
+        },
+        {
+          "projekt": "innovációs portfólió kialakítása",
+          "szerep": "munkacsomag-felelős",
+          "iparág": "bank",
+          "év": 2022
+        },
+        {
+          "projekt": "értékesítési működés fejlesztése",
+          "szerep": "szakmai szakértő",
+          "iparág": "fogyasztási cikkek",
+          "év": 2024
+        },
+        {
+          "projekt": "érintetti együttműködés fejlesztése",
+          "szerep": "szakmai szakértő",
+          "iparág": "feldolgozóipar",
+          "év": 2025
+        }
+      ],
+      "mentor_elérhető": "nem",
+      "mentorálás_gyakorisága": ""
+    },
+    {
+      "id": "P044",
+      "név": "Papp Ferenc",
+      "pozíció": "szakértő",
+      "grade": "T3",
+      "cc": "BI CC",
+      "nyelvtudás": [
+        {
+          "nyelv": "angol",
+          "szint": "C2",
+          "nyelvvizsga": "nem",
+          "nyelvvizsga_típusa": ""
+        }
+      ],
+      "hobbi_szabadidő": [
+        "vitorlázás",
+        "futás",
+        "túrázás"
+      ],
+      "érdeklődési_kör": [
+        "fenntarthatóság",
+        "digitális transzformáció",
+        "mesterséges intelligencia"
+      ],
+      "iparági_tapasztalatok": [
+        "biztosítás",
+        "egészségügy",
+        "telekommunikáció"
+      ],
+      "tanulmányok": [
+        {
+          "intézmény": "Pécsi Tudományegyetem",
+          "képzés": "nemzetközi gazdálkodás BSc",
+          "mettől": 2012,
+          "meddig": 2015
+        },
+        {
+          "intézmény": "Óbudai Egyetem",
+          "képzés": "nemzetközi gazdaság és gazdálkodás MSc",
+          "mettől": 2015,
+          "meddig": 2017
+        }
+      ],
+      "munkahelyek": [
+        {
+          "munkahely": "Kék Híd Tanácsadó Kft.",
+          "pozíció": "szakértő",
+          "mettől": 2015,
+          "meddig": 2018
+        },
+        {
+          "munkahely": "Duna Stratégia Kft.",
+          "pozíció": "szenior elemző",
+          "mettől": 2018,
+          "meddig": 2022
+        },
+        {
+          "munkahely": "Minta Tanácsadó Kft.",
+          "pozíció": "szakértő",
+          "mettől": 2022,
+          "meddig": "jelenleg"
+        }
+      ],
+      "készségek_és_kompetenciák": [
+        {
+          "megnevezés": "adatvizualizáció",
+          "szint": 5
+        },
+        {
+          "megnevezés": "adatmodellezés",
+          "szint": 5
+        },
+        {
+          "megnevezés": "vezetői riporting",
+          "szint": 4
+        },
+        {
+          "megnevezés": "üzleti elemzés",
+          "szint": 4
+        },
+        {
+          "megnevezés": "projektmenedzsment",
+          "szint": 3
+        },
+        {
+          "megnevezés": "workshop-facilitálás",
+          "szint": 3
+        }
+      ],
+      "eszközök": [
+        "Power BI",
+        "SQL",
+        "Microsoft Excel",
+        "Tableau",
+        "Snowflake",
+        "Microsoft Project"
+      ],
+      "szakmai_tapasztalatok": [
+        {
+          "projekt": "vezetői riporting bevezetése",
+          "szerep": "elemző",
+          "iparág": "biztosítás",
+          "év": 2016
+        },
+        {
+          "projekt": "vállalati adatmodell kialakítása",
+          "szerep": "munkacsomag-felelős",
+          "iparág": "egészségügy",
+          "év": 2018
+        },
+        {
+          "projekt": "vezetői riporting rendszer kialakítása",
+          "szerep": "szakmai szakértő",
+          "iparág": "telekommunikáció",
+          "év": 2020
+        },
+        {
+          "projekt": "üzleti elemzési munkacsomag",
+          "szerep": "projektvezető",
+          "iparág": "biztosítás",
+          "év": 2022
+        },
+        {
+          "projekt": "nagyvállalati transzformáció projektvezetése",
+          "szerep": "projektvezető",
+          "iparág": "egészségügy",
+          "év": 2024
+        }
+      ],
+      "mentor_elérhető": "igen",
+      "mentorálás_gyakorisága": "kéthetente"
+    },
+    {
+      "id": "P045",
+      "név": "Révész Gréta",
+      "pozíció": "vezető tanácsadó",
+      "grade": "V1",
+      "cc": "CLS CC",
+      "nyelvtudás": [
+        {
+          "nyelv": "angol",
+          "szint": "C2",
+          "nyelvvizsga": "igen",
+          "nyelvvizsga_típusa": "IELTS"
+        }
+      ],
+      "hobbi_szabadidő": [
+        "jóga",
+        "vitorlázás",
+        "kerékpározás"
+      ],
+      "érdeklődési_kör": [
+        "mesterséges intelligencia",
+        "adatvezérelt döntéshozatal",
+        "szervezeti kultúra"
+      ],
+      "iparági_tapasztalatok": [
+        "élettudományok",
+        "gyógyszeripar",
+        "logisztika"
+      ],
+      "tanulmányok": [
+        {
+          "intézmény": "Pécsi Tudományegyetem",
+          "képzés": "emberi erőforrások BSc",
+          "mettől": 2014,
+          "meddig": 2017
+        },
+        {
+          "intézmény": "Budapesti Corvinus Egyetem",
+          "képzés": "vezetés és szervezés MSc",
+          "mettől": 2017,
+          "meddig": 2019
+        }
+      ],
+      "munkahelyek": [
+        {
+          "munkahely": "Nova Iparági Szolgáltató Zrt.",
+          "pozíció": "üzleti elemző",
+          "mettől": 2016,
+          "meddig": 2019
+        },
+        {
+          "munkahely": "Duna Stratégia Kft.",
+          "pozíció": "tanácsadó",
+          "mettől": 2019,
+          "meddig": 2022
+        },
+        {
+          "munkahely": "Minta Tanácsadó Kft.",
+          "pozíció": "vezető tanácsadó",
+          "mettől": 2022,
+          "meddig": "jelenleg"
+        }
+      ],
+      "készségek_és_kompetenciák": [
+        {
+          "megnevezés": "folyamatfejlesztés",
+          "szint": 4
+        },
+        {
+          "megnevezés": "szabályozói megfelelés",
+          "szint": 4
+        },
+        {
+          "megnevezés": "ellátásilánc-menedzsment",
+          "szint": 4
+        },
+        {
+          "megnevezés": "minőségmenedzsment",
+          "szint": 4
+        },
+        {
+          "megnevezés": "projektmenedzsment",
+          "szint": 2
+        },
+        {
+          "megnevezés": "workshop-facilitálás",
+          "szint": 3
+        }
+      ],
+      "eszközök": [
+        "Microsoft Excel",
+        "Power BI",
+        "SAP S/4HANA",
+        "Jira",
+        "Microsoft Project",
+        "Confluence"
+      ],
+      "szakmai_tapasztalatok": [
+        {
+          "projekt": "end-to-end folyamatfejlesztés",
+          "szerep": "elemző",
+          "iparág": "élettudományok",
+          "év": 2018
+        },
+        {
+          "projekt": "szabályozói megfelelési program",
+          "szerep": "munkacsomag-felelős",
+          "iparág": "gyógyszeripar",
+          "év": 2020
+        },
+        {
+          "projekt": "ellátási lánc optimalizálása",
+          "szerep": "szakmai szakértő",
+          "iparág": "logisztika",
+          "év": 2022
+        },
+        {
+          "projekt": "minőségirányítási folyamat fejlesztése",
+          "szerep": "szakmai szakértő",
+          "iparág": "élettudományok",
+          "év": 2024
+        }
+      ],
+      "mentor_elérhető": "igen",
+      "mentorálás_gyakorisága": "kéthetente"
+    },
+    {
+      "id": "P046",
+      "név": "Sebők Levente",
+      "pozíció": "tanácsadó",
+      "grade": "T2",
+      "cc": "RCG CC",
+      "nyelvtudás": [
+        {
+          "nyelv": "angol",
+          "szint": "C1",
+          "nyelvvizsga": "igen",
+          "nyelvvizsga_típusa": "államilag elismert"
+        }
+      ],
+      "hobbi_szabadidő": [
+        "társasjátékok",
+        "úszás",
+        "fotózás"
+      ],
+      "érdeklődési_kör": [
+        "ügyfélélmény",
+        "automatizálás",
+        "digitális transzformáció"
+      ],
+      "iparági_tapasztalatok": [
+        "kiskereskedelem",
+        "fogyasztási cikkek",
+        "telekommunikáció"
+      ],
+      "tanulmányok": [
+        {
+          "intézmény": "Budapesti Műszaki és Gazdaságtudományi Egyetem",
+          "képzés": "gazdaságinformatikus BSc",
+          "mettől": 2019,
+          "meddig": 2022
+        },
+        {
+          "intézmény": "Budapesti Gazdasági Egyetem",
+          "képzés": "gazdaságinformatikus MSc",
+          "mettől": 2022,
+          "meddig": 2024
+        }
+      ],
+      "munkahelyek": [
+        {
+          "munkahely": "Liget Kereskedelmi Zrt.",
+          "pozíció": "üzleti elemző",
+          "mettől": 2022,
+          "meddig": 2024
+        },
+        {
+          "munkahely": "Minta Tanácsadó Kft.",
+          "pozíció": "tanácsadó",
+          "mettől": 2024,
+          "meddig": "jelenleg"
+        }
+      ],
+      "készségek_és_kompetenciák": [
+        {
+          "megnevezés": "ügyfélélmény",
+          "szint": 3
+        },
+        {
+          "megnevezés": "folyamatfejlesztés",
+          "szint": 2
+        },
+        {
+          "megnevezés": "árazás",
+          "szint": 3
+        },
+        {
+          "megnevezés": "üzleti elemzés",
+          "szint": 3
+        },
+        {
+          "megnevezés": "projektmenedzsment",
+          "szint": 1
+        },
+        {
+          "megnevezés": "workshop-facilitálás",
+          "szint": 2
+        }
+      ],
+      "eszközök": [
+        "Microsoft Excel",
+        "Power BI",
+        "Tableau",
+        "SQL"
+      ],
+      "szakmai_tapasztalatok": [
+        {
+          "projekt": "ügyfélút újratervezése",
+          "szerep": "elemző",
+          "iparág": "kiskereskedelem",
+          "év": 2022
+        },
+        {
+          "projekt": "end-to-end folyamatfejlesztés",
+          "szerep": "munkacsomag-felelős",
+          "iparág": "fogyasztási cikkek",
+          "év": 2024
+        },
+        {
+          "projekt": "árazási modell kialakítása",
+          "szerep": "munkacsomag-felelős",
+          "iparág": "telekommunikáció",
+          "év": 2025
+        }
+      ],
+      "mentor_elérhető": "igen",
+      "mentorálás_gyakorisága": "kéthetente"
+    },
+    {
+      "id": "P047",
+      "név": "Török Mira",
+      "pozíció": "tanácsadó",
+      "grade": "T3",
+      "cc": "CO&FI CC",
+      "nyelvtudás": [
+        {
+          "nyelv": "angol",
+          "szint": "B2",
+          "nyelvvizsga": "igen",
+          "nyelvvizsga_típusa": "államilag elismert"
+        }
+      ],
+      "hobbi_szabadidő": [
+        "vitorlázás",
+        "futás",
+        "kerékpározás"
+      ],
+      "érdeklődési_kör": [
+        "szervezeti kultúra",
+        "automatizálás",
+        "vezetésfejlesztés"
+      ],
+      "iparági_tapasztalatok": [
+        "autóipar",
+        "logisztika",
+        "telekommunikáció"
+      ],
+      "tanulmányok": [
+        {
+          "intézmény": "Szegedi Tudományegyetem",
+          "képzés": "gazdaságinformatikus BSc",
+          "mettől": 2016,
+          "meddig": 2019
+        },
+        {
+          "intézmény": "Szegedi Tudományegyetem",
+          "képzés": "gazdaságinformatikus MSc",
+          "mettől": 2019,
+          "meddig": 2021
+        }
+      ],
+      "munkahelyek": [
+        {
+          "munkahely": "Kék Híd Tanácsadó Kft.",
+          "pozíció": "üzleti elemző",
+          "mettől": 2018,
+          "meddig": 2020
+        },
+        {
+          "munkahely": "Duna Stratégia Kft.",
+          "pozíció": "projektkoordinátor",
+          "mettől": 2020,
+          "meddig": 2023
+        },
+        {
+          "munkahely": "Minta Tanácsadó Kft.",
+          "pozíció": "tanácsadó",
+          "mettől": 2023,
+          "meddig": "jelenleg"
+        }
+      ],
+      "készségek_és_kompetenciák": [
+        {
+          "megnevezés": "kontrolling",
+          "szint": 4
+        },
+        {
+          "megnevezés": "pénzügyi modellezés",
+          "szint": 4
+        },
+        {
+          "megnevezés": "teljesítménymenedzsment",
+          "szint": 3
+        },
+        {
+          "megnevezés": "tervezés és előrejelzés",
+          "szint": 3
+        },
+        {
+          "megnevezés": "projektmenedzsment",
+          "szint": 2
+        },
+        {
+          "megnevezés": "workshop-facilitálás",
+          "szint": 3
+        }
+      ],
+      "eszközök": [
+        "Microsoft Excel",
+        "SAP Analytics Cloud",
+        "Power BI",
+        "SAP S/4HANA",
+        "Microsoft Project"
+      ],
+      "szakmai_tapasztalatok": [
+        {
+          "projekt": "kontrolling folyamat újratervezése",
+          "szerep": "elemző",
+          "iparág": "autóipar",
+          "év": 2018
+        },
+        {
+          "projekt": "üzleti és pénzügyi modell kialakítása",
+          "szerep": "munkacsomag-felelős",
+          "iparág": "logisztika",
+          "év": 2020
+        },
+        {
+          "projekt": "teljesítménymenedzsment rendszer megújítása",
+          "szerep": "szakmai szakértő",
+          "iparág": "telekommunikáció",
+          "év": 2022
+        },
+        {
+          "projekt": "tervezési és előrejelzési folyamat fejlesztése",
+          "szerep": "szakmai szakértő",
+          "iparág": "autóipar",
+          "év": 2024
+        }
+      ],
+      "mentor_elérhető": "igen",
+      "mentorálás_gyakorisága": "havonta"
+    },
+    {
+      "id": "P048",
+      "név": "Urbán Péter",
+      "pozíció": "vezető tanácsadó",
+      "grade": "V3",
+      "cc": "CPM CC",
+      "nyelvtudás": [
+        {
+          "nyelv": "angol",
+          "szint": "B2",
+          "nyelvvizsga": "igen",
+          "nyelvvizsga_típusa": "IELTS"
+        }
+      ],
+      "hobbi_szabadidő": [
+        "úszás",
+        "síelés",
+        "vitorlázás"
+      ],
+      "érdeklődési_kör": [
+        "mesterséges intelligencia",
+        "innovációmenedzsment",
+        "vezetésfejlesztés"
+      ],
+      "iparági_tapasztalatok": [
+        "gyógyszeripar",
+        "vegyipar",
+        "bank"
+      ],
+      "tanulmányok": [
+        {
+          "intézmény": "Budapesti Műszaki és Gazdaságtudományi Egyetem",
+          "képzés": "gazdálkodás és menedzsment BSc",
+          "mettől": 2010,
+          "meddig": 2013
+        },
+        {
+          "intézmény": "Budapesti Műszaki és Gazdaságtudományi Egyetem",
+          "képzés": "vezetés és szervezés MSc",
+          "mettől": 2013,
+          "meddig": 2015
+        }
+      ],
+      "munkahelyek": [
+        {
+          "munkahely": "Duna Stratégia Kft.",
+          "pozíció": "üzleti elemző",
+          "mettől": 2012,
+          "meddig": 2015
+        },
+        {
+          "munkahely": "Duna Stratégia Kft.",
+          "pozíció": "tanácsadó",
+          "mettől": 2015,
+          "meddig": 2018
+        },
+        {
+          "munkahely": "Duna Stratégia Kft.",
+          "pozíció": "projektmenedzser",
+          "mettől": 2018,
+          "meddig": 2022
+        },
+        {
+          "munkahely": "Minta Tanácsadó Kft.",
+          "pozíció": "vezető tanácsadó",
+          "mettől": 2022,
+          "meddig": "jelenleg"
+        }
+      ],
+      "készségek_és_kompetenciák": [
+        {
+          "megnevezés": "teljesítménymenedzsment",
+          "szint": 5
+        },
+        {
+          "megnevezés": "tervezés és előrejelzés",
+          "szint": 5
+        },
+        {
+          "megnevezés": "projektmenedzsment",
+          "szint": 4
+        },
+        {
+          "megnevezés": "PMO",
+          "szint": 5
+        },
+        {
+          "megnevezés": "workshop-facilitálás",
+          "szint": 3
+        },
+        {
+          "megnevezés": "stakeholder-menedzsment",
+          "szint": 4
+        }
+      ],
+      "eszközök": [
+        "Microsoft Excel",
+        "PowerPoint",
+        "Microsoft Project",
+        "Jira",
+        "SAP Analytics Cloud",
+        "Confluence"
+      ],
+      "szakmai_tapasztalatok": [
+        {
+          "projekt": "teljesítménymenedzsment rendszer megújítása",
+          "szerep": "elemző",
+          "iparág": "gyógyszeripar",
+          "év": 2016
+        },
+        {
+          "projekt": "tervezési és előrejelzési folyamat fejlesztése",
+          "szerep": "munkacsomag-felelős",
+          "iparág": "vegyipar",
+          "év": 2018
+        },
+        {
+          "projekt": "nagyvállalati transzformáció projektvezetése",
+          "szerep": "szakmai szakértő",
+          "iparág": "bank",
+          "év": 2020
+        },
+        {
+          "projekt": "programmenedzsment iroda kialakítása",
+          "szerep": "projektvezető",
+          "iparág": "gyógyszeripar",
+          "év": 2022
+        },
+        {
+          "projekt": "workshop-facilitálás fejlesztési projekt",
+          "szerep": "projektvezető",
+          "iparág": "vegyipar",
+          "év": 2024
+        }
+      ],
+      "mentor_elérhető": "igen",
+      "mentorálás_gyakorisága": "havonta"
+    },
+    {
+      "id": "P049",
+      "név": "Vargahegyi Szabolcs",
+      "pozíció": "Partner",
+      "grade": "PA",
+      "cc": "FI CC",
+      "nyelvtudás": [
+        {
+          "nyelv": "angol",
+          "szint": "C1",
+          "nyelvvizsga": "igen",
+          "nyelvvizsga_típusa": "Cambridge"
+        }
+      ],
+      "hobbi_szabadidő": [
+        "kertészkedés",
+        "társasjátékok",
+        "úszás"
+      ],
+      "érdeklődési_kör": [
+        "mesterséges intelligencia",
+        "vezetésfejlesztés",
+        "automatizálás"
+      ],
+      "iparági_tapasztalatok": [
+        "pénzügyi szolgáltatások",
+        "bank",
+        "egészségügy"
+      ],
+      "tanulmányok": [
+        {
+          "intézmény": "Budapesti Műszaki és Gazdaságtudományi Egyetem",
+          "képzés": "mérnökinformatikus BSc",
+          "mettől": 1999,
+          "meddig": 2002
+        },
+        {
+          "intézmény": "Óbudai Egyetem",
+          "képzés": "adattudomány MSc",
+          "mettől": 2002,
+          "meddig": 2004
+        }
+      ],
+      "munkahelyek": [
+        {
+          "munkahely": "Duna Pénzügyi Zrt.",
+          "pozíció": "tanácsadó",
+          "mettől": 2002,
+          "meddig": 2008
+        },
+        {
+          "munkahely": "Kék Híd Tanácsadó Kft.",
+          "pozíció": "projektvezető",
+          "mettől": 2008,
+          "meddig": 2014
+        },
+        {
+          "munkahely": "Duna Stratégia Kft.",
+          "pozíció": "üzletágvezető",
+          "mettől": 2014,
+          "meddig": 2020
+        },
+        {
+          "munkahely": "Minta Tanácsadó Kft.",
+          "pozíció": "Partner",
+          "mettől": 2020,
+          "meddig": "jelenleg"
+        }
+      ],
+      "készségek_és_kompetenciák": [
+        {
+          "megnevezés": "pénzügyi modellezés",
+          "szint": 4
+        },
+        {
+          "megnevezés": "kockázatkezelés",
+          "szint": 5
+        },
+        {
+          "megnevezés": "szabályozói megfelelés",
+          "szint": 5
+        },
+        {
+          "megnevezés": "üzleti elemzés",
+          "szint": 5
+        },
+        {
+          "megnevezés": "projektmenedzsment",
+          "szint": 3
+        },
+        {
+          "megnevezés": "workshop-facilitálás",
+          "szint": 3
+        }
+      ],
+      "eszközök": [
+        "Microsoft Excel",
+        "Power BI",
+        "SQL",
+        "SAP S/4HANA",
+        "Microsoft Project",
+        "Confluence"
+      ],
+      "szakmai_tapasztalatok": [
+        {
+          "projekt": "üzleti és pénzügyi modell kialakítása",
+          "szerep": "elemző",
+          "iparág": "pénzügyi szolgáltatások",
+          "év": 2016
+        },
+        {
+          "projekt": "kockázatkezelés fejlesztési projekt",
+          "szerep": "munkacsomag-felelős",
+          "iparág": "bank",
+          "év": 2018
+        },
+        {
+          "projekt": "szabályozói megfelelési program",
+          "szerep": "szakmai szakértő",
+          "iparág": "egészségügy",
+          "év": 2020
+        },
+        {
+          "projekt": "üzleti elemzési munkacsomag",
+          "szerep": "projektvezető",
+          "iparág": "pénzügyi szolgáltatások",
+          "év": 2022
+        },
+        {
+          "projekt": "nagyvállalati transzformáció projektvezetése",
+          "szerep": "projektvezető",
+          "iparág": "bank",
+          "év": 2024
+        }
+      ],
+      "mentor_elérhető": "igen",
+      "mentorálás_gyakorisága": "kéthetente"
+    },
+    {
+      "id": "P050",
+      "név": "Zsolnai Virág",
+      "pozíció": "tanácsadó",
+      "grade": "T1",
+      "cc": "SI&S CC",
+      "nyelvtudás": [
+        {
+          "nyelv": "angol",
+          "szint": "C1",
+          "nyelvvizsga": "igen",
+          "nyelvvizsga_típusa": "államilag elismert"
+        }
+      ],
+      "hobbi_szabadidő": [
+        "olvasás",
+        "utazás",
+        "zene"
+      ],
+      "érdeklődési_kör": [
+        "ügyfélélmény",
+        "automatizálás",
+        "szervezeti kultúra"
+      ],
+      "iparági_tapasztalatok": [
+        "kiskereskedelem",
+        "energia és közművek"
+      ],
+      "tanulmányok": [
+        {
+          "intézmény": "Debreceni Egyetem",
+          "képzés": "gazdaságinformatikus BSc",
+          "mettől": 2020,
+          "meddig": 2023
+        }
+      ],
+      "munkahelyek": [
+        {
+          "munkahely": "Kék Híd Tanácsadó Kft.",
+          "pozíció": "üzleti elemző",
+          "mettől": 2023,
+          "meddig": 2024
+        },
+        {
+          "munkahely": "Minta Tanácsadó Kft.",
+          "pozíció": "tanácsadó",
+          "mettől": 2024,
+          "meddig": "jelenleg"
+        }
+      ],
+      "készségek_és_kompetenciák": [
+        {
+          "megnevezés": "stratégiaalkotás",
+          "szint": 3
+        },
+        {
+          "megnevezés": "innovációmenedzsment",
+          "szint": 3
+        },
+        {
+          "megnevezés": "értékesítésfejlesztés",
+          "szint": 2
+        },
+        {
+          "megnevezés": "stakeholder-menedzsment",
+          "szint": 3
+        },
+        {
+          "megnevezés": "projektmenedzsment",
+          "szint": 1
+        },
+        {
+          "megnevezés": "workshop-facilitálás",
+          "szint": 2
+        }
+      ],
+      "eszközök": [
+        "PowerPoint",
+        "Microsoft Excel",
+        "Miro",
+        "Figma"
+      ],
+      "szakmai_tapasztalatok": [
+        {
+          "projekt": "vállalati stratégia megújítása",
+          "szerep": "elemző",
+          "iparág": "kiskereskedelem",
+          "év": 2023
+        },
+        {
+          "projekt": "innovációs portfólió kialakítása",
+          "szerep": "munkacsomag-felelős",
+          "iparág": "energia és közművek",
+          "év": 2024
+        },
+        {
+          "projekt": "értékesítési működés fejlesztése",
+          "szerep": "munkacsomag-felelős",
+          "iparág": "kiskereskedelem",
+          "év": 2025
+        }
+      ],
+      "mentor_elérhető": "igen",
+      "mentorálás_gyakorisága": "havonta"
+    }
+  ],
+  "meta": {
+    "nyelv": "magyar",
+    "profilok_száma": 50,
+    "cél": "matching app MVP",
+    "megjegyzés": "Minden profil teljesen mesterséges. Az adatok szenioritás, tanulmányok, CC, iparág, projektek, kompetenciák és eszközök szerint konzisztensre lettek kialakítva."
+  }
+}

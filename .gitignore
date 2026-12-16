@@ -50,6 +50,7 @@ coverage.xml
 *.lcov
 .hypothesis/
 .pytest_cache/
+pytest-cache-files-*/
 cover/
 
 # Translations
@@ -218,3 +219,31 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local matchIT profile edits
+/.matchit/
+
+# Local configuration and secrets
+.env
+.env.*
+
+# Raw or identifiable source data
+data/raw/
+data/private/
+data/mapping/
+original_cvs/
+source_documents/
+
+# Generated outputs
+output/
+generated/
+*.pptx
+
+# Allow an approved PowerPoint template later
+!ppt_generator/templates/*.pptx
+!templates/consultant_cv.pptx
+
+# Generated diagnostic reports
+schema_report.txt
+nested_schema_report.txt
+value_report.txt
